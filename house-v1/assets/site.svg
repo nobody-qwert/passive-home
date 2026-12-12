@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 850" width="1000" height="850" role="img" aria-labelledby="site-title site-desc">
   <title id="site-title">Illustrative site plan for a 1,000 m² plot in Mureș</title>
-  <desc id="site-desc">North up. A 25 by 40 metre plot with a street to the south. The house sits 6.5 metres north of the street. The northwest well supplies potable fixtures through the heater room wet bay. Four downpipes feed a buried western cistern with overflow to the rain garden. Separate frost-protected sleeves bring rainwater and well water through the north wall into the heater room. Well backup to the WC rainwater station crosses an air gap. Two seasonal garden taps use rainwater only. Their branch is shown on the garden plumbing plan. The open generator pad is northeast of the house centre. The western shed stores the cooled generator only. An independent pond takes rain only. The northeast tank locations are conditional on sewer availability and approvals. An open lane along the east boundary allows maintenance access. Kitchen waste and toilet waste join outside the house, crossing above or below the greywater route without connecting. The diagram does not show a permitted discharge.</desc>
+  <desc id="site-desc">North up. A 25 by 40 metre plot with a street to the south. The house sits 6.5 metres north of the street. The northwest well supplies potable fixtures through the heater room wet bay. Four downpipes feed a buried western cistern with overflow to the rain garden. Separate frost-protected sleeves bring rainwater and well water through the north wall into the heater room. Well backup to the WC rainwater station crosses an air gap. Two seasonal garden taps use rainwater only. Their branch is shown on the garden plumbing plan. The open generator pad is northeast of the house centre. The western shed stores the cooled generator only. An independent pond takes rain only. The northeast tank locations are conditional on sewer availability and approvals. An open lane along the east boundary allows maintenance access. The kitchen sink and clothes washer join the shower and basin greywater at an outdoor inspection chamber. The toilet has an independent foul pipe. The diagram does not show a permitted discharge.</desc>
   <defs>
     <linearGradient id="site-lawn" x1="0" x2="1" y1="0" y2="1">
       <stop stop-color="#e4ebd0"/><stop offset=".55" stop-color="#eef0d9"/><stop offset="1" stop-color="#dfe6c8"/>
@@ -95,7 +95,7 @@
       <rect x="-5.5" y="-5.5" width="11" height="11" rx="1" stroke="#075b55" fill="#e2fff7" stroke-width="1.8"/>
       <path d="M-3.8 2.6H3.8M0-3V0" fill="none" stroke="#075b55" stroke-width="1.6"/>
     </g>
-    <path id="site-kitchen" d="M288.5 533.5V505A8 8 0 0 1 288.5 489V463H361A8 8 0 0 1 377 463H393.4A8 8 0 0 1 409.4 463H426.75V482"/>
+    <path id="site-kitchen" d="M288.5 533.5V505A8 8 0 0 1 288.5 489V477H361A8 8 0 0 1 377 477H387.4"/>
     <path id="site-grey" d="M387.4 533.5V477L468.75 395.65V334"/>
     <path id="site-wc" d="M426.75 533.5V482L495 413.75V285"/>
     <style>
@@ -196,9 +196,9 @@
   <use xlink:href="#site-wc-supply" stroke="#007d73" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M212 490L224 497L212 504Z" fill="#007d73"/>
   <use xlink:href="#site-kitchen" stroke="#fffef7" stroke-width="8" fill="none" stroke-linejoin="round"/>
-  <use xlink:href="#site-kitchen" stroke="#ab522f" fill="none" stroke-width="3.5" stroke-dasharray="8 5" stroke-linecap="round"/>
-  <path d="M288.5 505A8 8 0 0 1 288.5 489M361 463A8 8 0 0 1 377 463M393.4 463A8 8 0 0 1 409.4 463" fill="none" stroke="#ab522f" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M344 457L356 463L344 469Z" fill="#ab522f"/>
+  <use xlink:href="#site-kitchen" class="site-pipe site-grey"/>
+  <path d="M288.5 505A8 8 0 0 1 288.5 489M361 477A8 8 0 0 1 377 477" fill="none" stroke="#8b5791" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M326 471L339 477L326 483Z" fill="#8b5791"/>
   <path d="M363 433L369 444L375 433Z" fill="#296999"/>
   <path d="M137 623L144 611L151 623ZM182 509L171 501L174 515ZM149 451L152 438L161 448Z" fill="#148176"/>
   <path d="M462.75 382L468.75 371L474.75 382Z" fill="#8b5791"/>
@@ -224,11 +224,11 @@
   <path d="M349.75 514V533.5" fill="none" stroke="#007d73" stroke-width="2.4"/>
   <path d="M365.6 512L353.6 524V533.5" fill="none" stroke="#296999" stroke-width="2.4"/>
   <use xlink:href="#site-cupboard" x="349.75" y="541"/>
-  <path class="site-pipe site-grey" d="M387.4 516V533.5"/>
-  <path class="site-pipe site-wc" d="M426.75 516V533.5M288.5 516V533.5"/>
+  <path class="site-pipe site-grey" d="M288.5 516V533.5M387.4 516V533.5"/>
+  <path class="site-pipe site-wc" d="M426.75 516V533.5"/>
   <g>
-    <use xlink:href="#site-access" x="369" y="484"/>
-    <use xlink:href="#site-access" x="288.5" y="463"/>
+    <use xlink:href="#site-access" x="369" y="494"/>
+    <use xlink:href="#site-access" x="288.5" y="477"/>
     <use xlink:href="#site-access" x="267.5" y="326"/>
     <use xlink:href="#site-access" x="387.4" y="477"/>
     <use xlink:href="#site-access" x="426.75" y="482"/>
@@ -255,12 +255,12 @@
   <g class="site-text" text-anchor="middle">
     <text x="328.75" y="566" fill="white" class="site-heading">14.20 × 7.30 m</text>
     <text x="328.75" y="586" fill="#e0e9df" font-size="15">House footprint</text>
-    <text x="318" y="488" font-size="14" font-weight="600">Exits</text>
+    <text x="318" y="462" font-size="14" font-weight="600">Exits</text>
     <text class="site-name" x="205" y="162">Well</text>
     <text class="site-name" x="310" y="325" transform="rotate(54 310 325)" style="fill:#315f7d">20 m</text>
     <g class="site-name" text-anchor="end" style="stroke:#fbfaf6">
-      <text x="81" y="416">Rain</text>
-      <text x="81" y="435">garden</text>
+      <text x="81" y="414">Rain</text>
+      <text x="81" y="437">garden</text>
       <text x="81" y="483">Cistern</text>
     </g>
     <path d="M88 420H136M88 477.5H139" fill="none" stroke="#466353" stroke-width="1.5"/>
@@ -275,7 +275,7 @@
     <text class="site-name" x="328" y="741" text-anchor="start">Entry</text>
     <text x="461.5" y="248" font-size="14" font-weight="600" letter-spacing="1.1" fill="#835b3d" paint-order="stroke" stroke="#f4e3cc" stroke-width="4">STUDY AREA</text>
     <text x="432" y="141" font-size="15.5" font-weight="600" fill="#345e59">Rain-only pond</text>
-    <text x="423" y="279" font-size="15.5" fill="#654f3f">Waste</text>
+    <text x="423" y="279" font-size="15.5" fill="#654f3f">WC only</text>
     <text x="395" y="309" font-size="15.5" text-anchor="start" fill="#654f3f" paint-order="stroke" stroke="#f4e3cc" stroke-width="4">Greywater</text>
   </g>
   <g class="site-text">
@@ -329,7 +329,7 @@
       <text x="683" y="147">Well via heater room</text>
       <text x="683" y="226">Rainwater for WC</text>
       <text x="683" y="342">Sealed greywater tank</text>
-      <text x="683" y="420">WC and kitchen tank</text>
+      <text x="683" y="420">Sealed WC tank</text>
       <text x="683" y="498">Optional rain pond</text>
     </g>
     <g class="site-small">
@@ -340,10 +340,10 @@
       <use xlink:href="#site-cupboard" transform="translate(649 284) scale(1.35)"/>
       <text x="683" y="289">Station in heater room wet bay</text>
       <text x="683" y="309">with air-gapped well backup.</text>
-      <text x="683" y="365">Keep this route separate from the</text>
-      <text x="683" y="385">well, roof water and toilet waste.</text>
-      <text x="683" y="443">Reserve access from the east for</text>
-      <text x="683" y="463">sealed tank inspection and emptying.</text>
+      <text x="683" y="365">Kitchen sink and washer join the</text>
+      <text x="683" y="385">shower and basin drain outdoors.</text>
+      <text x="683" y="443">Toilet waste only. Keep east access</text>
+      <text x="683" y="463">clear for emptying both tanks.</text>
       <text x="683" y="521">Rain only. No pipe from either</text>
       <text x="683" y="541">tank or from the well.</text>
     </g>
@@ -360,9 +360,9 @@
     <text x="627" y="748" class="site-small">slope, groundwater level and flow.</text>
     <use xlink:href="#site-access" transform="translate(637 773) scale(1.2)"/>
     <text x="656" y="779" class="site-small">External inspection or access point</text>
-    <path d="M859 805V831" stroke="#8b5791" stroke-width="2.6"/>
+    <path d="M859 805V831" stroke="#296999" stroke-width="2.6"/>
     <path d="M844 818H852A7 7 0 0 1 866 818H874" fill="none" stroke="#fbfaf6" stroke-width="7"/>
-    <path d="M844 818H852A7 7 0 0 1 866 818H874" fill="none" stroke="#ab522f" stroke-width="2.6"/>
+    <path d="M844 818H852A7 7 0 0 1 866 818H874" fill="none" stroke="#8b5791" stroke-width="2.6"/>
     <text class="site-small" x="884" y="824">No junction</text>
     <g transform="translate(628 824)">
       <path d="M0 0H175V9H0Z" fill="#fbfaf6" stroke="#344b3d" stroke-width="1.5"/>

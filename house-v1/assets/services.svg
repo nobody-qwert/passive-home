@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 648" role="img" aria-labelledby="svc-title svc-desc">
   <title id="svc-title">Water and drain routes through the northern rooms</title>
-  <desc id="svc-desc">The northwest pantry opens only into the kitchen. The centre room has a garden entrance, dry inverter bay west of the heater loading aisle and wet pump bay east. Two frost-protected north entries bring the well and rainwater supplies to this wet bay. Potable well water serves the kitchen sink and clothes washer through a separate warm header in front of the dry bay. It also supplies the shower, bathroom basin and hot water cylinder. Automatic well backup drops across an air gap into the non-potable rainwater station for toilet flushing only. The washer has a cold shutoff under the sink and a proposed trapped connection to the kitchen foul drain. Kitchen and WC waste join outdoors. The bathroom has a separate greywater drain. Pipe crossings do not connect.</desc>
+  <desc id="svc-desc">The northwest pantry opens only into the kitchen. The centre room has a garden entrance, dry inverter bay west of the heater loading aisle and wet pump bay east. Two frost-protected north entries bring the well and rainwater supplies to this wet bay. Potable well water serves the kitchen sink and clothes washer through a separate warm header in front of the dry bay. It also supplies the shower, bathroom basin and hot water cylinder. Automatic well backup drops across an air gap into the non-potable rainwater station for toilet flushing only. The washer has a cold shutoff under the sink and a trapped connection to the kitchen greywater drain. Kitchen and bathroom greywater join outside. Only the toilet uses the foul pipe. Pipe crossings do not connect.</desc>
   <defs>
     <g id="svc-cover" stroke="#304839" stroke-width="2.5" fill="#fff">
       <circle r="10"/><path d="M-5 0H5M0-5V5"/>
@@ -51,17 +51,19 @@
 
     <!-- All three drains leave the rooms directly. A pale break marks every non-junction. -->
     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M296 256H343M321 256V93H904V54M904 93V230" stroke-width="5" stroke="#ab522f" stroke-dasharray="10 8"/>
-      <path d="M751 104V82" stroke="#fbfaf6" stroke-width="16"/>
-      <path d="M710 252H755M751 252V54" stroke="#8b5791" stroke-width="5" stroke-dasharray="10 7"/>
+      <path d="M904 230V54" stroke-width="5" stroke="#ab522f" stroke-dasharray="10 8"/>
+      <path d="M296 256H343M321 256V93H751M710 252H755M751 252V54" stroke="#8b5791" stroke-width="5" stroke-dasharray="10 7"/>
     </g>
     <path d="M745 62 751 49 757 62Z" fill="#8b5791"/>
     <path d="M898 62 904 49 910 62Z" fill="#ab522f"/>
-    <circle cx="321" cy="256" r="4.5" fill="#ab522f"/>
-    <use href="#svc-cover" x="321" y="93"/><use href="#svc-cover" x="904" y="93"/><use href="#svc-cover" x="751" y="125"/>
+    <path d="M456 87L470 93L456 99Z" fill="#8b5791"/>
+    <circle cx="321" cy="256" r="4.5" fill="#8b5791"/>
+    <circle cx="751" cy="252" r="4.5" fill="#8b5791"/>
+    <use href="#svc-cover" x="321" y="93"/><use href="#svc-cover" x="904" y="93"/><use href="#svc-cover" x="751" y="93"/>
     <g text-anchor="middle" font-size="17">
-      <text x="468" y="78" fill="#89492d">Outdoor foul drain</text>
-      <text x="823" y="127" fill="#794580">Greywater</text>
+      <text x="462" y="78" fill="#794580">Kitchen greywater</text>
+      <text x="765" y="126" fill="#794580" text-anchor="start">Bath greywater</text>
+      <text x="918" y="126" fill="#89492d" text-anchor="start">WC foul</text>
     </g>
 
     <!-- Two separate supplies. Well backup ends over the receiving cup in the wet bay. -->
@@ -142,7 +144,7 @@
       <text x="42" y="517">The wet bay groups the indoor pumps. Well backup crosses an air gap into the WC rainwater station.</text>
       <text x="42" y="547">Keep the removable warm header north of the dry inverter bay. Check fire separation above both doors.</text>
       <text x="42" y="577">Protect both garden inlets against frost. Confirm drain falls and wall sleeves before pouring the slab.</text>
-      <text x="42" y="607">Confirm the washer drain to the kitchen foul branch. Kitchen and WC waste join outdoors.</text>
+      <text x="42" y="607">Kitchen and bathroom greywater join at the outdoor inspection chamber. Only the WC uses the foul pipe.</text>
     </g>
   </g>
 </svg>

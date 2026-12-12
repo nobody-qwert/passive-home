@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 834" role="img" aria-labelledby="wf-title wf-desc">
   <title id="wf-title">Water supply, hot water, toilet backup, irrigation and drainage</title>
-  <desc id="wf-desc">Tested well water supplies the clothes washer, sink, basin, shower and hot water cylinder. The 144 litre cylinder has a 2 kW electric element and an optional isolated heating coil. The WC pump normally draws filtered roof water and can switch to a small backup tank filled across an air gap. A separate garden pump serves two seasonal rainwater taps. Kitchen and WC waste join outdoors. The shower and basin have a separate greywater drain.</desc>
+  <desc id="wf-desc">Tested well water supplies the clothes washer, sink, basin, shower and hot water cylinder. The 144 litre cylinder has a 2 kW electric element and an optional isolated heating coil. The WC pump normally draws filtered roof water and can switch to a small backup tank filled across an air gap. A separate garden pump serves two seasonal rainwater taps. Kitchen and bathroom greywater join outdoors. Only the WC uses the foul pipe.</desc>
   <defs>
     <style>
       .wf-heading{font-size:15px;font-weight:650;letter-spacing:1.55px}
@@ -154,21 +154,23 @@
 
     <!-- Separate waste routes. No connection to rainwater or the pond. -->
     <g class="wf-panel">
-      <rect x="30" y="706" width="319" height="46" rx="8"/><rect x="30" y="767" width="319" height="46" rx="8"/>
+      <rect x="30" y="706" width="319" height="46" rx="8"/><rect x="30" y="764" width="319" height="52" rx="8"/>
       <rect x="676" y="706" width="414" height="46" rx="8" fill="#faf0e4"/>
       <rect x="676" y="767" width="414" height="46" rx="8" fill="#f3edf6"/>
     </g>
-    <text x="190" y="735">Kitchen sink, washer and WC</text>
-    <text x="190" y="796">Basin and shower</text>
+    <text x="190" y="735">WC only</text>
+    <text x="190" y="785">Kitchen sink and clothes washer</text>
+    <text x="190" y="807">Basin and shower</text>
     <path d="M349 729H666" class="wf-pipe" stroke="#a45820" stroke-dasharray="9 7"/>
-    <path d="M349 790H666" class="wf-pipe" stroke="#8c5296" stroke-dasharray="9 7"/>
+    <path d="M349 779H375L386 790H666M349 801H375L386 790" class="wf-pipe" stroke="#8c5296" stroke-dasharray="9 7"/>
+    <circle cx="386" cy="790" r="5.7" fill="#8c5296"/>
     <use href="#wf-arrow" x="675" y="729" color="#a45820"/>
     <use href="#wf-arrow" x="675" y="790" color="#8c5296"/>
     <g font-size="15" font-weight="600">
       <rect x="441" y="714" width="143" height="30" fill="#fbfaf6"/>
-      <text x="512" y="734" fill="#914c19">Join outdoors</text>
+      <text x="512" y="734" fill="#914c19">Separate drain</text>
       <rect x="429" y="775" width="167" height="30" fill="#fbfaf6"/>
-      <text x="512" y="795" fill="#774380">Separate drain</text>
+      <text x="512" y="795" fill="#774380">Join outdoors</text>
     </g>
     <text x="883" y="735" fill="#85441c" font-weight="600">Foul sewer or approved collection</text>
     <text x="883" y="796" fill="#774380" font-weight="600">Greywater to approved system</text>

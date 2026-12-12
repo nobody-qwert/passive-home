@@ -1,0 +1,8 @@
+[
+  {"frame": 0, "title": "Winter sun", "line": "South-facing windows let in winter sun. Deep eaves shade them in summer."},
+  {"frame": 120, "title": "Stored heat", "line": "A wood fire heats the masonry, which releases warmth overnight."},
+  {"frame": 232, "title": "Solar power", "line": "Twelve solar panels charge the battery. Surplus power heats water."},
+  {"frame": 348, "title": "Well water", "line": "The well supplies the kitchen and shower. Kitchen drains join the greywater line."},
+  {"frame": 484, "title": "Rainwater", "line": "Rainwater flushes the toilet and waters the garden."},
+  {"frame": 576, "title": "Backup power", "line": "A six-kilowatt generator can power essentials off grid, even if the battery fails."}
+]

@@ -569,13 +569,19 @@ function createHouse(T, onTextureLoad) {
   piece(trim,761,76.5,329,76,71.8,3.5,.75);
   piece(bronze,761,76.5,331,72.8,68.2,2,.9);
   piece(zinc,761,76.5,332.2,66.1,59.6,.7,.5);
-  const ember=texture(512,454,(c,w,h)=>{
+  function drawFire(c,w,h,time=0){
+    c.globalCompositeOperation='source-over';
     const bg=c.createRadialGradient(253,340,18,253,340,387);
     bg.addColorStop(0,'#ff912a');bg.addColorStop(.4,'#913815');bg.addColorStop(1,'#180f0d');
     c.fillStyle=bg;c.fillRect(0,0,w,h);
     c.fillStyle='#380f0755';
     for(let i=0;i<7;i++)c.fillRect(0,11+i*57,w,3);
     const flame=(a,y,width,height,lean)=>{
+      if(time){
+        const phase=a*.17;
+        height*=.86+.13*sin(time*12+phase)+.1*sin(time*19-phase);
+        lean+=.31*sin(time*9+phase)+.13*sin(time*14-phase);
+      }
       c.save();c.translate(a,y);c.scale(width,-height);
       const colour=c.createLinearGradient(0,0,0,1);
       colour.addColorStop(0,'#fffdb5');colour.addColorStop(.32,'#ffbc32');
@@ -604,7 +610,12 @@ function createHouse(T, onTextureLoad) {
       c.fillStyle='#ffae3c9c';c.fillRect(60+(i*131)%390,270+Math.sin(i*3)*132,2,4);
     }
     c.fillStyle='#e7e5df10';c.beginPath();c.moveTo(0,0);c.lineTo(193,0);c.lineTo(58,h);c.lineTo(0,h);c.fill();
-  });
+  }
+  const ember=texture(512,454,drawFire);
+  function animateFire(time){
+    drawFire(ember.image.getContext('2d'),512,454,time);
+    ember.needsUpdate=true;
+  }
   put(interior,plane,basic({map:ember}),.51,.765,-.317,.636,.57,1);
   piece(new T.MeshPhongMaterial({color:'#937663',transparent:true,opacity:.16,shininess:85}),761,76.5,333.4,64,57.4,.4);
   for(const yy of [54,99])cylinder(trim,725.7,yy,332.4,1.35,8);
@@ -1037,5 +1048,5 @@ function createHouse(T, onTextureLoad) {
     }
   }
   plantGarden(T,yard);
-  return {site,roof,interior,yard,plot,grassMesh,approach,glass,headers,curtains,shutters,overhead,walkTrim,lowWall,south};
+  return {site,roof,interior,animateFire,yard,plot,grassMesh,approach,glass,headers,curtains,shutters,overhead,walkTrim,lowWall,south};
 }

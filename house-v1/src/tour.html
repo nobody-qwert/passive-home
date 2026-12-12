@@ -1,0 +1,20 @@
+  <section class="view" id="tour" aria-label="Narrated house tour">
+    <div id="tourPlayer">
+      <div class="film">
+        <video playsinline preload="none" width="1600" height="900" aria-label="Casa Mureș, a 30-second tour in English" aria-describedby="tourCaption" poster="{{poster}}" src="{{movie}}"></video>
+        <button id="tourSound" class="btn" hidden>[icon:sound] Play with sound</button>
+        <button id="tourStart" aria-label="Play tour" hidden>[icon:play]</button>
+      </div>
+      <div class="tour-tools">
+        <button id="tourPlay" class="icon-btn" aria-label="Play tour">[icon:play]</button>
+        <span id="tourTime">0:00</span>
+        <input id="tourSeek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Tour position">
+        <span>0:30</span>
+        <button id="tourVolume" class="icon-btn" aria-label="Mute narration">[icon:sound]</button>
+        <button id="tourExpand" class="icon-btn" aria-label="Full screen">[icon:expand]</button>
+      </div>
+      <p id="tourCaption"></p>
+      <div id="tourChapters" role="group" aria-label="Jump to a chapter"></div>
+      <script type="application/json" id="tourScript">{{script}}</script>
+    </div>
+  </section>

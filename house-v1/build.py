@@ -86,7 +86,9 @@ def previews():
 
 budget = build_bom()
 assets = {
-    'css': '\n'.join(read(path) for path in ['src/styles.css', 'src/ground.css', 'src/bom.css', 'src/plumbing.css']),
+    'css': '\n'.join(read(path) for path in ['src/styles.css', 'src/ground.css', 'src/bom.css', 'src/plumbing.css', 'src/tour.css']),
+    'tour': read('src/tour.html').replace('{{script}}',read('tour/script.json')).replace(
+        '{{poster}}',data('assets/tour.webp','image/webp')).replace('{{movie}}',data('assets/tour.mp4','video/mp4')),
     'bom': read('src/bom.html').replace('{{items}}',budget).replace('{{vat}}',VAT).replace(
         '{{xlsx}}',data('BOM.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')),
     'electrics': service_drawing('electrical'),
@@ -99,7 +101,7 @@ assets = {
     'icons': read('src/icons.svg'),
     'js': '\n'.join(read(path).replace('export function ', 'function ') for path in [
         'assets/vendor/three.min.js','src/plants.js','src/plot.js','src/finish.js','src/house.js','src/walk.js',
-        'src/viewer.js','src/app.js','src/ground.js','src/bedroom-heat.js','src/bom.js','src/backup.js']),
+        'src/viewer.js','src/tour.js','src/app.js','src/ground.js','src/bedroom-heat.js','src/bom.js','src/backup.js']),
     'licenses': ('Illustrative environment and lawn adapted from Meadow 2 by Sergej Majboroda, '
                  'Poly Haven, CC0. https://polyhaven.com/a/meadow_2\n') +
                 '\n'.join(read(f'assets/vendor/{name}-LICENSE.txt') for name in ['Inter','Three']),

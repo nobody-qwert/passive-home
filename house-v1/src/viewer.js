@@ -260,7 +260,14 @@ function modelViewer(canvas,onCamera,mode='outside') {
     azimuth+=turn;
     if(view.step(forward,right,azimuth)||turn)motion();
   }
-  return {reset,magnify,resize,render,orbit,setShutters,move};
+  // Offline film rendering uses the same scene, lighting and contact shadows.
+  function capture(camera,scale,time){
+    cancelAnimationFrame(frame);
+    frame=0;
+    if(mode==='walk')house.animateFire(time);
+    shaded(scene,camera,scale);
+  }
+  return {reset,magnify,resize,render,orbit,setShutters,move,capture};
 }
 // Contact shading from the visible surface depth. A small screen-space kernel
 // keeps the ribs of the roof, window reveals and furniture grounded on orbit.

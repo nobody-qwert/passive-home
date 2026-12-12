@@ -20,7 +20,7 @@ Design a single-storey, two-bedroom home in Mureș County, Romania. Admit low wi
 - Group the solar inverter and indoor pumps in the central heater room. Keep electrical equipment dry, cool and protected from ash. Leave the path from the garden door to the loading hatch clear.
 - Include stationary battery storage. The preference is to keep it with the utility equipment if permitted. Confirm a separate compliant location if required before freezing the layout.
 - Provide manual backup with a 6 kW petrol generator outdoors. Allow charging a healthy battery and independent supply to essential circuits if the inverter or battery fails.
-- Fit a well, below-ground roof-water storage and separate WC and greywater routes on the 1,000 m² plot. Check whether a small pond is feasible.
+- Fit a well, below-ground roof-water storage and separate WC and greywater routes on the 1,000 m² plot. Route the kitchen sink and clothes washer to the same greywater collector as the shower and basin. Keep the optional pond rain-fed.
 - Provide tested potable well water for the kitchen, bathroom basin, shower and hot water cylinder. Allow the WC to use collected rain first, with automatic well backup through a physical air gap.
 - Plan two drainable garden taps from the rainwater tank, with a separate pump and priority for the WC. Show indoor and outdoor connections and isolation points.
 - Compare a thin, rigid, moisture-resistant board under the floor with perimeter insulation alone. Keep the wall and stove loads off the ordinary floor board. Compare the reduction in floor heat transfer against a 20–50% threshold and check annual heating and summer comfort separately.
@@ -334,8 +334,8 @@ Only the **1,000 m²** area is known. The site drawing assumes a 25 × 40 m rect
 | Garden shed | Centre 8.20 east, 17.15 north. Trial 1.80 × 1.30 m shed. Storage for the cooled, disconnected machine only, subject to fire and water protection review. |
 | Rainwater entry | 13.70 east, 13.80 north. Dedicated sleeve to the east pump bay in the heater room. |
 | Well entry | 13.92 east, 13.80 north. Separate sleeve to the same bay. Confirm real pipe spacing, frost protection and foundation clearances. |
-| Greywater collection | 20.50 east, 25.20 north only if authorised and downgradient |
-| WC and kitchen collection | 22.00 east, 28.00 north only if authorised and downgradient |
+| Mixed greywater collection | 20.50 east, 25.20 north only if authorised and downgradient |
+| WC-only collection | 22.00 east, 28.00 north only if authorised and downgradient |
 | Optional rain-fed pond | 20.00 east, 34.00 north. No wastewater connection. |
 
 Points locate indicative centres. Check setbacks to the nearest edges and all neighbouring receptors. Keep the east service route and covers available for inspection and pump-out. Check vehicle loading, turning and hose reach before fixing the garden. Retain the option to connect to a public sewer.
@@ -348,7 +348,7 @@ The [3D plot](#plot) shows the generator at its operating position. The pad cent
 
 ### Rainwater for the toilet
 
-Use the **well for the kitchen sink, clothes washer, bathroom basin, shower and domestic hot water**. Test the supply and provide any treatment required for drinking-water quality before using these outlets. Keep handwashing and any bidet spray on potable water. Use filtered rainwater for the WC flush cistern and a separate garden branch. See the [house plan](#plumbing), [garden plan](#garden-pipes) and [water connections](#connections). Flushing with rain reduces well use but leaves the volume of foul waste essentially unchanged.
+Use the **well for the kitchen sink, clothes washer, bathroom basin, shower and domestic hot water**. Test the supply and provide any treatment required for drinking-water quality before using these outlets. Keep handwashing and any bidet spray on potable water. Use filtered rainwater for the WC flush cistern and a separate garden branch. See the [house plan](#plumbing), [garden plan](#garden-pipes) and [water connections](#connections). Flushing with rain reduces well use but leaves the volume of WC wastewater essentially unchanged.
 
 Obtain sanitary approval from DSP Mureș before using non-potable water for flushing or irrigation. [I9-2022, sections 6.1–6.3 and 10.11](https://legislatie.juridice.ro/act/abe6f157e9eb) calls for warning signs and prohibits connections between drinking-water and non-potable pipe networks. Mark the separate pipes, valves and outlets **APĂ NEPOTABILĂ**. Confirm the current Romanian editions of SR EN 16941-1 and SR EN 1717 with the plumbing designer.
 
@@ -381,7 +381,7 @@ For illustration, four people using five flushes each at an average of 4 L requi
 
 ### Roof collection
 
-Collect both slopes in continuous gutters with two downpipes per eave. Route the east outlets westward in separate exterior collectors alongside each eave line. Use accessible connecting chambers at turns and maintain separation from foul drains. Fit accessible leaf screens, cleaning points and a filter before the cistern. Assess first-flush diversion for dust, bird droppings and chimney fallout. Confirm roof material compatibility and any treatment needed for indoor flushing. Keep roof drains outside the footprint and clear of door landings.
+Collect both slopes in continuous gutters with two downpipes per eave. Route the east outlets westward in separate exterior collectors alongside each eave line. Use accessible connecting chambers at turns and maintain separation from both wastewater routes. Fit accessible leaf screens, cleaning points and a filter before the cistern. Assess first-flush diversion for dust, bird droppings and chimney fallout. Confirm roof material compatibility and any treatment needed for indoor flushing. Keep roof drains outside the footprint and clear of door landings.
 
 The roof projects **15.13 × 8.96 m** horizontally, about 135.56 m² including eaves. A 20 mm storm at an assumed 80% collection rate yields **2.17 m³** before any additional diversion. Size gutters, outlets and overflow separately for the local peak rainfall intensity, snowmelt, a blocked outlet and a full tank.
 
@@ -401,31 +401,37 @@ Protect the wellhead against runoff and provide a sampling tap. Before drinking 
 
 ### Separate WC and greywater routes
 
-Provide two independently vented wastewater systems. Give the kitchen, bathroom and toilet their own short exits and accessible inspection points. Join the kitchen to the foul drain outside the house. Keep both systems separate from rainwater and drinking water.
+Give the kitchen, bathroom and WC separate vented stacks, short perimeter exits and accessible cleanouts. **Only the toilet connects to the WC drain.** Join the kitchen and bathroom drains at the outdoor greywater inspection chamber, about 15.85 m east and 17.03 m north on the plot. Keep both wastewater routes isolated from rainwater and drinking water.
 
 | Stream | Proposed inputs | Destination |
 | --- | --- | --- |
-| WC and foul waste | Toilet and kitchen sink, plus kitchen clothes washer subject to approval | Public foul sewer or authorised sealed collection |
-| Greywater | Shower and bathroom basin | Separate inspection point, then foul sewer or separate authorised collection or treatment |
+| Mixed greywater | Kitchen sink and clothes washer, shower and bathroom basin | Greywater chamber, then approved sewer connection or dedicated sealed pump-out tank |
+| WC waste | Toilet only | Independent drain to approved sewer connection or dedicated sealed pump-out tank |
+
+Treat both streams as domestic wastewater. The term *mixed greywater* identifies fixtures on the plan. [Kitchen water can carry grease, food solids and harmful microbes, and laundry adds lint and detergents](https://www.health.nsw.gov.au/environment/domesticwastewater/Documents/greywater-reuse-policy.pdf#page=7). Exclude both streams from flushing, irrigation and the pond.
+
+Fit a removable sink strainer and collect cooking oil and scraps separately. Have the plumbing designer and local operator confirm acceptance of the combined flow and any required pretreatment under [I9-2022, sections 15.68–70](https://legislatie.juridice.ro/act/abe6f157e9eb). If specified, place a serviceable sink grease separator before the washer joins. Allow space to remove the lid, empty it and clean the trap.
+
+Budget for **38.03 m of exterior wastewater pipe**. The kitchen runs 8.88 m to the junction. The bathroom branch and shared grey collector total 13.33 m. The WC runs 15.82 m. With 10% allowance, buy 14 lengths of 3 m if the surveyed route and cutting plan agree. [I9-2022, sections 13.25–26 and 14.68](https://legislatie.juridice.ro/act/abe6f157e9eb) give a 70 mm minimum for this kitchen stack, primary vents above the roof and a 160 mm minimum for this external domestic sewer network. Verify diameters, falls, self-cleansing flow and chamber levels hydraulically before ordering.
 
 Confirm service availability and connection levels with the local operator. [Law 241/2006, Article 31](https://legislatie.juridice.ro/act/8a6dc1eb1774) requires connection to public sewerage where served, including homes with private wells. Preserve separate branches up to the approved connection. Individual systems require an eligible location and building approval. Where temporarily permitted pending a new sewer, connect within one year of its commissioning under [HG 714/2022, Articles 1–5](https://legislatie.juridice.ro/act/d1ce3f9e290b).
 
-If permitted, reserve separate watertight pump-out tanks on the east side. Size each by occupancy, estimated flow and collection interval. Provide high-level alarms, secure covers and tanker access from the road. Arrange licensed removal to treatment, retain records and [register the new system with the municipality within 120 days of connection](https://rowater.ro/wp-content/uploads/2023/09/Clarificari-SIA-din-HG-714-din-2022.pdf#page=20).
+If permitted, reserve separate watertight pump-out tanks on the east side. Size each from occupancy, the daily flow of its own fixtures and the collection interval. Include the sink and washer loads in the greywater tank. Provide high-level alarms, secure covers and tanker access from the road. Arrange licensed removal to treatment, retain records and [register the new system with the municipality within 120 days of connection](https://rowater.ro/wp-content/uploads/2023/09/Clarificari-SIA-din-HG-714-din-2022.pdf#page=20).
 
 Keep pump-out septic tanks at least **10 m from the nearest dwelling and water source**, including across boundaries, under [Order 119/2014, Article 34](https://legislatie.juridice.ro/act/377cdc816dd8). Also check the longer groundwater protection distances described in the site layout. Confirm tank classification and distances with DSP. The proposed greywater tank centre is 11.44 m from the northeast house corner. Check the actual tank edge and move it if necessary.
 
-### Optional polishing pond
+### Optional rain-fed pond
 
 Keep the garden pond rain-fed and isolated from wastewater. Provide safe edges, child protection and approved overflow. Never send raw greywater or WC waste into the pond, soil or a ditch. Sunlight alone cannot establish safe water quality, particularly [during winter](https://www.epa.gov/system/files/documents/2026-08/facultative-lagoons-wastewater-tech-fact-sheet.pdf#page=2).
 
-Consider a separate lined polishing pond only after engineered treatment, written approvals and a winter operating plan. Check classification first. [Order 119/2014, Article 11](https://legislatie.juridice.ro/act/377cdc816dd8) lists 50 m to protected areas for containerised modular plants and larger distances for certain open basins. Even 50 m exceeds this plot’s 47.17 m diagonal. Where an effluent discharge is admissible, obtain the required water approvals, specify the outlet and [monitor and report as authorised](https://epurare-ape-uzate-urbane.rowater.ro/ro/ajutor-sia/12/).
+Exclude wastewater polishing from this plot plan. Any future treatment proposal needs a classification and siting review. [Order 119/2014, Article 11](https://legislatie.juridice.ro/act/377cdc816dd8) lists 50 m to protected areas for containerised modular plants and larger distances for certain open basins. Even 50 m exceeds this plot’s 47.17 m diagonal. Where an effluent discharge is admissible, obtain the required water approvals, specify the outlet and [monitor and report as authorised](https://epurare-ape-uzate-urbane.rowater.ro/ro/ajutor-sia/12/).
 
 ### Frost-protected routes and commissioning
 
 - Keep water distribution in removable service linings inside the insulated envelope. Use protected, airtight perimeter entries. Avoid pipes above electrical gear. Never bury pressure pipes beneath the house or run them under foundations. For gravity drains, use short, joint-free runs under 6 m to external inspection chambers. Redesign longer runs under [I9-2022, sections 15.15 and 15.50–52](https://legislatie.juridice.ro/act/abe6f157e9eb).
 - Set the crown of buried water pipes below the local design frost limit measured from finished grade. Have the engineer detail protection at shallow crossings, risers, tank outlets, valves and pump chambers, including power failures. Drain seasonal garden lines before frost. Check gravity drains for continuous fall, frost exposure and trapped water.
 - Keep ventilation ducts within heated space where practical. Insulate cold intake and exhaust ducts with sealed vapour-tight jackets. Provide [heat exchanger frost protection](https://passipedia.org/_media/picopen/ventilation_concepts_for_energy_retrofits.pdf#page=26), an accessible condensate trap and a continuously falling drain inside the warm envelope.
-- Before backfilling, survey depths and falls, photograph entries and test supply pressure, tank tightness and drain flow. Confirm complete separation of potable, rain and waste systems. Test high-level alarms, full-tank overflow, frost controls and winter isolation. Record valve, filter, cleanout and pump access on the handover plan.
+- Before backfilling, survey depths and falls, photograph entries and test supply pressure, tank tightness and drain flow. Trace each fixture to the correct chamber and test for backup while the washer drains. Confirm complete separation of potable, rain and waste systems. Test high-level alarms, full-tank overflow, frost controls and winter isolation. Record valve, filter, cleanout and pump access on the handover plan.
 - Have the installer verify the air gap, overflow, outlet identification and absence of cross-connections. Simulate low water, recovery, sensor fault, garden lockout and loss of power. Keep the indoor WC line usable in winter when the outdoor branch is isolated and drained.
 
 ## Service access
@@ -438,9 +444,9 @@ Use independent sealed entries for the well and rainwater at the heater room pum
 
 Run replaceable insulated supply lines in removable cabinets and service linings inside the warm envelope. Take the kitchen supplies through an accessible interior bulkhead over the garden doors along the north wall. Keep this route on the north side of the inverter enclosure, clear of the space above it, the stove and the chimney. Check headroom and the fire strategy before adopting a crossing. Locate all manifolds, joints, shutoffs and drain points behind labelled removable panels. Protect penetrations with compatible seals and leave room for tools. Bring the heater circuit to the cylinder in a short accessible service casing by the bathroom wall. Keep valves and inspection points reachable with the cylinder installed. Check the route and fire-rated crossings with the appliance designer.
 
-Give the kitchen, bath group and WC short perimeter exits. Prefer wall outlets and accessible fixture traps. Check the shower drain and gravity falls in section first. If a short underfloor drain is unavoidable, show the length, level and replacement method on the signed plan. Use one uninterrupted run between accessible ends with no buried joint. Do not box in the elbows, traps or cleanouts. Obtain structural approval for all openings. Join the kitchen and WC branches at an external inspection point. Keep cleanouts outside the footprint and away from the door swings.
+Give the kitchen, bath group and WC short perimeter exits. Prefer wall outlets and accessible fixture traps. Check the shower drain and gravity falls in section first. If a short underfloor drain is unavoidable, show the length, level and replacement method on the signed plan. Use one uninterrupted run between accessible ends with no buried joint. Do not box in the elbows, traps or cleanouts. Obtain structural approval for all openings. Join the kitchen and bathroom branches at the outdoor greywater chamber. Keep cleanouts outside the footprint and away from the door swings.
 
-Feed the washer from the tested potable cold well line with a dedicated shutoff reachable inside the sink cabinet. Allow a short, accessible trapped drain to the kitchen foul branch, subject to plumbing approval. Keep both routes above the slab. Verify pressure, backflow protection, drain height, siphon protection and hose routing for the selected model. See these [example installation requirements](https://media3.bosch-home.com/Documents/9000443472_B.pdf#page=1). Keep hoses replaceable without dismantling the worktop.
+Feed the washer from the tested potable cold well line with a dedicated shutoff reachable inside the sink cabinet. Allow a short, accessible trapped drain to the kitchen greywater branch, subject to plumbing approval. Keep both routes above the slab. Verify pressure, backflow protection, drain height, siphon protection and hose routing for the selected model. See these [example installation requirements](https://media3.bosch-home.com/Documents/9000443472_B.pdf#page=1). Keep hoses replaceable without dismantling the worktop.
 
 ### Maintenance schedule
 
@@ -448,6 +454,7 @@ Feed the washer from the tested potable cold well line with a dedicated shutoff 
 | --- | --- | --- |
 | Five exterior shutters | Removable outer covers, replaceable seals and reachable crank controls | Before winter, clear guides and drains, inspect seals and test full travel and emergency releases. |
 | Kitchen and bathroom | Local shutoffs, drain points, removable panels and labelled branches | Operate valves, test for leaks and demonstrate pipe replacement before closing up. |
+| Kitchen drain | Removable strainer, accessible trap and outside cleanout | Clear scraps after use. Check for slow drainage and grease buildup. Service any separator on the specified schedule. |
 | Clothes washer | Shutoff and drain connection under sink, accessible filter and clear pull-out path | Test fill, spin and discharge. Inspect hoses and fittings for leaks and vibration. |
 | North and east walls | External rodding access, removable traps and inspection covers at changes of direction | Verify gravity falls and cleaning reach from both ends before backfill. |
 | Roof and rainwater tank | Clear gutter access, downpipe cleanouts, serviceable filter, retrievable intake and sensor, visible overflow | Inspect after storms and before freezing weather. Protect or drain exposed legs. |

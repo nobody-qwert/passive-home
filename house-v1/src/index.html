@@ -24,7 +24,8 @@
   <nav aria-label="Project">
     <div class="nav-group">
       <h2>Views</h2>
-      <a href="#model" title="3D model" aria-current="page">[icon:cube]<span>3D model</span></a>
+      <a href="#tour" title="House tour" aria-current="page">[icon:tour]<span>House tour</span></a>
+      <a href="#model" title="3D model">[icon:cube]<span>3D model</span></a>
       <a href="#walk" title="Walkthrough">[icon:walk]<span>Walkthrough</span></a>
       <a href="#plan" title="Floor plan">[icon:plan]<span>Floor plan</span></a>
       <a href="#electrics" title="Electrical plan">[icon:bulb]<span>Electrical plan</span></a>
@@ -55,10 +56,12 @@
   <header>
     <button class="mobile icon-btn" id="openNav" aria-controls="sidebar" aria-label="Open navigation">[icon:menu]</button>
     <div id="heading">
-      <h1 tabindex="-1" id="title">Passive House</h1>
+      <h1 tabindex="-1" id="title">House tour</h1>
       <div id="subtitle">[icon:pin] Mureș, Romania <i></i> 46.54° N</div>
     </div>
-    <div class="actions" data-for="model">
+    <a id="tourDownload" class="btn" data-for="tour" download="Casa-Mures.mp4" title="Download MP4" aria-label="Download tour as MP4">[icon:download]<span>MP4</span></a>
+    <a id="tourExplore" class="btn" data-for="tour" href="#model" aria-label="Explore the 3D model" title="Explore the 3D model">[icon:cube]<span>Explore 3D</span></a>
+    <div class="actions" data-for="model" hidden>
       <div class="seg" id="modes" role="group" aria-label="Model view">
         <button data-mode="outside" aria-pressed="true">[icon:home]Exterior</button>
         <button data-mode="garden" aria-pressed="false">[icon:tree]Garden</button>
@@ -81,11 +84,12 @@
         <button data-layer="airflow" aria-pressed="false" aria-controls="airflow">Airflow</button>
       </div>
     </div>
-    <button id="full" class="icon-btn control" title="Expand view" aria-label="Expand view" aria-pressed="false">[icon:expand]</button>
+    <button id="full" hidden class="icon-btn control" title="Expand view" aria-label="Expand view" aria-pressed="false">[icon:expand]</button>
     <button id="print" class="btn" aria-label="Print current section" hidden>[icon:print]<span>Print</span></button>
   </header>
 
-  <section class="view" id="model" aria-label="3D house viewer">
+{{tour}}
+  <section class="view" id="model" hidden aria-label="3D house viewer">
     <div id="scene">
       <div hidden>
         <img id="meadow" src="{{view-meadow}}" alt="">
@@ -153,7 +157,7 @@
       <a href="#measurements" id="planLink">Measurements [icon:next]</a>
     </div>
   </section>
-  <div id="zoom" class="control">
+  <div id="zoom" class="control" hidden>
     <button class="icon-btn" id="plus" title="Zoom in" aria-label="Zoom in">[icon:plus]</button>
     <button class="icon-btn" id="minus" title="Zoom out" aria-label="Zoom out">[icon:minus]</button>
     <button class="icon-btn" id="reset" title="Reset view" aria-label="Reset view">[icon:reset]</button>

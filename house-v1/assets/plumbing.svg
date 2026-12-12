@@ -1,6 +1,6 @@
 <g xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="pl-network" pointer-events="none" font-family="Inter,Arial,sans-serif" fill="#243f34" font-size="21">
   <title>House plumbing · North wall service routes</title>
-  <desc>The north wall serves all wet fixtures. Cold drinking water from the well enters the east pump bay separately from rainwater. The domestic hot water cylinder feeds the sink, shower and basin. A free air gap protects the well backup at the WC station. Kitchen, greywater and WC drain exits stay separate through the wall.</desc>
+  <desc>The north wall serves all wet fixtures. Cold drinking water from the well enters the east pump bay separately from rainwater. The domestic hot water cylinder feeds the sink, shower and basin. A free air gap protects the well backup at the WC station. Separate kitchen and bathroom greywater drains join outside. Only the WC uses the foul pipe.</desc>
   <defs>
     <style>
       .pl-pipe{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
@@ -31,7 +31,7 @@
       <path d="M0 0H62" class="pl-pipe pl-c"/><text x="77" y="7">Cold · well</text>
       <path d="M272 0H334" class="pl-pipe pl-h"/><text x="349" y="7">Hot · cylinder</text>
       <path d="M583 0H645" class="pl-pipe pl-r"/><text x="660" y="7">WC · rain first</text>
-      <path d="M904 0H966" class="pl-pipe pl-f"/><text x="981" y="7">Foul waste</text>
+      <path d="M904 0H966" class="pl-pipe pl-f"/><text x="981" y="7">Foul · WC only</text>
       <path d="M1181 0H1243" class="pl-pipe pl-g"/><text x="1258" y="7">Greywater</text>
     </g>
     <path d="M0-100H1420M0 757H1420" stroke="#cad4c9" stroke-width="1.5"/>
@@ -43,24 +43,26 @@
   </g>
 
   <g id="pl-foul">
-    <title>Kitchen sink and washer drain to the foul branch. The kitchen and WC join outdoors only.</title>
-    <use xlink:href="#pl-kitchen-run" class="pl-edge"/><use xlink:href="#pl-wc-run" class="pl-edge"/>
-    <use xlink:href="#pl-kitchen-run" class="pl-pipe pl-f"/><use xlink:href="#pl-wc-run" class="pl-pipe pl-f"/>
-    <path d="M471-68L480-88L489-68ZM1261-68L1270-88L1279-68Z" fill="#a45820"/>
-    <circle cx="448" cy="118" r="6" fill="#a45820"/>
-    <use xlink:href="#pl-access" x="480" y="-45"/><use xlink:href="#pl-access" x="1270" y="-45"/>
-    <g font-weight="600" fill="#8d481e" font-size="20">
-      <text x="455" y="-39" text-anchor="end">Kitchen foul</text><text x="1293" y="-39">WC foul</text>
-    </g>
+    <title>Only the toilet drains into the foul pipe.</title>
+    <use xlink:href="#pl-wc-run" class="pl-edge"/>
+    <use xlink:href="#pl-wc-run" class="pl-pipe pl-f"/>
+    <path d="M1261-68L1270-88L1279-68Z" fill="#a45820"/>
+    <use xlink:href="#pl-access" x="1270" y="-45"/>
+    <text x="1293" y="-39" font-size="20" font-weight="600" fill="#8d481e">WC foul</text>
   </g>
   <g id="pl-grey">
-    <title>Shower and bathroom basin share the independent greywater exit.</title>
+    <title>Kitchen sink and clothes washer join the shower and basin greywater at an outdoor inspection chamber.</title>
+    <use xlink:href="#pl-kitchen-run" class="pl-edge"/>
+    <use xlink:href="#pl-kitchen-run" class="pl-pipe pl-g"/>
     <use xlink:href="#pl-grey-run" class="pl-edge"/>
     <use xlink:href="#pl-grey-run" class="pl-pipe pl-g"/>
-    <path d="M1036-68L1045-88L1054-68Z" fill="#8c5296"/>
+    <path d="M471-68L480-88L489-68ZM1036-68L1045-88L1054-68Z" fill="#8c5296"/>
+    <circle cx="448" cy="118" r="6" fill="#8c5296"/>
     <circle cx="1009" cy="115" r="6" fill="#8c5296"/>
+    <use xlink:href="#pl-access" x="480" y="-45"/>
     <use xlink:href="#pl-access" x="1045" y="-45"/>
-    <text x="1067" y="-39" font-size="20" font-weight="600" fill="#7c4584">Greywater</text>
+    <text x="455" y="-39" font-size="20" font-weight="600" text-anchor="end" fill="#7c4584">Kitchen greywater</text>
+    <text x="1067" y="-39" font-size="20" font-weight="600" fill="#7c4584">Bath greywater</text>
   </g>
 
   <!-- Continuous accessible header on the interior side of the north wall.
@@ -136,6 +138,6 @@
     <path d="M875-12V12" stroke="#304839" stroke-width="4"/><path d="M855 0H895" stroke="#fbfaf6" stroke-width="11"/><path d="M855 0H895" stroke="#304839" stroke-width="4"/>
     <text x="907" y="7">Crossing only</text>
     <text x="1148" y="7" fill="#9c302a" font-weight="650">DHW</text><text x="1212" y="7">144 L · 2 kW</text>
-    <text x="710" y="52" text-anchor="middle" fill="#536859">Pressure pipes stay above the slab. The kitchen and WC drains join outdoors.</text>
+    <text x="710" y="52" text-anchor="middle" fill="#536859">Pressure pipes stay above the slab. Kitchen and bathroom greywater join outdoors.</text>
   </g>
 </g>

@@ -2,6 +2,7 @@
   const $ = sel => document.querySelector(sel);
   const all = sel => [...document.querySelectorAll(sel)];
   const pages = {
+    tour: ['House tour', 'Off-grid design · 30 seconds'],
     model: ['Passive House', ''],
     walk: ['Walkthrough', 'Furnished interior · Eye level'],
     plan: ['Floor plan', 'Ground floor · Dimensions in metres'],
@@ -42,10 +43,11 @@
     button.setAttribute('aria-label',label);
     $('#full use').setAttribute('href',show?'#i-shrink':'#i-expand');
   }
+  const showTour=createTour();
   function route(){
     const hash=location.hash.slice(1);
     const subviews={plot:'model',backup:'systems','garden-pipes':'plumbing',connections:'plumbing'};
-    const next=Object.hasOwn(subviews,hash)?subviews[hash]:Object.hasOwn(pages,hash)?hash:'model';
+    const next=Object.hasOwn(subviews,hash)?subviews[hash]:Object.hasOwn(pages,hash)?hash:'tour';
     if(hash==='plot')lastMode='plot';
     if(next==='plumbing'&&hash!=='connections')$(hash==='garden-pipes'?'#pl-outdoor':'#pl-indoor').checked=true;
     const model=next==='model'||next==='walk', isViewer=model||next==='plan';
@@ -68,7 +70,8 @@
     all('[data-for]').forEach(el=>el.hidden=el.dataset.for!==page);
     $('#full').hidden=!isViewer;
     $('#zoom').hidden=!isViewer||page==='walk';
-    $('#print').hidden=model;
+    $('#print').hidden=model||page==='tour';
+    showTour(page==='tour');
     $(model?'#model':'#'+page).scrollTop=0;
     if(model) {
       select('#modes','mode',lastMode);
@@ -132,7 +135,7 @@
     well:[[-10,1,-27.35], 'Well','Test and treat the water before feeding the kitchen, bathroom and hot water cylinder. Confirm groundwater direction and sanitary setbacks.','garden-pipes'],
     cistern:[[-9.8,.22,-6.85], 'Buried cistern','Filtered roof water supplies the WC and garden through separate pumps. Keep the cover accessible for service.','garden-pipes'],
     pond:[[7.5,.1,-23.85], 'Rain-fed pond','Keep the pond isolated from both wastewater systems. Check safe edges, overflow and winter conditions.','water'],
-    wastewater:[[9,.12,-16.5], 'Wastewater access','Separate foul and greywater routes. Use approved collection only if a sewer connection is unavailable and on-site storage is permitted.','garden-pipes'],
+    wastewater:[[9,.12,-16.5], 'Wastewater access','The kitchen sink and clothes washer join bathroom greywater outdoors. The WC drains separately. Connect both to the sewer where served. Use sealed tanks only where permitted.','garden-pipes'],
     tapA:[[-8.5,1,-10.85], 'Garden tap A','Seasonal rainwater for the west beds. Isolate and drain the line before frost.','garden-pipes'],
     tapB:[[2.5,1,-17.85], 'Garden tap B','Non-potable rainwater for the east beds. Irrigation stops before the WC reserve is reached.','garden-pipes'],
     pv: [[.97,4.04,2.75], 'South roof array','Twelve 460 W modules give 5.52 kWp DC. Surplus electricity can heat the water cylinder.','systems'],

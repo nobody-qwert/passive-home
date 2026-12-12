@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="gp-title gp-desc" viewBox="0 0 1060 850">
   <title id="gp-title">Garden plumbing on the provisional 25 × 40 m site</title>
-  <desc id="gp-desc">Four downpipes collect rain in a buried western tank. Separate screened intakes serve the indoor WC station and the garden pump. The seasonal branch serves two taps with no drinking water connection. The northwest well has its own frost-protected entry. Kitchen waste and WC waste join outside, separately from bathroom greywater.</desc>
+  <desc id="gp-desc">Four downpipes collect rain in a buried western tank. Separate screened intakes serve the indoor WC station and the garden pump. The seasonal branch serves two taps with no drinking water connection. The northwest well has its own frost-protected entry. Kitchen and bathroom greywater meet at an outside inspection chamber. The WC has its own foul drain.</desc>
   <defs>
     <style>
       .gp-flow{fill:none;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
@@ -34,7 +34,7 @@
     <path id="gp-collect" d="M449.85 675.8H144V512L157.25 493V477.5M449.85 519H181L157.25 494V477.5M143 468V436"/>
     <path id="gp-indoor" d="M157.25 477.5H171V492L176 497H349.75V515"/>
     <path id="gp-taps" d="M169 469L180 458V267.5H372.5V285"/>
-    <path id="gp-kitchen" d="M288.5 533.5V463H426.75V482"/>
+    <path id="gp-kitchen" d="M288.5 533.5V477H387.4"/>
     <path id="gp-sewer" d="M426.75 533.5V482L495 413.75V285"/>
     <path id="gp-bath" d="M387.4 533.5V477L468.75 395.65V334"/>
   </defs>
@@ -89,7 +89,7 @@
       <text x="185" y="125" class="gp-label" fill="#215c8a">Well</text>
       <path d="M363 433L369 445L375 433Z" fill="#2268a0"/>
       <use xlink:href="#gp-isolate" x="153.75" y="160" color="#2268a0"/>
-      <use xlink:href="#gp-isolate" x="369" y="482" color="#2268a0"/>
+      <use xlink:href="#gp-isolate" x="369" y="494" color="#2268a0"/>
     </g>
     <g id="gp-rain">
       <title>Four downpipes run to the screened storage tank. Its separate indoor takeoff feeds the non-potable WC station.</title>
@@ -109,13 +109,13 @@
       <use xlink:href="#gp-isolate" x="323" y="497" color="#007b68"/>
     </g>
     <g id="gp-drains">
-      <title>Kitchen and WC meet outdoors. The separate greywater route crosses below or above other lines without a joint.</title>
+      <title>Kitchen sink and clothes washer join shower and basin greywater at the outdoor inspection chamber. The WC drain remains separate.</title>
       <use xlink:href="#gp-bath" class="gp-border"/><use xlink:href="#gp-bath" class="gp-flow gp-grey"/>
       <use xlink:href="#gp-sewer" class="gp-border"/><use xlink:href="#gp-sewer" class="gp-flow gp-foul"/>
-      <use xlink:href="#gp-kitchen" class="gp-border"/><use xlink:href="#gp-kitchen" class="gp-flow gp-foul"/>
-      <path d="M462.75 382L468.75 369L474.75 382Z" fill="#8c5296"/>
-      <path d="M489 372L495 359L501 372ZM326 457L339 463L326 469Z" fill="#a45820"/>
-      <use xlink:href="#gp-clean" x="288.5" y="463"/><use xlink:href="#gp-clean" x="426.75" y="482"/>
+      <use xlink:href="#gp-kitchen" class="gp-border"/><use xlink:href="#gp-kitchen" class="gp-flow gp-grey"/>
+      <path d="M462.75 382L468.75 369L474.75 382ZM326 471L339 477L326 483Z" fill="#8c5296"/>
+      <path d="M489 372L495 359L501 372Z" fill="#a45820"/>
+      <use xlink:href="#gp-clean" x="288.5" y="477"/><use xlink:href="#gp-clean" x="426.75" y="482"/>
       <use xlink:href="#gp-clean" x="387.4" y="477"/><use xlink:href="#gp-clean" x="468.75" y="395.65"/>
       <use xlink:href="#gp-clean" x="495" y="413.75"/>
       <circle cx="468.75" cy="334" r="15" fill="#efe0f1" stroke="#8c5296" stroke-width="2"/>
@@ -123,7 +123,7 @@
       <use xlink:href="#gp-clean" x="468.75" y="334"/><use xlink:href="#gp-clean" x="495" y="285"/>
       <text x="472" y="291" text-anchor="end" class="gp-label" fill="#8d481e">Foul</text>
       <text x="445" y="340" text-anchor="end" class="gp-label" fill="#774380">Greywater</text>
-      <text x="290" y="554" text-anchor="middle" font-size="15" fill="#8d481e">K</text>
+      <text x="290" y="554" text-anchor="middle" font-size="15" fill="#774380">K</text>
       <text x="387" y="554" text-anchor="middle" font-size="15" fill="#774380">B</text>
       <text x="427" y="554" text-anchor="middle" font-size="15" fill="#8d481e">WC</text>
     </g>
@@ -149,8 +149,8 @@
       <path d="M0 34H52" class="gp-flow gp-roof"/><text x="68" y="40">Roof collection and overflow</text>
       <path d="M0 68H52" class="gp-flow gp-toilet"/><text x="68" y="74">Rain to indoor WC pump</text>
       <path d="M0 102H52" class="gp-flow gp-irrigation"/><text x="68" y="108">Seasonal rainwater for garden</text>
-      <path d="M0 136H52" class="gp-flow gp-foul"/><text x="68" y="142">Kitchen (K) and toilet waste</text>
-      <path d="M0 170H52" class="gp-flow gp-grey"/><text x="68" y="176">Bath (B) greywater</text>
+      <path d="M0 136H52" class="gp-flow gp-foul"/><text x="68" y="142">Foul waste · WC only</text>
+      <path d="M0 170H52" class="gp-flow gp-grey"/><text x="68" y="176">Kitchen (K) and bath (B) greywater</text>
       <use xlink:href="#gp-downpipe" x="8" y="210"/><text x="26" y="216">Downpipe</text>
       <use xlink:href="#gp-clean" x="202" y="210"/><text x="220" y="216">Cleanout</text>
       <use xlink:href="#gp-isolate" x="8" y="243" color="#335546"/><text x="26" y="249">Isolation valve</text>
