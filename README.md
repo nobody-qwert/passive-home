@@ -15,6 +15,10 @@ Visit [the local site](http://127.0.0.1:8000/). The root page forwards to `house
 ## Explore the design
 
 - In **3D model**, choose **3D plan** for a north-up overview or **Cutaway** to see the furnishings past the south wall. Drag to orbit and scroll or pinch to zoom. **Details** hides or shows the markers.
+- Select **[Plot](house-v1/index.html#plot)** to see the assumed 25 × 40 m site. The garden shed stores the cooled generator. Its operating pad is outdoors.
+- In **[Plumbing plan](house-v1/index.html#plumbing)**, select House or Garden and toggle individual pipe layers. The [connection diagram](house-v1/index.html#connections) traces the electric hot water cylinder, WC backup, irrigation and drains.
+- In **[Masonry heater](house-v1/index.html#heater)**, toggle combustion air, flue gases and stored heat. Look at the living and heater rooms in the walkthrough to see the locked glass and service doors.
+- Use **[Backup power](house-v1/index.html#backup)** to compare solar, battery, generator charging, independent generator bypass and a complete outage. The heater and transfer system need specialist design and commissioning.
 - Use **Shutters** in the exterior, garden or kitchen view to compare the five insulated shutters open and closed. The three south windows stay clear.
 - In **Walkthrough**, drag to look around. Hold the on-screen arrows or use W A S D to move. The left and right arrow keys turn the camera. Choose a room to jump there, including the heater room with its independent garden entrance. The reset button returns to the selected starting point. Without WebGL 2 the room selector displays still views.
 - In **Installation**, choose **Loads**, **Shutters** or **Kitchen** to see the corresponding drawing. In the floor comparison, 0 mm keeps perimeter insulation only and 50 mm represents the thin rigid board option.

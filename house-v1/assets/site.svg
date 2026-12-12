@@ -249,8 +249,8 @@
     <use xlink:href="#site-pad" x="398.75" y="398.75"/>
   </g>
   <g>
-    <title>Storage shed at 6 m east and 17.8 m north. Never operate the generator inside.</title>
-    <use xlink:href="#site-store" x="215" y="463.5"/>
+    <title>Storage shed at 8.2 m east and 17.15 m north. Never operate the generator inside.</title>
+    <use xlink:href="#site-store" transform="translate(253.5 474.875) scale(.81 .74)"/>
   </g>
   <g class="site-text" text-anchor="middle">
     <text x="328.75" y="566" fill="white" class="site-heading">14.20 × 7.30 m</text>
@@ -269,7 +269,7 @@
       <text x="356" y="290" text-anchor="end">Tap B</text>
     </g>
     <text class="site-name" x="423" y="403" text-anchor="start">Pad</text>
-    <text class="site-name" x="215" y="438">Shed</text>
+    <text class="site-name" x="252" y="452">Shed</text>
     <text transform="translate(527 594) rotate(-90)" text-anchor="middle" font-weight="600" font-size="15" fill="#5b6558">Maintenance access</text>
     <path d="M521 765V717M515 724L521 716L527 724" fill="none" stroke="#62715f" stroke-width="2"/>
     <text class="site-name" x="328" y="741" text-anchor="start">Entry</text>

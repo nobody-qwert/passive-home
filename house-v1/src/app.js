@@ -17,7 +17,7 @@
     materials: ['Materials', 'Proposed build-ups and selection criteria'],
     bom: ['Bill of materials', 'Casa Mureș · House v1 · 12 December 2026'],
     installation: ['Installation', 'Envelope details and inspection sequence'],
-    systems: ['Energy systems', 'Bedroom heat transfer, wood heating, hot water and roof solar'],
+    systems: ['Energy systems', 'Heating, solar power and generator backup'],
     sketches: ['Source sketches', 'Five studies from the original design']
   };
   const main=$('main'), body=document.body, title=$('#title'), subtitle=$('#subtitle');
@@ -128,7 +128,7 @@
   // Attach details to model coordinates rather than fixed screen pixels.
   const info={
     generator:[[4,.86,-11.35], '6 kW generator','Outdoor operation only. Use a compatible charger or an independent transfer to essential loads. Check clearances to homes, vents and openings.','backup'],
-    store:[[-6.5,2,-7.65], 'Garden store','Store the cooled, disconnected generator here only after verifying water protection and fire clearances. Never run it in the shed.','backup'],
+    store:[[-4.3,2,-7], 'Garden store','Store the cooled, disconnected generator here only after verifying water protection and fire clearances. Never run it in the shed.','backup'],
     well:[[-10,1,-27.35], 'Well','Test and treat the water before feeding the kitchen, bathroom and hot water cylinder. Confirm groundwater direction and sanitary setbacks.','garden-pipes'],
     cistern:[[-9.8,.22,-6.85], 'Buried cistern','Filtered roof water supplies the WC and garden through separate pumps. Keep the cover accessible for service.','garden-pipes'],
     pond:[[7.5,.1,-23.85], 'Rain-fed pond','Keep the pond isolated from both wastewater systems. Check safe edges, overflow and winter conditions.','water'],
@@ -280,7 +280,8 @@
     $('#gestures').textContent='Rendered views · WebGL unavailable';
     $('#gestures').classList.add('still');
     const views=all('#previews img[data-tall]').map(img=>({img,wide:img.src,tall:img.dataset.tall}));
-    let portrait=false;
+    const plotImage=$('#previews img[data-view="plot"]'),widePlot=plotImage.src;
+    let portrait=false,tallPlot=false;
     return panZoom($('#scene'),preview,(w,h,zoom,tx,ty)=>{
       if(!w||!h)return;
       // Both crops share the same horizontal field of view and centre.
@@ -289,13 +290,19 @@
         preview.classList.toggle('portrait',portrait);
         for(const view of views)view.img.src=portrait?view.tall:view.wide;
       }
-      const {azimuth,elevation,position,camera}=mode==='walk'?walkView(THREE,room):houseView(THREE,mode);
-      position(1440,725,1,0,0,azimuth,elevation);
+      if(tallPlot!==(w<h)){
+        tallPlot=w<h;
+        plotImage.src=tallPlot?plotImage.dataset.portrait:widePlot;
+      }
+      const vertical=mode==='plot'&&tallPlot;
+      const [pw,ph]=vertical?[800,1250]:[1440,725];
+      const {azimuth,elevation,position,camera}=mode==='walk'?walkView(THREE,room):houseView(THREE,mode,vertical);
+      position(pw,ph,1,0,0,azimuth,elevation);
       const exterior=mode==='outside'||mode==='garden';
-      const scale=zoom*(portrait&&exterior?Math.max(w,h/2)/1440:Math.min(w/1440,h/725));
+      const scale=zoom*(portrait&&exterior?Math.max(w,h/2)/pw:Math.min(w/pw,h/ph));
       const project=(x,y,z)=>{
         const point=new THREE.Vector3(x,y,z).project(camera);
-        return [w/2+tx+720*scale*point.x,h/2+ty-362.5*scale*point.y];
+        return [w/2+tx+pw/2*scale*point.x,h/2+ty-ph/2*scale*point.y];
       };
       updatePins({azimuth,elevation,project,camera});
     });

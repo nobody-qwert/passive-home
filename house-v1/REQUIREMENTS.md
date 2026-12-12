@@ -331,7 +331,7 @@ Only the **1,000 m²** area is known. The site drawing assumes a 25 × 40 m rect
 | Buried rainwater cistern | 2.70 east, 17.00 north. Provide surface access to the filter, intake and level sensor. |
 | Seasonal garden taps | A at 4.00 east, 21.00 north. B at 15.00 east, 28.00 north. |
 | Outdoor generator pad | Centre 16.50 east, 21.50 north. Trial 2.10 × 1.80 m pad, open to the sky. |
-| Garden shed | Centre 6.00 east, 17.80 north. Storage for the cooled, disconnected machine only, subject to fire and water protection review. |
+| Garden shed | Centre 8.20 east, 17.15 north. Trial 1.80 × 1.30 m shed. Storage for the cooled, disconnected machine only, subject to fire and water protection review. |
 | Rainwater entry | 13.70 east, 13.80 north. Dedicated sleeve to the east pump bay in the heater room. |
 | Well entry | 13.92 east, 13.80 north. Separate sleeve to the same bay. Confirm real pipe spacing, frost protection and foundation clearances. |
 | Greywater collection | 20.50 east, 25.20 north only if authorised and downgradient |
@@ -340,7 +340,7 @@ Only the **1,000 m²** area is known. The site drawing assumes a 25 × 40 m rect
 
 Points locate indicative centres. Check setbacks to the nearest edges and all neighbouring receptors. Keep the east service route and covers available for inspection and pump-out. Check vehicle loading, turning and hose reach before fixing the garden. Retain the option to connect to a public sewer.
 
-The [3D plot](#plot) shows the generator at its operating position. The pad centre is 7.70 m north of the house wall and about 6.87 m from the nominal eave. Verify the actual machine, exhaust, gutters, all air openings and neighbouring buildings on site. Keep a safe handling route between store and pad. Check noise, fire separation and spill containment. The proposed shed centre is about 20.01 m from the well, so part of the footprint lies inside the 20 m review circle. Allow no fuel storage there. Relocate the store if its use cannot be approved.
+The [3D plot](#plot) shows the generator at its operating position. The pad centre is 7.70 m north of the house wall and about 6.87 m from the nominal eave. Verify the actual machine, exhaust, gutters, all air openings and neighbouring buildings on site. Keep a safe handling route between store and pad. Check noise, fire separation and spill containment. The proposed shed centre is about 21.13 m from the well. Check the nearest edge and all groundwater protection zones. Allow no fuel storage there. Relocate the store if its use cannot be approved.
 
 **Groundwater is a deciding factor.** For independent supplies, [Romanian I9-2022, sections 9.1–9.6](https://legislatie.juridice.ro/act/abe6f157e9eb) gives a 20 m separation to a potential pollution source downstream of the well and 50 m upstream. The drawing tests only the 20 m case. The WC and greywater tank centres are approximately 21.69 m and 21.80 m from the proposed well. Tank edges, other sources of pollution, neighbouring lots and sanitary protection zones still need checking. North on the page tells us nothing about groundwater flow. If the 50 m case applies, even the plot diagonal is too short. Resolve the water source and sewer solution with a hydrogeologist and DSP Mureș before drilling or excavation.
 
@@ -487,6 +487,8 @@ The **six equipment points** serve the induction hob, electric oven, clothes was
 ### Distribution and cable access
 
 Reserve the west wall of the entry vestibule for the enclosed house distribution board. Check working space, door swings and the escape route. Keep it separate from the hybrid inverter and wet pump bay in the heater room. Label grid, solar and any backup supplies and their isolation points.
+
+The **G** marker reserves an outdoor generator inlet on the north wall between the garden doors. Keep cables out of doorways, paths and wet areas. Coordinate a protected, serviceable route from the garden pad, separate from the water pipes. Have the electrician verify the final position, working clearance, source isolation and weather protection.
 
 Run horizontal conduits in the accessible ceiling service space below the airtight layer. Drop vertically to switches and sockets in removable wall linings on the room side of the air barrier. Provide accessible pull boxes and spare conduits with draw cords so cables can be replaced without cutting plaster. Separate mains, solar DC and extra-low-voltage controls or data into distinct routes. Keep clear of pipes, the heater and flue. Seal unavoidable envelope penetrations and restore fire separation. Photograph and dimension routes before closing the linings.
 

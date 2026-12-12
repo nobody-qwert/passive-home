@@ -23,7 +23,7 @@
     <path id="pl-grey-run" d="M925 104V115H1045V-79M1009 101V115"/>
     <path id="pl-well-run" d="M852-67V132M376 101V55H1075V204H1067M416 55V92H450V103M913 55V101M992 55V101"/>
     <path id="pl-hot-run" d="M1057 192V69H398V101M937 69V101M1015 69V101"/>
-    <path id="pl-flush-run" d="M830-67V172H895V158H1358V124M852 154V172"/>
+    <path id="pl-flush-run" d="M830-67V172H895V158H1358V124M852 154V161H830"/>
   </defs>
 
   <g class="pl-text">
@@ -98,8 +98,8 @@
     <use xlink:href="#pl-flush-run" class="pl-pipe pl-r"/>
     <path d="M821-70L830-51L839-70ZM1196 150L1212 158L1196 166Z" fill="#007b68"/>
     <path d="M842 144V154H862V144" fill="none" stroke="#007b68" stroke-width="4"/>
-    <circle cx="852" cy="172" r="5.8" fill="#007b68"/>
-    <use xlink:href="#pl-station" x="830" y="107"/>
+    <circle cx="830" cy="161" r="5.8" fill="#007b68"/>
+    <use xlink:href="#pl-station" x="850" y="172"/>
     <use xlink:href="#pl-valve" x="830" y="-13"/>
     <use xlink:href="#pl-valve" x="1306" y="158"/>
     <use xlink:href="#pl-port" x="1358" y="124"/>

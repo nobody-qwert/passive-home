@@ -76,6 +76,8 @@ def previews():
             attrs = [f'data-view="{image}"', f'src="{data(f"assets/{image}.webp","image/webp")}"']
             if mode in ('outside', 'garden'):
                 attrs.append(f'data-tall="{data(f"assets/{image}-tall.webp","image/webp")}"')
+            if mode == 'plot':
+                attrs.append(f'data-portrait="{data("assets/plot-tall.webp","image/webp")}"')
             if image != 'outside':
                 attrs.append('hidden')
             label = alt + (', shutters closed' if state else '')

@@ -38,7 +38,7 @@ function plotModel({T,site,box,put,round,shade,matte,wood,walnut,trim,zinc,stone
   path(11.8,34.4,16.9,34.4,1.15);
   path(11.8,24,16.5,24,.9);
   path(16.5,24,16.5,21.5,.9);
-  path(11.8,18,6.8,18,.9);
+  path(11.8,17.15,9.1,17.15,1.15);
   path(15,29,4.7,29,.92);
   path(5,29,5,21,.78);
   path(4.7,29,2.5,34.9,.76);
@@ -50,7 +50,7 @@ function plotModel({T,site,box,put,round,shade,matte,wood,walnut,trim,zinc,stone
   function bush(e,n,r,h,i){
     put(plot,crown,leaf[i%5],x(e),h*.52-.13,z(n),r,h*.7,r*.9,.12,pick()*3,.23);
   }
-  for(const [e,centres] of [[6.5,[23,26.4]],[9.6,[31.9]],[13.62,[26.15,31.1]],[16.38,[26.15,31.1]]]){
+  for(const [e,centres] of [[6.15,[23,26.4]],[9.6,[31.9]],[13.62,[26.15,31.1]],[16.38,[26.15,31.1]]]){
     for(const n of centres){
       shadow(e,n,1.5,3.2);
       land(walnut,e,n,.18,1.47,3.22,.36);
@@ -112,15 +112,16 @@ function plotModel({T,site,box,put,round,shade,matte,wood,walnut,trim,zinc,stone
     land(stone,e,n-.108,.72,.16,.03,.15);
   }
   // Enclosed store for the cooled, disconnected machine. Its pad is separate.
-  shadow(6,17.8,2.4,2.12);
-  land(wood,6,17.8,1.05,2.2,1.8,2.1);
-  for(let i=0;i<14;i++)land(walnut,4.95+i*.16,16.89,1,.028,.05,2);
-  land(trim,7.11,17.8,.99,.05,1.36,1.98);
-  land(walnut,7.14,17.8,.99,.035,1.27,1.9);
-  land(zinc,7.17,17.8,.99,.035,.04,1.9);
+  const storeE=8.2, storeN=17.15;
+  shadow(storeE,storeN,2,1.56);
+  land(wood,storeE,storeN,1.05,1.8,1.30,2.1);
+  for(let i=0;i<12;i++)land(walnut,storeE-.88+i*.16,storeN-.66,1,.028,.05,2);
+  land(trim,storeE+.91,storeN,.99,.05,1.18,1.98);
+  land(walnut,storeE+.94,storeN,.99,.035,1.10,1.90);
+  land(zinc,storeE+.97,storeN,.99,.035,.04,1.9);
   for(const s of [-1,1]){
-    box(plot,zinc,x(6),2.13,z(17.8)+s*.53,2.52,.12,1.18,.37*s);
-    for(let i=0;i<8;i++)box(plot,trim,x(4.85+i*.33),2.19,z(17.8)+s*.53,.027,.039,1.18,.37*s);
+    box(plot,zinc,x(storeE),2.09,z(storeN)+s*.39,2.04,.12,.87,.37*s);
+    for(let i=0;i<7;i++)box(plot,trim,x(storeE-.99+i*.33),2.15,z(storeN)+s*.39,.027,.039,.87,.37*s);
   }
   const orange=matte('#de7528');
   land(stone,16.5,21.5,.075,2.1,1.8,.146);

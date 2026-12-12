@@ -58,6 +58,12 @@
     <text x="1246" y="572">Bedroom 2</text>
   </g>
   <g id="el-outlets">
+    <g><title>Generator inlet on the outer face of the north wall. Provide separate source transfer and weather protection.</title>
+      <path d="M610 -10V-44L583 -60" fill="none" stroke="#246452" stroke-width="2.5"/>
+      <rect x="591" y="-19" width="38" height="30" fill="#26604c" stroke="white" stroke-width="2" rx="6"/>
+      <text x="610" y="3" class="el-letter">G</text>
+      <text x="540" y="-70" font-size="18" font-weight="600" fill="#24543f">Generator inlet</text>
+    </g>
     <g><title>Entry · Main distribution board on the west wall</title><use xlink:href="#el-board" x="490" y="523"/></g>
     <g><title>Pantry · Chest freezer, service and provisional fridge point</title>
       <use xlink:href="#el-outlet" x="69" y="83"/>

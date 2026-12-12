@@ -1,6 +1,6 @@
 // A perspective lens for the site, and a measured orthographic overview indoors.
 // The fallback images and their interactive markers use these same camera matrices.
-function houseView(T,mode) {
+function houseView(T,mode,portrait=false) {
   const plot=mode==='plot', inside=mode==='inside'||mode==='cutaway'||plot, rear=mode==='garden';
   if(mode==='kitchen'){
     const camera=new T.PerspectiveCamera(54,2,.028,260);
@@ -40,7 +40,7 @@ function houseView(T,mode) {
     camera.updateProjectionMatrix();
     return density;
   };
-  if(plot)return {camera,position,azimuth:1.28,elevation:.78};
+  if(plot)return {camera,position,azimuth:portrait?.13:1.28,elevation:.78};
   if(mode==='inside')return {camera,position,azimuth:0,elevation:Math.PI/2};
   return {camera,position,azimuth:inside?.14:rear?Math.PI+.43:.53,elevation:inside?1.075:rear?.081:.084};
 }
@@ -182,8 +182,8 @@ function modelViewer(canvas,onCamera,mode='outside') {
       {left:-14,right:14,top:11,bottom:-11,far:48});
     sun.shadow.camera.updateProjectionMatrix();
     sun.position.set(...(plot?[-22,34,8]:walking?[-6,8,17]:kitchen?[5,12,3]:inside?[-4,29,6]:[-14.5,12,10.7]));
-    view=walking?walkView(T,room):houseView(T,mode);
-    azimuth=plot&&canvas.clientWidth<canvas.clientHeight?.13:view.azimuth;
+    view=walking?walkView(T,room):houseView(T,mode,canvas.clientWidth<canvas.clientHeight);
+    azimuth=view.azimuth;
     elevation=view.elevation;
     zoom=1;panX=panY=0;
     invalidate();

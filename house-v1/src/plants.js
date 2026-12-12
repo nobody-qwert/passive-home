@@ -376,7 +376,7 @@ export function plantGarden(THREE, parent, orchard=false) {
 
   if(orchard){
     for(const [e,n,h,r] of [[7.2,36.8,4.6,1.86],[10.9,37.5,5.3,1.95],[15.2,37.4,4.4,1.73],
-      [2.4,26.5,4.2,1.61],[2.5,30.7,5.4,1.92],[8.5,19.8,3.4,1.42],[22.8,37.46,4.33,1.52]]){
+      [2.4,26.5,4.2,1.61],[2.5,30.7,5.4,1.92],[6,19.8,3.4,1.42],[22.8,37.46,4.33,1.52]]){
       tree(e-12.5,10.15-n,h,r,0x596c35,0xb7bf69);
     }
     bark.finish('Orchard trunks',new THREE.MeshLambertMaterial({vertexColors:true}));

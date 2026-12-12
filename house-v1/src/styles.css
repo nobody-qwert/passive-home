@@ -513,6 +513,7 @@ main[data-page=walk] .walk-foot{display:flex;align-items:center;justify-content:
   .nav-group+.nav-group{margin-top:17px}
 }
 @media (max-width:1050px){
+  #modes button{padding-inline:6px;font-size:12px}
   .nav-group+.nav-group{margin-top:13px}
 }
 @media (max-height:830px){
