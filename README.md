@@ -18,6 +18,12 @@ Visit [the local site](http://127.0.0.1:8000/). The root page forwards to `house
 - Use **Shutters** in the exterior, garden or kitchen view to compare the five insulated shutters open and closed. The three south windows stay clear.
 - In **Walkthrough**, drag to look around. Hold the on-screen arrows or use W A S D to move. The left and right arrow keys turn the camera. Choose a room to jump there, including the heater room with its independent garden entrance. The reset button returns to the selected starting point. Without WebGL 2 the room selector displays still views.
 - In **Installation**, choose **Loads**, **Shutters** or **Kitchen** to see the corresponding drawing. In the floor comparison, 0 mm keeps perimeter insulation only and 50 mm represents the thin rigid board option.
+- Choose **Floor plan → Airflow** to see the proposed winter paths at both bedroom doors. **Energy systems** estimates passive heat transfer for different temperature gaps, free grille areas and blocked returns. Both assemblies need fire and ventilation review and are listed for quotation in the budget.
+- In **[Bill of materials](house-v1/index.html#bom)**, expand any item for its takeoff and price source. Filter by supplier, group or price basis. Edit quantities and unit prices including VAT, then save the complete CSV before reloading. The Excel template retains the base estimate.
+
+## Material costs
+
+The [Excel workbook](house-v1/BOM.xlsx) has an editable purchase list, calculated subtotals and scope notes. The [CSV](house-v1/BOM.csv) has the same base quantities and links. The [PDF](house-v1/BOM.pdf) is a print snapshot. A comparable product gives a price reference only. Confirm final specifications, stock and delivery in Mureș. Blank offers, retail freight, labour, site works, design fees and contingency are excluded from the base estimate.
 
 ## Edit and rebuild
 
@@ -28,6 +34,8 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r house-v1/requirements.txt
 .venv/bin/python house-v1/build.py
 ```
+
+Update supplier records in `house-v1/prices/*.csv`. Run the build to refresh `BOM.csv`, `BOM.xlsx` and the self-contained page. To update the print snapshot, run `libreoffice --headless --convert-to pdf --outdir house-v1 house-v1/BOM.xlsx`. Save personal offers in a separate workbook to keep them across builds.
 
 Include the rebuilt `house-v1/index.html` with source changes. The five original files in `house-v1/originals/` are ignored by Git. Back them up separately. The build uses the WebP copies in `house-v1/assets/sketches/`.
 

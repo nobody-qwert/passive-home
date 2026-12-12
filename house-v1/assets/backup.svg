@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="backup-paths" viewBox="0 0 960 454" role="img" aria-labelledby="backup-title backup-desc" data-state="sun">
+  <title id="backup-title">Backup power sources and load priorities</title>
+  <desc id="backup-desc">Surplus solar energy supplies essentials, charges the battery and heats water.</desc>
+  <defs>
+    <marker id="backup-idle" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#b9c1bb"/></marker>
+    <marker id="backup-live" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#287052"/></marker>
+  </defs>
+  <style>
+    #backup-paths{font-family:Inter,Arial,sans-serif;font-size:16px;fill:#56635a;letter-spacing:0}
+    #backup-paths .bp-name{font-size:18px;font-weight:650;letter-spacing:-.4px;fill:#233a30}
+    #backup-paths .bp-caption{font-size:14px;letter-spacing:1.55px;font-weight:650}
+    #backup-paths .bp-status{font-size:15px;font-weight:600;fill:#647168}
+    #backup-paths .bp-box{fill:#fffefa;stroke:#d4d9d3;stroke-width:1.5}
+    #backup-paths .bp-icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#768078}
+    #backup-paths .bp-link{fill:none;stroke:#b9c1bb;stroke-width:2.5;stroke-dasharray:6 5;marker-end:url(#backup-idle)}
+    #backup-paths .bp-on.bp-link{stroke:#287052;stroke-width:3.5;stroke-dasharray:none;marker-end:url(#backup-live)}
+    #backup-paths[data-state="battery"] [data-path="battery"]{marker-start:url(#backup-live);marker-end:none}
+    #backup-paths .bp-on .bp-box{stroke:#88ad97;fill:#ebf4eb}
+    #backup-paths .bp-on .bp-status{fill:#1e5c41}
+    #backup-paths .bp-on .bp-icon{color:#287052}
+    #backup-paths .bp-blocked .bp-box{stroke:#cfab8f;fill:#fcf1e7}
+    #backup-paths .bp-blocked .bp-status{fill:#8c4723}
+  </style>
+  <rect width="960" height="454" fill="#fbfaf6"/>
+  <text x="25" y="33" class="bp-caption" id="backup-scenario">SOLAR SURPLUS</text>
+  <path d="M589 28h36" fill="none" stroke="#287052" stroke-width="3.5" marker-end="url(#backup-live)"/>
+  <text x="636" y="33" font-size="15">Supplying</text>
+  <path d="M746 28h36" fill="none" stroke="#b9c1bb" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="795" y="33" font-size="15">Idle or isolated</text>
+
+  <path class="bp-link bp-on" data-path="pv" d="M232 109H290"/>
+  <path class="bp-link bp-on" data-path="battery" d="M292 224H234"/>
+  <path class="bp-link" data-path="charge" d="M232 335H386Q398 335 398 323V256"/>
+  <path class="bp-link" data-path="bypass" d="M232 396H633Q645 396 645 384V290"/>
+  <path class="bp-link bp-on" data-path="output" d="M502 224H555"/>
+  <path class="bp-link bp-on" data-path="essential" d="M733 224H774"/>
+  <path class="bp-link bp-on" data-path="water" d="M645 167V118Q645 106 657 106H774"/>
+  <text x="414" y="309" font-size="15">Approved AC input</text>
+  <text x="439" y="422" font-size="16" text-anchor="middle" font-weight="550">Independent generator bypass</text>
+
+  <g data-device="pv" class="bp-on">
+    <rect x="25" y="59" width="207" height="99" rx="13" class="bp-box"/>
+    <g class="bp-icon" transform="translate(40 89)">
+      <path d="M6 4H36L42 31H0ZM21 31V38M12 38H30M4 13H38M2 22H40M16 4L14 31M26 4L28 31"/>
+    </g>
+    <text x="98" y="89" class="bp-name">Roof solar</text>
+    <text x="98" y="112">5.52 kWp</text>
+    <text x="98" y="138" class="bp-status">Generating</text>
+  </g>
+  <g data-device="battery" class="bp-on">
+    <rect x="25" y="176" width="207" height="99" rx="13" class="bp-box"/>
+    <g class="bp-icon" transform="translate(41 209)">
+      <rect x="0" y="3" width="37" height="26" rx="4"/>
+      <path d="M38 12h3v8h-3M8 11v10M15 11v10M22 11v10M29 11v10"/>
+    </g>
+    <text x="98" y="206" class="bp-name">Battery</text>
+    <text x="98" y="229">Storage</text>
+    <text x="98" y="255" class="bp-status">Charging</text>
+  </g>
+  <g data-device="gen">
+    <rect x="25" y="303" width="207" height="126" rx="13" class="bp-box"/>
+    <g class="bp-icon" transform="translate(39 347)">
+      <rect x="1" y="2" width="42" height="32" rx="5"/>
+      <path d="M1 11h42M9 34v4M35 34v4M27 16h10M27 21h10M27 26h10"/>
+      <circle cx="14" cy="22" r="7"/><path d="M12 22h4M14 20v4"/>
+    </g>
+    <text x="98" y="333" class="bp-name">Generator</text>
+    <text x="98" y="356">6 kW petrol</text>
+    <text x="98" y="379">Open-air pad</text>
+    <text x="98" y="407" class="bp-status">Off</text>
+  </g>
+  <g data-device="inverter" class="bp-on" text-anchor="middle">
+    <rect x="292" y="84" width="210" height="170" rx="13" class="bp-box"/>
+    <g class="bp-icon" transform="translate(376 104)">
+      <rect width="42" height="39" rx="5"/>
+      <path d="M6 33L36 6M6 9h12M6 14h2m3 0h2m3 0h2M23 29q3-7 6 0t6 0"/>
+    </g>
+    <text x="397" y="174" class="bp-name">Inverter / charger</text>
+    <text x="397" y="198">Heater room</text>
+    <text x="397" y="230" class="bp-status">Solar + charge</text>
+  </g>
+  <g data-device="transfer" class="bp-on" text-anchor="middle">
+    <rect x="557" y="167" width="176" height="121" rx="13" class="bp-box"/>
+    <text x="645" y="203" class="bp-name">Source transfer</text>
+    <text x="645" y="227">Interlocked</text>
+    <text x="645" y="262" class="bp-status">Inverter</text>
+  </g>
+  <g data-device="water" class="bp-on" text-anchor="middle">
+    <rect x="776" y="59" width="159" height="93" rx="13" class="bp-box"/>
+    <text x="855.5" y="88" class="bp-name">Hot water</text>
+    <text x="855.5" y="111">2 kW element</text>
+    <text x="855.5" y="135" class="bp-status">Surplus only</text>
+  </g>
+  <g data-device="essential" class="bp-on" text-anchor="middle">
+    <rect x="776" y="167" width="159" height="121" rx="13" class="bp-box"/>
+    <text x="855.5" y="203" class="bp-name">Essentials</text>
+    <text x="855.5" y="227">Priority loads</text>
+    <text x="855.5" y="262" class="bp-status">Supplied</text>
+  </g>
+  <g font-size="15">
+    <text x="699" y="338" class="bp-caption">BACKUP PRIORITY</text>
+    <text x="699" y="365">Heating controls, circulation,</text>
+    <text x="699" y="387">freezer and selected lights.</text>
+    <text x="699" y="409">Stage water pumps separately.</text>
+  </g>
+</svg>

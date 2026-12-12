@@ -1,0 +1,73 @@
+<section class="view article" id="bom" hidden>
+  <div class="budget">
+    <div class="budget-summary">
+      <div>
+        <span>Priced subtotal · RON</span>
+        <strong id="budgetTotal"></strong>
+        <small id="budgetCount"></small>
+      </div>
+      <div>
+        <span>Store purchases</span>
+        <strong id="budgetRetail"></strong>
+        <small>Dedeman <b id="budgetDedeman"></b></small>
+        <small>Leroy Merlin <b id="budgetLeroy"></b></small>
+      </div>
+      <div>
+        <span>Concrete company</span>
+        <strong id="budgetConcrete"></strong>
+        <small id="budgetVolume"></small>
+        <small id="budgetHaul"></small>
+      </div>
+      <div>
+        <span>Open quotes</span>
+        <strong id="budgetMissing"></strong>
+        <button id="budgetQuotes" class="jump">Review exclusions [icon:next]</button>
+        <small id="budgetAdded" hidden></small>
+      </div>
+    </div>
+    <p class="budget-scope">This preliminary estimate excludes blank lines, general labour, retail delivery, site works, design fees and contingency. Confirm local stock, final dimensions and equipment specifications before ordering.</p>
+    <details class="budget-basis">
+      <summary>Cost by group and pricing assumptions</summary>
+      <div>
+        <div id="budgetGroups"></div>
+        <div>
+          <p id="budgetSplit"></p>
+          <p><b>Listed</b> uses a specific product price. <b>Comparable</b> uses a similar size, product or contractor rate. Custom windows use prices scaled by area. Check promotions, compatibility and actual offers in Mureș. Quantities are provisional throughout.</p>
+          <p>The estimate uses the <a href="#materials">300 mm BCA wall</a>, 200 mm exterior wool, 400 mm ceiling wool and 50 mm rigid floor board. Set the floor board quantity to zero to compare perimeter insulation alone. For a bulk gravel offer, enter a quantity of one and the full price of the lot.</p>
+          <p>Retail prices are used as displayed. The <a href="https://comenzibeton.ro/beton/mures/targu-mures" target="_blank" rel="noopener noreferrer">Târgu Mureș concrete guide</a> supplies midpoint rates for concrete and delivery. The estimate assumes eight trips of 30 billed kilometres and four two-hour <a href="https://comenzibeton.ro/beton-cu-pompa" target="_blank" rel="noopener noreferrer">pump visits</a>. Contractor rates include an assumed <a href="{{vat}}" target="_blank" rel="noopener noreferrer">21% VAT</a>. Obtain a local offer including placing and finishing.</p>
+          <p>Ask for quotes on the masonry heater, generator transfer and storage, central ventilation, insulated shutters, well, rainwater controls and wastewater tanks. Land, the optional pond, loose furniture, commissioning and permitting sit outside this estimate.</p>
+        </div>
+      </div>
+    </details>
+    <div class="budget-actions">
+      <h2>Purchase list</h2>
+      <a class="btn" href="{{xlsx}}" download="BOM.xlsx">[icon:download] Excel template</a>
+      <button class="btn" id="budgetExport">[icon:download] Save CSV</button>
+    </div>
+    <p class="budget-hint">Edit quantities and prices including VAT. Expand an item for the calculation and source. Save all edits to CSV before reloading. Excel contains the original estimate.</p>
+    <div class="budget-filters">
+      <input id="budgetSearch" type="search" placeholder="Find an item or product…" aria-label="Search purchases">
+      <select id="budgetGroup" aria-label="Work group"><option value="">All groups</option></select>
+      <select id="budgetStore" aria-label="Supplier">
+        <option value="">All suppliers</option><option>Dedeman</option><option>Leroy Merlin</option>
+        <option>Contractor</option><option>To confirm</option>
+      </select>
+      <select id="budgetKind" aria-label="Price basis">
+        <option value="">All prices</option><option value="priced">Listed</option>
+        <option value="proxy">Comparable</option><option value="quote">Quote lines</option>
+        <option value="blank">Missing prices</option><option value="changed">Edited lines</option>
+      </select>
+      <button id="budgetClear" class="text-btn">Clear filters</button>
+    </div>
+    <div class="budget-results">
+      <output id="budgetShown"></output>
+      <button class="text-btn" id="budgetReset" hidden>[icon:reset] Reset edits</button>
+    </div>
+    <table id="budgetList" aria-label="Bill of materials in RON">
+      <thead><tr><th>Item &amp; source</th><th>Basis</th><th>Quantity</th><th>Unit</th><th>RON / unit</th><th>Line RON</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="budgetEmpty" hidden>No matching items. Clear the filters to see the full list.</p>
+  </div>
+  <script type="application/json" id="budgetData">{{items}}</script>
+</section>

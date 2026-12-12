@@ -1,0 +1,46 @@
+#plumbing .prose{padding-top:20px}
+.pl-toolbar,.pl-modes label{display:flex;align-items:center}
+.pl-toolbar{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pl-modes label{position:relative;cursor:pointer;font-size:13px;font-weight:550;padding:0 15px;height:34px;border-radius:7px;gap:7px}
+.pl-modes input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pl-modes label:has(:checked){background:var(--forest);color:#fff}
+.pl-modes label:has(:focus-visible){outline:3px solid #337758;outline-offset:3px}
+.pl-controls button[aria-pressed=true]{color:var(--forest);background:var(--sage)}
+.pl-controls :is([data-layer=pl-cold],[data-layer=gp-well])[aria-pressed=true]{background:#e2eef7;color:#235678}
+.pl-controls [data-layer=pl-hot][aria-pressed=true]{background:#fce5e3;color:#a9322d}
+.pl-controls :is([data-layer=pl-flush],[data-layer=gp-rain])[aria-pressed=true]{background:#e0f2ed;color:#006554}
+.pl-controls [data-layer=pl-foul][aria-pressed=true]{background:#faebdd;color:#86441e}
+.pl-controls :is([data-layer=pl-grey],[data-layer=gp-drains])[aria-pressed=true]{background:#f1e8f4;color:#74417c}
+.pl-controls [data-layer=gp-garden][aria-pressed=true]{background:#e8efd9;color:#456321}
+#plumbing .detail{margin:16px 0}
+#plumbing .note{margin:0 0 24px}
+.pl-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:12px 0 24px;font-size:14px}
+#plumbing .pl-notes h3{margin:0 0 7px;font-size:17px}
+#plumbing .pl-notes p{margin:0}
+@media screen{
+  #plumbing .pl-print,#plumbing:has(#pl-indoor:checked) .pl-outside,#plumbing:has(#pl-outdoor:checked) .pl-inside{display:none}
+  #plumbing .diagram-zoom{display:flex;margin:0 auto 15px}
+  #plumbing .detail:not(.large)>svg{min-width:0;max-height:max(510px,calc(100dvh - 247px))}
+  #plumbing .detail.large{max-height:70dvh}
+  #pl-home .detail.large>svg{min-width:1516px}
+  #pl-lot .detail.large>svg{min-width:1120px}
+}
+@media screen and (max-width:980px){
+  .pl-notes{grid-template-columns:1fr;gap:20px}
+}
+@media screen and (max-width:680px){
+  .pl-toolbar .seg{flex:1 1 100%;max-width:100%}
+  .pl-toolbar .seg label,.pl-toolbar .seg button{flex:1;justify-content:center;white-space:nowrap;font-size:12px;padding:2px 6px}
+  #plumbing .prose{padding-top:10px}
+  .pl-toolbar{gap:8px}
+}
+@media print{
+  #plumbing .pl-toolbar,#plumbing .diagram-zoom,#plumbing .note{display:none}
+  #plumbing .prose{max-width:none;padding:0}
+  #plumbing .detail{margin:0;overflow:visible}
+  #plumbing .detail>svg{min-width:0;height:174mm}
+  #plumbing .pl-notes{font-size:9pt;gap:14px;line-height:1.35;margin-top:3mm}
+  #plumbing .pl-notes h3{font-size:10pt}
+  #plumbing .pl-print{font-size:15pt;margin:0 0 3mm}
+  #pl-lot,#connections{break-before:page}
+}

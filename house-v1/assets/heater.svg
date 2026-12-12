@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 612" width="1140" height="612" role="img" aria-labelledby="mh-title mh-desc">
+  <title id="mh-title">Wood storage heater in two schematic sections</title>
+  <desc id="mh-desc">On the left, a side section shows the north utility door facing a gasketed viewing pane on the south living room side. A sealed duct supplies the firebox from outdoors. On the right, a transverse section shows hot gases rising in the core, descending in two side channels, then reaching the chimney through a low collector. No flue gases enter the rooms. These illustrations are conceptual and have no construction dimensions.</desc>
+  <defs>
+    <pattern id="mh-clay" width="60" height="36" patternUnits="userSpaceOnUse">
+      <rect width="60" height="36" fill="#c68462"/>
+      <path d="M0 0H60V18H0Z" fill="#bc7757"/>
+      <path d="M0 1H60M0 19H60M1 1V19M31 19V37" fill="none" stroke="#f4d0b1" stroke-width="2"/>
+    </pattern>
+    <pattern id="mh-lining" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <rect width="10" height="10" fill="#ebcf9f"/>
+      <path d="M0 0V10" stroke="#c3a576" stroke-width="2"/>
+    </pattern>
+    <pattern id="mh-stone" width="25" height="20" patternUnits="userSpaceOnUse">
+      <rect width="25" height="20" fill="#dad6ca"/>
+      <path d="M4 3l4 4H3ZM13 11l6 1-3 4ZM19 4h3M3 15h3" stroke="#aba799" fill="none"/>
+    </pattern>
+    <linearGradient id="mh-iron" x2="1" y2="0">
+      <stop stop-color="#29302e"/><stop offset=".46" stop-color="#67706b"/><stop offset="1" stop-color="#353932"/>
+    </linearGradient>
+    <linearGradient id="mh-gas" x2="0" y2="1">
+      <stop stop-color="#923d23"/><stop offset=".48" stop-color="#694436"/><stop offset="1" stop-color="#424a47"/>
+    </linearGradient>
+    <radialGradient id="mh-glow" cx=".5" cy=".9" r=".72">
+      <stop stop-color="#fa9a29"/><stop offset=".52" stop-color="#993b17"/><stop offset="1" stop-color="#412f28"/>
+    </radialGradient>
+    <linearGradient id="mh-gold" x2="0" y2="1">
+      <stop stop-color="#fd7e26"/><stop offset=".55" stop-color="#ffb534"/><stop offset="1" stop-color="#feeb80"/>
+    </linearGradient>
+    <g id="mh-fire">
+      <ellipse cx="0" cy="-2" rx="76" ry="7" fill="#241f1b"/>
+      <path d="M-47-18C-68-46-42-67-49-91Q-25-72-25-48C-30-95 11-95 3-139C51-100 10-74 34-56Q33-85 57-99C38-67 82-58 52-20Q4 14-47-18Z" fill="#ec6222"/>
+      <path d="M-33-14C-55-41-34-50-38-67C-25-54-16-47-16-33C-17-75 10-68 7-111C32-76 6-67 25-35Q35-66 46-67Q39-54 49-41Q59-22 35-12Z" fill="url(#mh-gold)"/>
+      <path d="M-16-13C-27-33-9-34-8-51Q0-45 0-33Q16-57 8-69C35-53 18-30 30-20L21-14Z" fill="#fff1a7"/>
+      <g fill="#70371d" stroke="#3b241b" stroke-width="2">
+        <path d="M-67-12L32-29L53-20L-45-3Z"/><path d="M-48-31L53-12L52-1L-50-18Z"/>
+      </g>
+      <path d="M-37-22L32-10M-56-10L-32-14M9-20L30-24" stroke="#f28a39" stroke-width="3"/>
+      <ellipse cx="51" cy="-7" rx="7" ry="6" fill="#c88346" stroke="#3b241b" stroke-width="2"/>
+      <path d="M-43-103l2-4M29-103l3-7M38-86l3-4" stroke="#ffb83c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <marker id="mh-blue-tip" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" refX="12" refY="7.5" orient="auto">
+      <path d="M0 0L14 7.5L0 15L3 7.5Z" fill="#2079a5"/>
+    </marker>
+    <marker id="mh-gas-tip" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" refX="12" refY="7.5" orient="auto">
+      <path d="M0 0L14 7.5L0 15L3 7.5Z" fill="#ffdb83"/>
+    </marker>
+    <marker id="mh-dot" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" refX="3.5" refY="3.5">
+      <circle cx="3.5" cy="3.5" r="3" fill="#536859"/>
+    </marker>
+    <style>
+      .mh-label{font-size:14px;letter-spacing:1.35px;font-weight:650;fill:#536659}
+      .mh-edge{stroke:#493d31;stroke-width:1.65;stroke-linejoin:round}
+      .mh-line{fill:none;stroke:#536859;stroke-width:1.4;marker-end:url(#mh-dot)}
+      .mh-flow{stroke:#ffdb83;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none;marker-end:url(#mh-gas-tip)}
+      .mh-supply{stroke:#2079a5;stroke-width:4;stroke-linecap:round;fill:none;marker-end:url(#mh-blue-tip)}
+      .mh-wave{fill:none;stroke:#b95329;stroke-width:3.3;stroke-linecap:round}
+    </style>
+  </defs>
+  <g font-family="Inter,Arial,sans-serif" fill="#263d33" font-size="17" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g class="mh-label">
+      <text x="24" y="33">UTILITY ROOM · NORTH</text>
+      <text x="657" y="33" text-anchor="end">LIVING ROOM · SOUTH</text>
+      <text x="705" y="33">COUNTERFLOW · CROSS SECTION</text>
+    </g>
+    <path d="M680 21V544M24 557H1116" stroke="#d4d8cf" stroke-width="1.5"/>
+    <!-- A longitudinal cut through the loading opening and the sealed viewing pane. -->
+    <g class="mh-edge">
+      <rect x="174" y="485" width="317" height="35" rx="2" fill="url(#mh-stone)"/>
+      <rect x="190" y="83" width="285" height="405" fill="url(#mh-clay)"/>
+      <rect x="183" y="70" width="299" height="15" rx="3" fill="#d2c7af"/>
+      <rect x="189" y="85" width="287" height="6" fill="#885d43"/>
+      <path d="M213 107H452V211H397V227H467V387H201V227H268V211H213Z" fill="url(#mh-lining)"/>
+      <path d="M233 128H432V192H376V249H289V192H233Z" fill="url(#mh-gas)"/>
+      <path d="M207 243H289V226H376V243H459V366H207Z" fill="url(#mh-glow)"/>
+      <path d="M215 365H453V371H215Z" fill="#48433b"/>
+      <path d="M189 435H438V473H189Z" fill="#414947"/>
+      <path d="M461 231H482V251H461ZM461 358H482V380H461Z" fill="url(#mh-iron)"/>
+      <path d="M453 248H478V258H453ZM453 356H478V365H453Z" fill="#1d2626"/>
+      <path d="M472 258H482V355H472Z" fill="#fbfaf6" stroke="none"/>
+      <rect x="459" y="254" width="13" height="105" fill="#d8e6e1"/>
+      <path d="M464 256V357M468 256V357" stroke="#688483" stroke-width="1.6"/>
+      <path d="M475 231H485V258H475ZM475 356H485V380H475Z" fill="#343a36"/>
+      <circle cx="479" cy="242" r="3.5" fill="#d2b37f"/>
+      <path d="M479 241V245" stroke="#212e29" stroke-width="1.6"/>
+      <rect x="174" y="228" width="36" height="154" rx="3" fill="url(#mh-iron)"/>
+      <path d="M202 241H215V366H202Z" fill="#222b29"/>
+      <rect x="167" y="249" width="12" height="111" rx="2" fill="#4a514f"/>
+      <path d="M170 287H153V322H170" fill="none" stroke="#283633" stroke-width="7" stroke-linejoin="round"/>
+      <rect x="181" y="431" width="18" height="46" rx="2" fill="url(#mh-iron)"/>
+      <rect x="175" y="447" width="7" height="13" rx="2" fill="#313a35"/>
+      <path d="M24 520H657" stroke="#54564f" stroke-width="3"/>
+    </g>
+    <use xlink:href="#mh-fire" transform="translate(331 364) scale(1.05 .92)"/>
+    <text x="332" y="461" text-anchor="middle" fill="#f1ede0" font-size="16">Flue collector</text>
+    <text x="333" y="539" text-anchor="middle" font-size="15">Engineered support</text>
+    <text x="24" y="100" font-weight="600">Storage mass</text>
+    <path class="mh-line" d="M144 95H171L202 112"/>
+    <text x="24" y="162">Refractory core</text>
+    <path class="mh-line" d="M161 157H187L222 179"/>
+    <text x="24" y="253" font-weight="600">Loading door</text>
+    <text x="24" y="277">Wood and ash</text>
+    <path class="mh-line" d="M24 294H111L152 304"/>
+    <text x="24" y="451" font-weight="600">Cleanout</text>
+    <text x="24" y="474">Utility side only</text>
+    <path class="mh-line" d="M111 445H139L175 454"/>
+    <text x="506" y="230" font-weight="600">Keyed catch</text>
+    <path class="mh-line" d="M502 225H495L482 242"/>
+    <text x="506" y="290" font-weight="600">Gasketed</text>
+    <text x="506" y="313" font-weight="600">ceramic glass</text>
+    <path class="mh-line" d="M506 326H487L466 341"/>
+    <text x="506" y="369">Cold cleaning</text>
+    <text x="506" y="392">access only</text>
+    <text x="506" y="452">No loading,</text>
+    <text x="506" y="475">inlet or controls</text>
+
+    <!-- Transverse view. The side channels are out of plane in the first cut. -->
+    <g class="mh-edge">
+      <path d="M704 520H1116" stroke="#54564f" stroke-width="3"/>
+      <rect x="719" y="485" width="382" height="35" rx="2" fill="url(#mh-stone)"/>
+      <rect x="736" y="98" width="279" height="390" fill="url(#mh-clay)"/>
+      <rect x="730" y="85" width="291" height="15" rx="3" fill="#d2c7af"/>
+      <rect x="1031" y="56" width="66" height="432" fill="url(#mh-stone)"/>
+      <path d="M752 116H999V473H752Z" fill="url(#mh-lining)"/>
+      <path d="M763 127H988V461H763ZM793 163V426H958V163Z" fill="url(#mh-gas)" fill-rule="evenodd"/>
+      <path d="M846 159H905V229H941V383H810V229H846Z" fill="url(#mh-glow)"/>
+      <path d="M846 148H905V223H846Z" fill="#6d3928" stroke="none"/>
+      <path d="M810 383H941V411H810Z" fill="url(#mh-stone)"/>
+      <path d="M980 426H1048V56H1080V461H981Z" fill="#424a47" stroke="none"/>
+      <path d="M1048 56V426H988M1080 56V461H988" fill="none"/>
+    </g>
+    <text x="875" y="68" text-anchor="middle" font-size="16" font-weight="600">Heat exchange channels</text>
+    <text x="876" y="259" text-anchor="middle" font-size="16" fill="#ffefd7">Firebox</text>
+    <use xlink:href="#mh-fire" transform="translate(876 381) scale(.73 .78)"/>
+    <text x="875" y="451" text-anchor="middle" font-size="16" fill="#f4f3e8">Low collector</text>
+    <text transform="translate(1120 218) rotate(-90)" text-anchor="middle" font-size="16">Dedicated chimney</text>
+    <text x="909" y="539" text-anchor="middle" font-size="15">Sealed path to outdoors</text>
+
+    <g id="mh-air">
+      <path d="M32 401H246Q256 401 256 391V364H274V394Q274 419 249 419H32Z" fill="#c9e6ef" stroke="#356780" stroke-width="1.7"/>
+      <path d="M32 401V419" stroke="#fbfaf6" stroke-width="4"/>
+      <path class="mh-supply" d="M20 410H151"/>
+      <path class="mh-supply" d="M170 410H242Q265 410 265 389V349"/>
+      <text x="24" y="371" fill="#1f678b" font-weight="600">From outdoors</text>
+      <text x="24" y="392" fill="#1f678b" font-size="15">Sealed supply</text>
+      <path class="mh-supply" d="M25 584H59"/>
+      <text x="71" y="590">Combustion air</text>
+    </g>
+    <g id="mh-exhaust">
+      <text x="333" y="153" text-anchor="middle" fill="#fff1d2" font-size="16">Hot gases</text>
+      <text x="333" y="176" text-anchor="middle" fill="#fff1d2" font-size="16">to both sides</text>
+      <path class="mh-flow" d="M332 240V190"/>
+      <path class="mh-flow" d="M876 222V148"/>
+      <path class="mh-flow" d="M857 145H792Q778 145 778 160V215"/>
+      <path class="mh-flow" d="M895 145H960Q973 145 973 160V215"/>
+      <path class="mh-flow" d="M778 242V358"/>
+      <path class="mh-flow" d="M973 242V358"/>
+      <path class="mh-flow" d="M778 385V428Q778 444 794 444H811"/>
+      <path class="mh-flow" d="M973 385V424Q973 444 992 444H1029"/>
+      <path class="mh-flow" d="M1040 444H1050Q1064 444 1064 424V324"/>
+      <path class="mh-flow" d="M1064 300V185"/>
+      <path class="mh-flow" d="M1064 163V66"/>
+      <rect x="249" y="572" width="47" height="24" rx="6" fill="#60463a"/>
+      <path class="mh-flow" d="M256 584H288"/>
+      <text x="307" y="590">Flue gases</text>
+    </g>
+    <g id="mh-radiation">
+      <path class="mh-wave" d="M495 106Q513 117 495 128T495 150T495 172M513 106Q531 117 513 128T513 150T513 172M531 106Q549 117 531 128T531 150T531 172"/>
+      <text x="557" y="132" fill="#a24120" font-weight="600">Radiant</text>
+      <text x="557" y="154" fill="#a24120" font-weight="600">heat</text>
+      <path class="mh-wave" d="M459 577Q466 584 459 591M472 577Q479 584 472 591M485 577Q492 584 485 591"/>
+      <text x="502" y="590">Stored heat</text>
+    </g>
+    <text class="mh-label" x="1116" y="589" text-anchor="end">CONCEPT · NOT TO SCALE</text>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<div class="air-heading">
+  <h3>Bedroom heat without a fan</h3>
+  <a id="air-plan" class="jump" href="#plan">[icon:plan] Show airflow on plan [icon:next]</a>
+</div>
+<p>The masonry warms the living room and hall. If the hall is warmer, air can enter each bedroom through a short duct above its door. Cooler air returns through a low grille in the closed door. Both loops stay inside the house, separate from the firebox, flue, heater room and fresh-air system.</p>
+<div id="air-study">
+  <div class="detail">
+    <svg viewBox="0 0 920 348" role="img" aria-labelledby="air-title air-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="air-title">Two proposed room-air loops in winter</title>
+      <desc id="air-desc">Unfolded section through the two bedroom doors. Orange arrows show warm room air at high level. Dashed blue arrows show cooler air returning to the living area. The radiant heater is sealed from both paths.</desc>
+      <defs>
+        <pattern id="air-tiles" width="21" height="19" patternUnits="userSpaceOnUse"><rect width="21" height="19" fill="#b97651"/><path d="M21 0H0V19" fill="none" stroke="#975734" stroke-width="1.7"/></pattern>
+        <linearGradient id="air-heat" x2="0" y2="1"><stop stop-color="#f4d0a7"/><stop offset="1" stop-color="#fff5e3" stop-opacity=".1"/></linearGradient>
+        <g id="air-door">
+          <path d="M0 64h12v10H0zm0 24h12v10H0z" fill="#455448"/>
+          <path d="M2 98h8v142H2zm0 155h8v20H2z" fill="#c6a37b" stroke="#80694f"/>
+          <path d="M-1 75h14v12H-1zm0 166h14v11H-1z" fill="#fffdf8" stroke="#767f78" stroke-width="1.3"/>
+          <path d="M-2 74v14M14 74v14M-2 240v13M14 240v13" stroke="#364639" stroke-width="3"/>
+        </g>
+        <g id="air-bed" stroke="#605442" stroke-width="1.4">
+          <path d="M0 272v-70q0-4 4-4h3q5 0 5 4v44h134v26h-6v-12H7v12Z" fill="#b99365"/>
+          <rect x="11" y="229" width="135" height="20" rx="6" fill="#fdfbf5"/>
+          <path d="M15 228q2-9 10-10h22q8 1 11 10Z" fill="#e1cfad"/>
+          <path d="M51 249v-22h85q13 0 13 9v13Z" fill="#a9baa1"/>
+          <path d="M54 227h15v22H54Z" fill="#c5d3c4"/>
+        </g>
+        <path id="air-upper" d="M398 136Q384 81 339 81H142"/>
+        <path id="air-lower" d="M203 246H345Q373 246 388 219"/>
+        <g id="air-path" fill="none" stroke-width="4" stroke-linecap="round">
+          <use href="#air-upper" stroke="#bb521d"/>
+          <use href="#air-lower" stroke="#24748c" stroke-dasharray="7 8"/>
+          <path fill="#bb521d" d="M126 81l18-8v16Z"/>
+          <path fill="#24748c" d="M395 206l-1 20-14-7Z"/>
+        </g>
+      </defs>
+      <g font-family="Inter,Arial,sans-serif" text-anchor="middle" fill="#344c3c" font-size="17">
+        <text x="146" y="35" font-weight="600">Bedroom 1</text>
+        <text x="460" y="35" font-weight="600">Living room &amp; hall</text>
+        <text x="774" y="35" font-weight="600">Bedroom 2</text>
+        <rect x="28" y="64" width="864" height="209" fill="#eaf0ee"/>
+        <rect x="266" y="64" width="388" height="209" fill="#fbf8ef"/>
+        <rect x="266" y="64" width="388" height="196" fill="url(#air-heat)"/>
+        <path d="M18 54H902V273H892V64H28V273H18Z" fill="#455448"/>
+        <path d="M18 273H902V286H18Z" fill="#827e70"/>
+        <path d="M18 274H902" stroke="#363e38" stroke-width="3"/>
+        <use href="#air-door" x="254"/><use href="#air-door" x="654"/>
+        <use href="#air-bed" x="38"/><use href="#air-bed" transform="translate(882 0) scale(-1 1)"/>
+        <path d="M412 166H508V270H412Z" fill="url(#air-tiles)" stroke="#754c33"/>
+        <path d="M408 163H512M411 269H509" stroke="#746754" stroke-width="7"/>
+        <g fill="none" stroke="#b8602a" stroke-linecap="round" stroke-width="2.5">
+          <path d="M437 150c9-12-9-13 0-26M460 150c9-12-9-13 0-26M483 150c9-12-9-13 0-26"/>
+        </g>
+        <g id="air-paths"><use href="#air-path"/><use href="#air-path" transform="translate(920 0) scale(-1 1)"/></g>
+        <g font-size="22" font-weight="600"><text x="144" y="158">20 °C</text><text x="460" y="101" id="air-hall">24 °C</text><text x="776" y="158">20 °C</text></g>
+        <g font-size="15" font-weight="540">
+          <text x="321" y="115" fill="#964317">2.40 m</text>
+          <text x="321" y="228" fill="#1d637a">0.30 m</text>
+          <text x="460" y="316">Sealed radiant face</text>
+          <path d="M33 311h36" stroke="#bb521d" stroke-width="4"/>
+          <text x="79" y="316" text-anchor="start">High duct · warm air</text>
+          <path d="M668 311h39" stroke="#24748c" stroke-width="4" stroke-dasharray="7 6"/>
+          <text x="718" y="316" text-anchor="start">Low return · cool air</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="air-controls">
+    <div>
+      <label class="range-label" for="air-delta">Hall warmer by <output id="air-gap" for="air-delta"></output></label>
+      <input id="air-delta" type="range" min="0" max="6" step=".5" value="4">
+      <label class="range-label" for="air-area">Free area per opening <output id="air-area-value" for="air-area"></output></label>
+      <input id="air-area" type="range" min="100" max="500" step="25" value="400">
+      <label class="air-return"><input type="checkbox" id="air-return" checked> Low returns clear</label>
+    </div>
+    <div>
+      <div class="air-output" aria-live="polite">
+        <span>Heat per bedroom<strong id="air-watts"></strong></span>
+        <span>Air per bedroom<strong id="air-volume"></strong></span>
+      </div>
+      <p id="air-reading"></p>
+      <button id="air-reset" class="text-btn">[icon:reset] Reset example</button>
+    </div>
+  </div>
+</div>
+<p class="note"><strong>Illustrative estimate with both doors shut.</strong> The sliders change the calculation only. Equal openings are assumed in each loop. Extra resistance and ventilation pressure can reduce or reverse the flow. Verify room loads and fire safety before selecting any door or duct.</p>

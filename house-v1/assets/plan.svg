@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-147 -166 1714 1074" width="1714" height="1074" role="img" aria-labelledby="fp-title fp-desc">
   <title id="fp-title">Mureș passive home · Ground floor proposal</title>
-  <desc id="fp-desc">North up. Two bedrooms flank the south-facing living room and entrance. The kitchen and utility room have separate garden exits. A kitchen door leads into the northwest pantry and its chest freezer. The utility has two provisional 0.60 m side bays for dry photovoltaic equipment to the west and pumps to the east. A central mass heater opens for loading on the utility side only. Dimensions in metres, reconstructed from the owner's floor plan.</desc>
+  <desc id="fp-desc">North up. Two bedrooms flank the south-facing living room and entrance. The kitchen and utility room have separate garden exits. A kitchen door leads into the northwest pantry and its chest freezer. The utility has two provisional 0.60 m side bays for dry photovoltaic equipment to the west and pumps to the east. The central mass heater has utility-side loading and service doors. The living room has locked glass for fire viewing. Dimensions in metres, reconstructed from the owner's floor plan.</desc>
   <style>
     .fp-ink { stroke:#293731; stroke-width:1.55; stroke-linejoin:round; stroke-linecap:round }
     .fp-light { stroke:#747b6e; stroke-width:1.15; stroke-linejoin:round; stroke-linecap:round }
@@ -149,14 +149,21 @@
     <path d="M493 31A94 94 0 0 0 587 125M693 15A94 94 0 0 1 787-79M513 686A87 87 0 0 1 600 599" class="fp-arc"/>
     <path d="M581 31H587V125H581ZM781 15H787V-79H781ZM594 686H600V599H594Z" fill="#c6a479" class="fp-ink"/>
     <!-- Internal hinged and sliding doors -->
-    <path d="M459 340A94 94 0 0 0 365 434M511 465A87 87 0 0 0 598 552M983 375A94 94 0 0 0 1077 281M876 265A94 94 0 0 1 970 171M1178 84A94 94 0 0 1 1272 178" class="fp-arc"/>
-    <path d="M365 428H459V434H365ZM592 465H598V552H592ZM983 281H1077V287H983ZM964 171H970V265H964ZM1178 172H1272V178H1178Z" class="fp-ink" fill="#e7d6bb"/>
+    <path d="M511 465A87 87 0 0 0 598 552M876 265A94 94 0 0 1 970 171M1178 84A94 94 0 0 1 1272 178" class="fp-arc"/>
+    <path d="M592 465H598V552H592ZM964 171H970V265H964ZM1178 172H1272V178H1178Z" fill="#e7d6bb" class="fp-ink"/>
+    <g id="fp-bedroom-swings">
+      <path d="M459 340A94 94 0 0 0 365 434M983 375A94 94 0 0 0 1077 281" class="fp-arc"/>
+      <path d="M365 428H459V434H365ZM983 281H1077V287H983Z" fill="#e7d6bb" class="fp-ink"/>
+    </g>
     <path d="M475 317H538V322H475ZM535 322H598V327H535Z" fill="#f7f4e9" class="fp-frame"/>
     <!-- The only loading hatch is in the north face. -->
     <path d="M719 198H779V213H719Z" fill="#a86440" class="fp-ink"/>
     <path d="M717 198H781M760 193H774" stroke="#3b3027" stroke-width="4" stroke-linecap="round"/>
     <path d="M684 223H840V304H684Z" fill="none" stroke="#bc8963" stroke-width="1.4"/>
     <path d="M660 315H864V329H660Z" fill="#af724e" stroke="#583f2c" stroke-width="1.7"/>
+    <path d="M724 316H798V328H724Z" fill="#333a39"/>
+    <path d="M729 322H793" stroke="#ffbf77" stroke-width="4"/>
+    <circle cx="795" cy="322" r="2" fill="#e1d7bc"/>
     <path d="M690 315V329M726 315V329M762 315V329M798 315V329M834 315V329" stroke="#885635" stroke-width="1.25"/>
   </g>
   <g id="furniture" pointer-events="none">
@@ -308,6 +315,35 @@
       <text x="532" y="592">2.93 m²</text>
       <text x="750" y="415">15.05 m²</text>
       <text x="1195" y="376">14.81 m²</text>
+    </g>
+  </g>
+
+  <!-- Air paths projected onto the closed door plane. -->
+  <g id="airflow" style="display:none" pointer-events="none">
+    <title>Fan-free transfer of living and hall air through both bedroom door assemblies</title>
+    <path d="M457 340h6v94h-6Z M981 281h6v94h-6Z" fill="#e7d6bb" class="fp-ink"/>
+    <defs>
+      <path id="fp-warm" d="M673 350C600 350 593 368 521 368H319M844 350C899 350 899 312 940 312H1081"/>
+      <path id="fp-cool" d="M318 408H516Q582 408 639 429M1082 347H955Q910 347 867 401"/>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+      <g stroke="white" stroke-width="14"><use href="#fp-warm"/><use href="#fp-cool"/></g>
+      <use href="#fp-warm" stroke="#be581e" stroke-width="7"/>
+      <use href="#fp-cool" stroke="#24748c" stroke-width="6" stroke-dasharray="11 11"/>
+    </g>
+    <g stroke="#fff" stroke-width="2.5">
+      <path d="M295 368l29 -13v26Z M1105 312l-29 -13v26Z" fill="#be581e"/>
+      <path d="M658 436l-32 2 9 -25Z M853 418l7 -32 21 17Z" fill="#24748c"/>
+      <path d="M450 356h20v24h-20z M974 300h20v24h-20z" fill="#be581e"/>
+      <path d="M450 396h20v24h-20z M974 335h20v24h-20z" fill="#24748c"/>
+    </g>
+    <g transform="translate(-124 147)" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="570">
+      <rect x="319" y="709" width="759" height="43" rx="9" fill="#fffdf8" stroke="#a9b5b1"/>
+      <path d="M341 730h43" stroke="#be581e" stroke-width="6"/>
+      <text x="395" y="737" fill="#993f14">Warm air above door</text>
+      <path d="M618 730h44" stroke="#24748c" stroke-dasharray="9 7" stroke-width="6"/>
+      <text x="677" y="737" fill="#22647a">Low return</text>
+      <text x="812" y="737" fill="#41574c">Winter · doors closed</text>
     </g>
   </g>
 
@@ -472,6 +508,6 @@
     <path d="M1010 -41H1070" stroke="#347957" stroke-width="5.5"/>
     <text x="1084" y="-35" fill="#335b46" font-size="18" text-anchor="start">Insulated shutter</text>
     <text class="fp-note" x="0" y="884" text-anchor="start">SOUTH FAÇADE</text>
-    <text x="190" y="884" text-anchor="start" fill="#4e6256" font-size="17">≈ Areas allow for two 0.60 × 1.485 m bays.   * PV inverter subject to approval.</text>
+    <text id="fp-area-note" x="190" y="884" text-anchor="start" fill="#4e6256" font-size="17">≈ Areas allow for two 0.60 × 1.485 m bays.   * PV inverter subject to approval.</text>
   </g>
 </svg>

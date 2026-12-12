@@ -75,6 +75,32 @@ function interiorFinishes({T,interior,overhead,walkTrim,frontTrim,put,piece,furn
   jamb('x',266,876,970,1,-1);   // bathroom
   jamb('z',984,281,375,-1,1);   // east bedroom
 
+  // The heater warms the living room. Only room air crosses these two
+  // door assemblies. The transom faces leave with the lintels in plan view.
+  const grilleBack=matte('#343932'), slat=matte('#d5d4cb');
+  function transferFace(axis,edge,side,u,y,group) {
+    const {block}=wall(axis,edge,side);
+    const strip=(material,offset,w,h,d,b)=>block(material,u,y+offset,d,w,h,b,group);
+    strip(gasket,0,60.6,16.6,.24,.48);
+    strip(paint,0,60,16,.55,.72);
+    strip(grilleBack,0,56.5,13.3,.96,.16);
+    for(let i=-3;i<=3;i++)strip(slat,i*1.82,56.3,.59,1.21,.66);
+    for(const pos of [-28.9,28.9])block(steel,u+pos,y,1.02,.52,.52,.2,group);
+  }
+  // Open leaves match the plan swings. The low transfer is in the leaf
+  // so furniture on the two bedroom walls cannot cover a fixed return.
+  for(const [x,z,cx,cz,hand] of [[460,387,412,431,-1],[984,328,1030,284,1]]){
+    const leaf=wall('x',cz);
+    leaf.block(oak,cx,111,0,91,213,4.4);
+    for(const side of sides){
+      transferFace('z',x+side*7,side,z,floor+240,overhead);
+      transferFace('x',cz+side*2.2,side,cx,floor+30,interior);
+      leaf.block(steel,cx+hand*37,106,side*2.65,4.7,6,.9);
+      leaf.block(bronze,cx+hand*37,106,side*5,1.9,1.9,4.4);
+      leaf.block(bronze,cx+hand*32,106,side*7,12,1.7,1.9);
+    }
+  }
+
   // Exterior door leaves are already fitted in the shell. Their inside faces
   // are 27 cm back from the plaster, with the kitchen lever already modelled.
   function exteriorDoor(edge,sign,a,b,kitchen=false) {

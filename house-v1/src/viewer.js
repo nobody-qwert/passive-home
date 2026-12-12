@@ -1,7 +1,7 @@
 // A perspective lens for the site, and a measured orthographic overview indoors.
 // The fallback images and their interactive markers use these same camera matrices.
 function houseView(T,mode) {
-  const inside=mode==='inside'||mode==='cutaway', rear=mode==='garden';
+  const plot=mode==='plot', inside=mode==='inside'||mode==='cutaway'||plot, rear=mode==='garden';
   if(mode==='kitchen'){
     const camera=new T.PerspectiveCamera(54,2,.028,260);
     const position=(w,h,zoom,panX,panY,azimuth,elevation)=>{
@@ -17,16 +17,18 @@ function houseView(T,mode) {
   }
   const camera=inside?new T.OrthographicCamera(-12,12,8,-8,.1,180):new T.PerspectiveCamera(32,2,.15,300);
   const position=(w,h,zoom,panX,panY,azimuth,elevation)=>{
-    const ratio=w/h, distance=inside?44:25;
+    const ratio=w/h, distance=plot?65:inside?44:25;
     const c=Math.cos(elevation);
-    const target=new T.Vector3(0,inside?1.1:2.20,0);
+    const target=new T.Vector3(0,inside?1.1:2.20,plot?-9:0);
     camera.position.set(c*Math.sin(azimuth),Math.sin(elevation),c*Math.cos(azimuth)).multiplyScalar(distance).add(target);
     camera.lookAt(target);
     const shift = new T.Vector3(-panX,panY,0).applyQuaternion(camera.quaternion);
     if(!inside)shift.y=Math.max(.4-camera.position.y,shift.y);
     camera.position.add(shift);
     camera.updateMatrixWorld();
-    const span=mode==='inside'?Math.max(15.6,8.35*ratio):inside?Math.max(16.6,10.7*ratio):Math.max(23.4,10.0*ratio);
+    const a=Math.abs(Math.sin(azimuth)),b=Math.abs(Math.cos(azimuth));
+    const span=plot?Math.max(27*b+44*a+1,(Math.sin(elevation)*(27*a+44*b)+5*c+1)*ratio):
+      mode==='inside'?Math.max(15.6,8.35*ratio):inside?Math.max(16.6,10.7*ratio):Math.max(23.4,10.0*ratio);
     const density=w*zoom/span;
     if(inside){
       camera.left=-w/2/density;camera.right=-camera.left;
@@ -38,6 +40,7 @@ function houseView(T,mode) {
     camera.updateProjectionMatrix();
     return density;
   };
+  if(plot)return {camera,position,azimuth:1.28,elevation:.78};
   if(mode==='inside')return {camera,position,azimuth:0,elevation:Math.PI/2};
   return {camera,position,azimuth:inside?.14:rear?Math.PI+.43:.53,elevation:inside?1.075:rear?.081:.084};
 }
@@ -149,6 +152,13 @@ function modelViewer(canvas,onCamera,mode='outside') {
     clearTimeout(settle);moving=false;
     mode=newMode;room=newRoom;
     const walking=mode==='walk', kitchen=mode==='kitchen'||walking, inside=mode==='inside'||mode==='cutaway'||kitchen;
+    const plot=mode==='plot';
+    house.plot.visible=plot;
+    house.grassMesh.visible=house.approach.visible=dome.visible=!plot;
+    if(plot&&!house.plot.userData.planted){
+      plantGarden(T,house.plot,true);
+      house.plot.userData.planted=true;
+    }
     house.roof.visible=!inside;
     house.interior.visible=inside;
     for(const group of house.south)group.visible=mode!=='cutaway';
@@ -166,9 +176,14 @@ function modelViewer(canvas,onCamera,mode='outside') {
     renderer.shadowMap.needsUpdate=true;
     sky.intensity=walking?2.12:kitchen?1.84:inside?1.35:1.42;
     sun.intensity=walking?1.35:kitchen?1.52:inside?1.56:3.23;
-    sun.position.set(...(walking?[-6,8,17]:kitchen?[5,12,3]:inside?[-4,29,6]:[-14.5,12,10.7]));
+    sun.target.position.set(0,0,plot?-9:0);
+    sun.target.updateMatrixWorld();
+    Object.assign(sun.shadow.camera,plot?{left:-28,right:28,top:28,bottom:-28,far:95}:
+      {left:-14,right:14,top:11,bottom:-11,far:48});
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.position.set(...(plot?[-22,34,8]:walking?[-6,8,17]:kitchen?[5,12,3]:inside?[-4,29,6]:[-14.5,12,10.7]));
     view=walking?walkView(T,room):houseView(T,mode);
-    azimuth=view.azimuth;
+    azimuth=plot&&canvas.clientWidth<canvas.clientHeight?.13:view.azimuth;
     elevation=view.elevation;
     zoom=1;panX=panY=0;
     invalidate();
@@ -187,14 +202,15 @@ function modelViewer(canvas,onCamera,mode='outside') {
   }
   function orbit(dx,dy){
     if(mode==='walk'){
-      azimuth+=dx*.004;
-      elevation=clamp(elevation-dy*.004,-1.36,1.36);
+      // Positive camera yaw faces left. walkView applies pitch with a minus sign.
+      azimuth-=dx*.004;
+      elevation=clamp(elevation+dy*.004,-1.36,1.36);
     }else if(mode==='kitchen'){
       azimuth=clamp(azimuth+dx*.004,-1.04,1.33);
       elevation=clamp(elevation-dy*.004,-.55,1.12);
     }else{
       azimuth-=dx*.007;
-      elevation=clamp(elevation+dy*.006,['inside','cutaway'].includes(mode)?.035:-.062,Math.PI/2);
+      elevation=clamp(elevation+dy*.006,mode==='plot'?.2:['inside','cutaway'].includes(mode)?.035:-.062,Math.PI/2);
     }
     motion();
   }
@@ -204,7 +220,8 @@ function modelViewer(canvas,onCamera,mode='outside') {
     if(mode==='kitchen'){
       panX=clamp(panX-dx/density,-1.23,1.32);panY=clamp(panY+dy/density,-.48,.63);
     }else{
-      panX=clamp(panX+dx/density,-10,10); panY=clamp(panY+dy/density,-6,6);
+      const limit=mode==='plot'?23:10;
+      panX=clamp(panX+dx/density,-limit,limit); panY=clamp(panY+dy/density,-limit,limit);
     }
     motion();
   }

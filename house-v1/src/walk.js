@@ -17,7 +17,7 @@ function walkView(T,room='living'){
     bath:    [975,229,1000,72,111],
     wc:      [1207,162,1360,112,131],
     pantry:  [207,253,118,123,101],
-    utility: [758,75,746,194,103]
+    utility: [743,71,745,194,85]
   };
   const pose=Object.hasOwn(poses,room)?poses[room]:poses.living;
   const [startX,startZ,aimX,aimZ,aimHeight]=pose;
@@ -34,7 +34,9 @@ function walkView(T,room='living'){
     [467,457,511,471],[598,457,608,471],[608,457,622,680],
     [1172,50,1186,84],[1172,178,1186,196],[1084,196,1370,210],
     [1084,210,1098,273],[970,259,1084,273],[977,273,991,281],
-    [977,375,991,680],[850,213,864,329],[864,259,876,273]
+    [977,375,991,680],[850,213,864,329],[864,259,876,273],
+    // Bedroom doors shown open against their stops.
+    [366,428,458,434],[984,281,1076,287]
   ];
   const furniture=[
     // Masonry heater and firebox, dry and wet equipment bays.

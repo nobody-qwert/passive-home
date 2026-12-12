@@ -12,17 +12,26 @@ Design a single-storey, two-bedroom home in Mureș County, Romania. Admit low wi
 - Use at least double glazing. Compare triple glazing against the double-glazed option for winter comfort and useful solar gain.
 - Give the separate WC a small opening window on the east wall for occasional fresh air and privacy. Retain the normal mechanical extract.
 - Fit insulated exterior shutters to every north, east and west window to reduce winter heat loss. Keep the three south windows and all doors free of shutters.
-- Place a wood-fired masonry heater near the centre. Expose a closed radiant face to the living room. Load wood and remove ash only from the utility side. Exclude gas from this phase.
-- Provide domestic hot water from an approved heater circuit and a cylinder with electric immersion heating that can use surplus rooftop photovoltaic power.
+- Place a wood-fired masonry heater near the centre. Give the living room a sealed fire view with keyed access only for cleaning the cold glass. Put loading, ash removal, controls and sweep doors in the utility room. Exclude gas from this phase.
+- Share some stored heat with both bedrooms by natural convection through separate high and low room-air paths. Allow no transfer fan or connection to the appliance, flue, heater room or ventilation ducts.
+- Provide an electric hot water cylinder for the kitchen, basin and shower. Use surplus rooftop solar electricity when available. Reserve an indirect coil for a compatible, approved wood heater.
 - Keep the 4.88 m² northwest room as **Cămară cu congelator**. Reach the pantry and freezer directly from the kitchen.
 - Fit the kitchen with an induction hob, a built-in electric oven below it and a front-loading electric clothes washer beside the sink.
 - Group the solar inverter and indoor pumps in the central heater room. Keep electrical equipment dry, cool and protected from ash. Leave the path from the garden door to the loading hatch clear.
 - Include stationary battery storage. The preference is to keep it with the utility equipment if permitted. Confirm a separate compliant location if required before freezing the layout.
+- Provide manual backup with a 6 kW petrol generator outdoors. Allow charging a healthy battery and independent supply to essential circuits if the inverter or battery fails.
 - Fit a well, below-ground roof-water storage and separate WC and greywater routes on the 1,000 m² plot. Check whether a small pond is feasible.
 - Provide tested potable well water for the kitchen, bathroom basin, shower and hot water cylinder. Allow the WC to use collected rain first, with automatic well backup through a physical air gap.
+- Plan two drainable garden taps from the rainwater tank, with a separate pump and priority for the WC. Show indoor and outdoor connections and isolation points.
 - Compare a thin, rigid, moisture-resistant board under the floor with perimeter insulation alone. Keep the wall and stove loads off the ordinary floor board. Compare the reduction in floor heat transfer against a 20–50% threshold and check annual heating and summer comfort separately.
 - Locate sockets, lighting controls, fixtures and replaceable cable routes before setting out walls. Keep all service access points reachable.
 - Make the home maintainable in freezing weather. Keep pipes out of the slab wherever possible and allow inspection, isolation, cleaning and replacement without opening structural work.
+
+### Material budget
+
+Use the [bill of materials](#bom) for takeoffs and supplier links. Price the 300 mm BCA and 200 mm exterior wool option with 50 mm rigid board below the floor. Keep the 150 mm perimeter insulation in both floor options. Compare the cost of the board separately. Confirm construction quantities from the approved drawings.
+
+Use Romanian store prices from Dedeman and Leroy Merlin. Keep the external concrete supplier, haulage and pumping separate. Obtain actual offers for custom sizes, specialist systems and the placing crew. Exclude unpriced items from the subtotal until offers arrive.
 
 ### Performance targets
 
@@ -230,9 +239,38 @@ Use the central **heater room** for all indoor pump equipment and the PV inverte
 
 **Check equipment fit before fixing walls.** The 3D blocks indicate positions only. Draw actual unit sizes, flue, ash hatch, heat shields, access panels, valves and replacement paths at scale. Check the room with the stove hot, the inverter at peak output and all pumps working. Increase the room or add a separately approved compartment if service or fire clearances fail. Do not move equipment into the pantry.
 
-The plan marks **DHW** for a trial 0.80 × 0.80 m domestic hot water cupboard inside the bathroom, replacing the sketched appliance position. Verify cylinder size, drainage, wet-room electrical zones, working space and removal through the door. Relocate the cupboard if it impairs bathroom access. Plan an accessible washing machine connection separately. Do not obstruct the wood-loading space. Enlarge the service area if necessary.
+The plan marks **DHW** for a trial 0.80 × 0.80 m domestic hot water cupboard inside the bathroom, replacing the sketched appliance position. Verify cylinder size, drainage, wet-room electrical zones, working space and removal through the door. Relocate the cupboard if it impairs bathroom access. Keep the clothes washer in the kitchen with its own accessible cold feed. Do not obstruct the wood-loading space. Enlarge the service area if necessary.
 
 Compare the heater’s minimum firing cycle and heat release over time with each room’s losses. The living room has direct radiant exposure. Check closed bedrooms separately and provide controlled supplementary heat if required. Confirm a frost strategy for absences.
+
+### Masonry heater and fire view
+
+The [heater sections](#heater) show a batch-fired counterflow heater. The core retains heat in refractory masonry. Hot gases rise from the firebox, descend through two side channels, enter a low collector and leave through the dedicated chimney. See the [Masonry Heater Association reference manual](https://www.mha-net.org/docs/admin/%20ReferenceManual.pdf#page=9). The diagram indicates function only. A heater specialist must size the core, expansion joints, flue, structural support, clearances and any approved start-up bypass.
+
+Request **at least 80% tested appliance efficiency** as a procurement target. A [commercial storage heater](https://tulikivi.com/en_gb/fireplace/karelia/salvo-s/technical-information/) lists 85% and a release curve. Its figures do not predict this design. Obtain a test report for the exact proposed configuration, fuel, measurement method, emissions, minimum batch and useful heat over time. Compare seasonal efficiency separately. Check overheating from the viewing pane, especially during winter sunshine. If the smallest clean burn releases too much heat for this house, reduce the heater size.
+
+- Reserve the north face for fuel loading, ash removal, air controls, cleanouts, channel inspections and chimney sweeping. Require replaceable door seals, sacrificial refractory parts and documented spare parts. Demonstrate tool access with all equipment fitted.
+- Specify a tested, gasketed ceramic-glass service door to the living room, with a keyed latch. Keep it locked throughout operation and cooling. Allow opening solely for cleaning when fully cold. No room-air inlet, loading or combustion controls on this face. Require a sealed outside air connection.
+- Require a tested assembly with this exact rear-loading and viewing arrangement. If one is unavailable, retain a solid face pending redesign. Never cut a second opening in an existing appliance. Keep ash and smoke out of the occupied rooms and maintain independent smoke and carbon monoxide alarms.
+
+### Natural convection to both bedrooms
+
+The masonry heats the **living room and hall** through its sealed radiant face. Use that open space to carry warm air to the two bedroom doors. Long horizontal pipes would add resistance to a very small driving pressure. Each bedroom gets its own short, straight high duct and a separate low return. The [energy study](#systems) shows both loops. Select **Airflow** on the [floor plan](#plan) to locate them.
+
+| Bedroom | High duct centre on plan | Low return when the door is shut |
+| --- | --- | --- |
+| 1 · west | 4.60 m east, 3.87 m south of the northwest corner | Matched transfer grille low in the bedroom door, discharging to the hall |
+| 2 · east | 9.84 m east, 3.28 m south of the northwest corner | Matched transfer grille low in the bedroom door, discharging to the hall |
+
+Study a prefabricated transom panel above each opening, with a removable, smooth metal sleeve across the nominal 140 mm partition. Reserve a high centre at 2.40 m and a low centre at 0.30 m above the finished floor. The model shows indicative 600 × 160 mm grille faces. **Net free area** is the unobstructed area after blades, screens and protection. Obtain pressure-loss data for each complete assembly. Have the structural engineer coordinate the header and the electrician keep cables clear. Leave lintels, beams and existing door leaves intact. Order approved door sets with provision for the low return.
+
+**Estimated heat per bedroom.** With hall air at 24 °C, a bedroom at 20 °C and 400 cm² of free area per opening, the idealised loop moves about 45.5 m³/h, or 60 W. At a 2 °C difference this drops to about 21 W. Both assume the hall stays warm and that the two bedroom doors are shut. Room temperatures, air movement and heat output vary throughout a firing cycle. Heat can travel the other way when a sunlit bedroom is warmer.
+
+The comparison uses [ASHRAE buoyancy and opening flow principles](https://handbook.ashrae.org/Handbooks/F21/SI/f21_ch16/F21_Ch16_si.aspx) and [the volumetric heat capacity of air](https://passipedia.org/basics/building_physics_-_basics/heating_load). For two equal openings in series, each takes half the pressure difference. Estimate Δp = 1.2 × 9.81 × 2.10 × ΔT / (293.15 + ΔT) Pa, flow = 3,600 × 0.60 × free area in m² × √(Δp / 1.2) m³/h and heat = 0.33 × flow × ΔT W. The discharge coefficient of 0.60 is assumed. The calculation ignores wind, stratification, mechanical pressure and extra duct losses. Give the loop no guaranteed heating capacity when sizing the system.
+
+**Before approving either opening**, have the fire designer assess smoke spread into sleeping rooms, wall and door ratings, any required closures and escape routes under [P 118/1-2025, Art. 1.1.12](https://legislatie.juridice.ro/act/407af2d188d3). Use a tested assembly for the actual location. An ordinary grille can bypass the protection of a closed bedroom door. If safe separation cannot be maintained, omit the openings and provide independent bedroom heat.
+
+Keep the bedrooms' own fresh-air supplies and the normal transfer route toward wet-room extracts. Only clean living and bedroom air may circulate in this loop. Keep kitchen, WC, bathroom and utility exhaust out. Check [I5-2022, §6.1.1](https://ventilatie-recuperare.ro/wp-content/uploads/2023/02/I5-2022-NORMATIV-INSTALATII-VENTILARE-SI-CLIMATIZARE.pdf#page=79). Test both doors closed with normal and boosted ventilation, the cooker hood running and the heater in use. Measure both flow directions, temperatures, sound transfer and combustion safety. Check summer overheating, privacy and shutdown arrangements. Never obstruct a required ventilation or safety path.
 
 ### Combustion safety
 
@@ -240,9 +278,11 @@ Have the stove and flue specialists specify a room-sealed wood appliance suitabl
 
 ### Hot water circuit
 
-Specify a factory-approved water-heating appliance and a professionally designed primary circuit transferring heat indirectly to an insulated domestic hot water cylinder. Keep potable water separate. Size the cylinder and any buffer from occupancy, peak draw, firing cycle and allowable water-side output.
+One [144 L, 2 kW electric cylinder with a coil](https://www.dedeman.ro/ro/boiler-termoelectric-ariston-pro-r-150-vts-racordare-serpentina-partea-stanga-144-l-2000-w/p/2022504) is the budget reference. Tested well water feeds the cylinder. Its insulated hot branches serve the kitchen sink, shower and bathroom basin. The element works with the stove cold. Raising 144 L by 45 °C takes about 7.5 kWh, or 3.8 hours at full element power before losses. Verify the actual draw profile, recovery and electrical supply. See the [connection diagram](#connections).
 
-Require documented expansion, temperature and pressure protection, safe discharge and independent removal of residual heat during power loss, pump failure or a fully hot cylinder. Never fire a disconnected or isolated water-heating stove. A homemade coil presents a serious pressure hazard. See the [solid-fuel boiler alert](https://www.hse.gov.uk/services/localgovernment/boilers.htm).
+For additional wood heat, specify a factory-approved water-heating appliance and a professionally designed primary circuit transferring heat indirectly through the cylinder coil. Keep potable water separate. If the combination cannot be approved, specify a dry masonry heater and keep electric water heating independent. Size the cylinder and any buffer from occupancy, peak draw, firing cycle and allowable water-side output.
+
+Require documented expansion, temperature and pressure protection, safe discharge and independent removal of residual heat during power loss, loss of well supply, pump failure or a fully hot cylinder. Verify this with the generator unavailable and the battery empty. Never fire a disconnected or isolated water-heating stove. A homemade coil presents a serious pressure hazard. See the [solid-fuel boiler alert](https://www.hse.gov.uk/services/localgovernment/boilers.htm).
 
 Use a matched immersion element with thermostat and independent overtemperature cut-out. Prioritise surplus PV and allow a controlled backup heating cycle for hygiene and low-sun days. Specify Legionella control, short insulated pipe runs and anti-scald mixing at relevant outlets. Verify [hot water hygiene and scald protection](https://www.hse.gov.uk/legionnaires/hot-and-cold.htm) under local requirements.
 
@@ -266,6 +306,20 @@ Size the inverter in kW and usable storage in kWh from measured or estimated hou
 
 Check peak demand with the hob, oven, washer and immersion heater running together. Schedule laundry during solar surplus when practical. Confirm which appliances the inverter can support during a power cut.
 
+### Generator backup
+
+The [backup diagram](#backup) assumes a manual start during a grid outage. Prioritise heating controls, circulation, freezer, selected lighting and the well and WC pumps. Stage motor starts. Exclude cooking, laundry and garden irrigation from essential circuits. The electric cylinder stays off on battery and by default on generator. Allow a manual request only after checking available continuous and surge capacity with automatic load shedding.
+
+| Condition | Power path |
+| --- | --- |
+| Low sun, healthy equipment | A compatible inverter/charger accepts the generator and supplies priority loads. Limit charging to the spare capacity. Check frequency, voltage, waveform and charging limits using the actual equipment. |
+| Inverter or battery failure | A separate interlocked transfer supplies essential circuits directly from the generator with the solar and storage system isolated. Require operation with the inverter fully disconnected. |
+| No source available | Assume all pumps and powered controls stop. The wood appliance must remain safe. Allow for loss of WC refill and well water. |
+
+Have a qualified electrical designer specify a protected inlet, isolation, break-before-make transfer, earthing, neutral switching, fault protection and commissioning in every mode. Prevent any backfeed into the utility, generator or failed inverter. Never feed an outlet from the generator. See [ESFI generator precautions](https://www.esfi.org/portable-generators/) and [inverter compatibility considerations](https://www.victronenergy.com/live/multiplus_faq). The BOM products establish price references only.
+
+**Outdoor operation only.** Check at least [6.1 m (20 ft) from doors, windows and vents](https://www.cdc.gov/natural-disasters/psa-toolkit/use-a-generator-safely.html) and from homes, including neighbours. Direct exhaust away from buildings, air intakes and paths. Verify local rules, manufacturer clearances, dry outdoor operating conditions and battery-backed carbon monoxide alarms. Never run a portable generator in a shed, garage or dwelling, even with doors open. Stop and cool before refuelling. Keep fuel, spills and runoff away from the well, cistern, drains and pond.
+
 ## Site layout
 
 Only the **1,000 m²** area is known. The site drawing assumes a 25 × 40 m rectangle with a road to the south and the garden to the north. The 3D landscaping and distant meadow are illustrative. Use a surveyed horizon and actual planting for solar calculations. Obtain a survey, utilities search, levels, planning certificate, groundwater flow and neighbour information before fixing positions or excavating.
@@ -275,6 +329,9 @@ Only the **1,000 m²** area is known. The site drawing assumes a 25 × 40 m rect
 | House walls | 5.40–19.60 east, 6.50–13.80 north |
 | Domestic well | 2.50 east, 37.50 north. Check neighbouring land beyond the north and west boundaries. |
 | Buried rainwater cistern | 2.70 east, 17.00 north. Provide surface access to the filter, intake and level sensor. |
+| Seasonal garden taps | A at 4.00 east, 21.00 north. B at 15.00 east, 28.00 north. |
+| Outdoor generator pad | Centre 16.50 east, 21.50 north. Trial 2.10 × 1.80 m pad, open to the sky. |
+| Garden shed | Centre 6.00 east, 17.80 north. Storage for the cooled, disconnected machine only, subject to fire and water protection review. |
 | Rainwater entry | 13.70 east, 13.80 north. Dedicated sleeve to the east pump bay in the heater room. |
 | Well entry | 13.92 east, 13.80 north. Separate sleeve to the same bay. Confirm real pipe spacing, frost protection and foundation clearances. |
 | Greywater collection | 20.50 east, 25.20 north only if authorised and downgradient |
@@ -283,13 +340,15 @@ Only the **1,000 m²** area is known. The site drawing assumes a 25 × 40 m rect
 
 Points locate indicative centres. Check setbacks to the nearest edges and all neighbouring receptors. Keep the east service route and covers available for inspection and pump-out. Check vehicle loading, turning and hose reach before fixing the garden. Retain the option to connect to a public sewer.
 
+The [3D plot](#plot) shows the generator at its operating position. The pad centre is 7.70 m north of the house wall and about 6.87 m from the nominal eave. Verify the actual machine, exhaust, gutters, all air openings and neighbouring buildings on site. Keep a safe handling route between store and pad. Check noise, fire separation and spill containment. The proposed shed centre is about 20.01 m from the well, so part of the footprint lies inside the 20 m review circle. Allow no fuel storage there. Relocate the store if its use cannot be approved.
+
 **Groundwater is a deciding factor.** For independent supplies, [Romanian I9-2022, sections 9.1–9.6](https://legislatie.juridice.ro/act/abe6f157e9eb) gives a 20 m separation to a potential pollution source downstream of the well and 50 m upstream. The drawing tests only the 20 m case. The WC and greywater tank centres are approximately 21.69 m and 21.80 m from the proposed well. Tank edges, other sources of pollution, neighbouring lots and sanitary protection zones still need checking. North on the page tells us nothing about groundwater flow. If the 50 m case applies, even the plot diagonal is too short. Resolve the water source and sewer solution with a hydrogeologist and DSP Mureș before drilling or excavation.
 
 ## Water and drainage
 
 ### Rainwater for the toilet
 
-Use the **well for the kitchen sink, clothes washer, bathroom basin, shower and domestic hot water**. Test the supply and provide any treatment required for drinking-water quality before using these outlets. Keep handwashing and any bidet spray on potable water. Only the WC flush cistern and an optional garden branch may use rainwater. Flushing with rain reduces well use but leaves the volume of foul waste essentially unchanged.
+Use the **well for the kitchen sink, clothes washer, bathroom basin, shower and domestic hot water**. Test the supply and provide any treatment required for drinking-water quality before using these outlets. Keep handwashing and any bidet spray on potable water. Use filtered rainwater for the WC flush cistern and a separate garden branch. See the [house plan](#plumbing), [garden plan](#garden-pipes) and [water connections](#connections). Flushing with rain reduces well use but leaves the volume of foul waste essentially unchanged.
 
 Obtain sanitary approval from DSP Mureș before using non-potable water for flushing or irrigation. [I9-2022, sections 6.1–6.3 and 10.11](https://legislatie.juridice.ro/act/abe6f157e9eb) calls for warning signs and prohibits connections between drinking-water and non-potable pipe networks. Mark the separate pipes, valves and outlets **APĂ NEPOTABILĂ**. Confirm the current Romanian editions of SR EN 16941-1 and SR EN 1717 with the plumbing designer.
 
@@ -310,7 +369,13 @@ Use the frost-protected **east side of the heater room** for the WC pump station
 
 For the well, assess seasonal drawdown and total pumping head. If the water level requires a submersible pump, keep that pump retrievable at the wellhead and retain the controls and pressure equipment indoors. Avoid adding a second well booster unless pressure calculations justify it.
 
-For the rainwater station, the cistern is roughly 11.46 m from the wall sleeve in a straight line. The routed pipe will be longer. Check the suction route, lift at minimum water level and pipe losses against the pump curve. If suction is unsuitable, assess a retrievable submersible system with equivalent air-gap protection. A single suitably rated rainwater pump can also serve the garden if the controller locks that branch out in backup mode.
+For the rainwater station, the cistern is roughly 11.46 m from the wall sleeve in a straight line. The routed pipe will be longer. Check the suction route, lift at minimum water level and pipe losses against the pump curve. If suction is unsuitable, assess a retrievable submersible system with equivalent air-gap protection.
+
+### Garden irrigation
+
+Use a second, screened pump that can be lifted out through the cistern lid. A separate low-level cut-off stops irrigation before the WC reserve is reached. Keep this line isolated from the well and indoor WC backup. Label taps A and B **APĂ NEPOTABILĂ**. Fit an accessible shutoff, service unions and drain points at the verified low spots. The indicative route runs up the west side through A, then along the garden path to B. Survey the levels and protect each crossing. Before frost, disconnect hoses, isolate the pump, remove and drain it and empty both risers and all trapped lengths. Confirm the indoor WC station remains operational.
+
+### WC reserve
 
 For illustration, four people using five flushes each at an average of 4 L require **80 L/day**. A usable 1,000 L above the pump cut-off provides about 12.5 days of flushing without more rain or garden use. Replace these assumptions with actual use. Compare a local daily rainfall record with demand, frost periods, storage limits and garden withdrawals before selecting a tank. If installing in stages, reserve accessible sleeves and space now.
 
@@ -387,8 +452,12 @@ Feed the washer from the tested potable cold well line with a dedicated shutoff 
 | North and east walls | External rodding access, removable traps and inspection covers at changes of direction | Verify gravity falls and cleaning reach from both ends before backfill. |
 | Roof and rainwater tank | Clear gutter access, downpipe cleanouts, serviceable filter, retrievable intake and sensor, visible overflow | Inspect after storms and before freezing weather. Protect or drain exposed legs. |
 | Heater room, east pump bay | Pull-out access, isolation, removable unions, air gap and clear overflow | Test low-level backup and recovery. Inspect filters and warning labels. Verify separation after any plumbing changes. |
+| Garden taps A and B | Retrievable pump, screen, separate isolation and drain points | Verify WC reserve lockout. Drain completely before frost. Check for leaks when restarting. |
+| Generator and transfer | Clear outdoor pad, labelled inlet, isolation, protected storage and service records | Check oil, fuel, cables and alarms per manual. Arrange periodic tests of charging, independent bypass, pump starts and mains restoration. |
+| Masonry heater | Utility-side ash drawer, channel cleanouts and sweep access. Locked cold-cleaning glass in living room | Have the heater and chimney inspected and swept to the required schedule. Check seals, latch, combustion air, refractory lining, draught and CO alarms before winter. |
 | Well and wastewater | Separate secure lids, sampling point, pump retrieval space and unobstructed pump-out route | Test water and service equipment on the approved schedules. Keep a log of sampling and sludge removal. |
 | Heat and ventilation | Cylinder removal path, chimney sweep access, replaceable filters, accessible condensate trap | Follow manufacturer intervals. Check ventilation and combustion safety after work. |
+| Bedroom heat transfer | Accessible high sleeves and low door grilles, clear of cabinets, bedding and rugs | Before winter, clear dust, check both paths with doors closed and record room temperatures. Have any protective closures serviced to the approved schedule. |
 | Heater room, west inverter bay | Dry access and isolation from the garden door, clear cooling and removal paths | Check heat, dust, alarms and cable entries. Confirm final battery access separately. |
 | Pantry | Lid space, reachable plug, removable shelving and clearance through the kitchen door | Clean ventilation openings and test freezer temperature alerts and any power backup. |
 
@@ -413,7 +482,7 @@ The drawing proposes **20 socket positions, 6 equipment points, 14 switch statio
 
 Allow **four exterior lights** on the walls. Place one on either side of the main entrance and one at each garden exit. Group their controls at the respective interior door switches.
 
-The **six equipment points** serve the induction hob, electric oven, clothes washer, inverter, pumps and hot water cylinder. Reserve a separate feed for each kitchen appliance. Keep isolation accessible without moving appliances, clear of heat and plumbing. Have the electrician verify ratings, simultaneous loads, protection and connection types from the selected models. Confirm any additional connections for ventilation and extraction.
+The **six equipment points** serve the induction hob, electric oven, clothes washer, inverter, pumps and hot water cylinder. Reserve a separate feed for each kitchen appliance. Keep isolation accessible without moving appliances, clear of heat and plumbing. Have the electrician verify ratings, simultaneous loads, protection and connection types from the selected models. Confirm additional connections for ventilation, extraction and garden pump power. Reserve the generator inlet and independent transfer separately. See [backup power](#backup).
 
 ### Distribution and cable access
 

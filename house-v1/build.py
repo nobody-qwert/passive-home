@@ -1,10 +1,11 @@
-"""Rebuild the self-contained page with python3 build.py (requires markdown-it-py).
+"""Rebuild the self-contained page with python3 build.py (see requirements.txt).
 The input SVGs, scripts and Markdown belong to this project and are trusted sources.
 """
 from pathlib import Path
 import base64
 import re
 from markdown_it import MarkdownIt
+from bom import build_bom, VAT
 
 ROOT = Path(__file__).resolve().parent
 def read(path):
@@ -35,25 +36,30 @@ for heading, text in zip(parts[1::2],parts[2::2]):
         html=html.replace(f'href="assets/sketches/{stem}.webp"',f'href="#sketches" data-enlarge="{i}"')
     chapters[heading] = html
 
-def electrical_drawing():
+def service_drawing(kind):
     # Keep one source for openings, room outlines and furniture. Namespace the
-    # second drawing so both SVGs can live in the same self-contained document.
+    # background of each service plan so all SVGs can share one document.
     floor = read('assets/plan.svg').split('<g id="labels"')[0]
     floor = re.sub(r'<text\b[^>]*>.*?</text>', '', floor, flags=re.S)
     floor = floor.replace('data-room=', 'data-base-room=')
     floor = floor.replace('fp-', 'base-')
     floor = re.sub(r'id="(?!base-)([^"]+)"', r'id="base-\1"', floor)
     floor = floor.replace('id="base-furniture"', 'id="base-furniture" opacity="0.30"')
-    floor = re.sub('<title .*?</title>', '<title id="base-title">Electrical layout</title>', floor, count=1)
-    floor = re.sub('<desc .*?</desc>', '<desc id="base-desc">Proposed socket, light and switch locations with cable routes.</desc>', floor, count=1)
+    if kind == 'plumbing':
+        title, desc = 'Indoor plumbing', 'Proposed cold, hot, WC flush and drainage routes.'
+    else:
+        title, desc = 'Electrical layout', 'Proposed socket, light and switch locations with cable routes.'
+    floor = re.sub('<title .*?</title>', f'<title id="base-title">{title}</title>', floor, count=1)
+    floor = re.sub('<desc .*?</desc>', f'<desc id="base-desc">{desc}</desc>', floor, count=1)
     floor = floor.replace('-147 -166 1714 1074','-48 -165 1516 1040').replace('width="1714" height="1074"','width="1516" height="1040"')
-    return floor + read('assets/electrical.svg') + '</svg>'
+    return floor.replace('base-',kind+'-base-') + read(f'assets/{kind}.svg') + '</svg>'
 
 def previews():
     # Keep the fallback camera names identical to the interactive presets.
     views = {
         'outside': 'South entrance and east wall with high WC window',
         'garden': 'Kitchen and bathroom windows with separate garden doors',
+        'plot': 'Whole 25 × 40 m plot with garden beds, well, tanks, pond, shed and outdoor generator',
         'inside': 'Furnished 3D floor plan viewed from above, north at the top',
         'cutaway': 'Angled cutaway of the furnished rooms with the masonry heater in the centre',
         'kitchen': 'Induction hob, electric oven, sink and front-loading clothes washer',
@@ -76,14 +82,22 @@ def previews():
             images.append('<img ' + ' '.join(attrs) + f' alt="{label}">')
     return '\n'.join(images)
 
+budget = build_bom()
 assets = {
-    'css': read('src/styles.css') + '\n' + read('src/ground.css'),
-    'electrics': electrical_drawing(),
+    'css': '\n'.join(read(path) for path in ['src/styles.css', 'src/ground.css', 'src/bom.css', 'src/plumbing.css']),
+    'bom': read('src/bom.html').replace('{{items}}',budget).replace('{{vat}}',VAT).replace(
+        '{{xlsx}}',data('BOM.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')),
+    'electrics': service_drawing('electrical'),
+    'plumbing': read('src/plumbing.html').replace('{{house-pipes}}',service_drawing('plumbing')).replace(
+        '{{garden-pipes}}',read('assets/garden-plumbing.svg')).replace('{{water-flow}}',read('assets/water-flow.svg')),
+    'heater': read('src/heater.html').replace('{{heater-section}}',read('assets/heater.svg')),
+    'backup': read('src/backup.html').replace('{{backup-diagram}}',read('assets/backup.svg')),
     'ground-study': read('src/ground.html'),
+    'bedroom-heat': read('src/bedroom-heat.html'),
     'icons': read('src/icons.svg'),
     'js': '\n'.join(read(path).replace('export function ', 'function ') for path in [
-        'assets/vendor/three.min.js','src/plants.js','src/finish.js','src/house.js','src/walk.js',
-        'src/viewer.js','src/app.js','src/ground.js']),
+        'assets/vendor/three.min.js','src/plants.js','src/plot.js','src/finish.js','src/house.js','src/walk.js',
+        'src/viewer.js','src/app.js','src/ground.js','src/bedroom-heat.js','src/bom.js','src/backup.js']),
     'licenses': ('Illustrative environment and lawn adapted from Meadow 2 by Sergej Majboroda, '
                  'Poly Haven, CC0. https://polyhaven.com/a/meadow_2\n') +
                 '\n'.join(read(f'assets/vendor/{name}-LICENSE.txt') for name in ['Inter','Three']),

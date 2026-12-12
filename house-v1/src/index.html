@@ -28,6 +28,7 @@
       <a href="#walk" title="Walkthrough">[icon:walk]<span>Walkthrough</span></a>
       <a href="#plan" title="Floor plan">[icon:plan]<span>Floor plan</span></a>
       <a href="#electrics" title="Electrical plan">[icon:bulb]<span>Electrical plan</span></a>
+      <a href="#plumbing" title="Plumbing plan">[icon:pipe]<span>Plumbing plan</span></a>
       <a href="#site" title="Site plan">[icon:map]<span>Site plan</span></a>
       <a href="#solar" title="Solar study">[icon:sun]<span>Solar study</span></a>
     </div>
@@ -36,8 +37,10 @@
       <a href="#brief" title="Design brief">[icon:file]<span>Design brief</span></a>
       <a href="#measurements" title="Measurements">[icon:ruler]<span>Measurements</span></a>
       <a href="#materials" title="Materials">[icon:layers]<span>Materials</span></a>
+      <a href="#bom" title="Bill of materials">[icon:bill]<span>Bill of materials</span></a>
       <a href="#installation" title="Installation">[icon:hammer]<span>Installation</span></a>
       <a href="#systems" title="Energy systems">[icon:energy]<span>Energy systems</span></a>
+      <a href="#heater" title="Masonry heater">[icon:fire]<span>Masonry heater</span></a>
       <a href="#water" title="Water and drainage">[icon:drop]<span>Water &amp; drainage</span></a>
       <a href="#maintenance" title="Maintenance">[icon:wrench]<span>Maintenance</span></a>
       <a href="#sketches" title="Source sketches">[icon:image]<span>Source sketches</span></a>
@@ -59,6 +62,7 @@
       <div class="seg" id="modes" role="group" aria-label="Model view">
         <button data-mode="outside" aria-pressed="true">[icon:home]Exterior</button>
         <button data-mode="garden" aria-pressed="false">[icon:tree]Garden</button>
+        <button id="plot" data-mode="plot" aria-pressed="false">[icon:map]Plot</button>
         <button data-mode="inside" aria-pressed="false">[icon:plan]3D plan</button>
         <button data-mode="cutaway" aria-pressed="false">[icon:layers]Cutaway</button>
         <button data-mode="kitchen" aria-pressed="false">[icon:cook]Kitchen</button>
@@ -74,6 +78,7 @@
         <button data-layer="dimensions" aria-pressed="true">Dimensions</button>
         <button data-layer="furniture" aria-pressed="true">Furniture</button>
         <button data-layer="labels" aria-pressed="true">Labels</button>
+        <button data-layer="airflow" aria-pressed="false" aria-controls="airflow">Airflow</button>
       </div>
     </div>
     <button id="full" class="icon-btn control" title="Expand view" aria-label="Expand view" aria-pressed="false">[icon:expand]</button>
@@ -145,7 +150,7 @@
     <div id="drawing">{{plan}}</div>
     <div class="plan-footer">
       <div id="readout" aria-live="polite">Select a room to inspect its area and use.</div>
-      <a href="#measurements">Measurements [icon:next]</a>
+      <a href="#measurements" id="planLink">Measurements [icon:next]</a>
     </div>
   </section>
   <div id="zoom" class="control">
@@ -166,20 +171,24 @@
       </div>
       <div class="detail electrical-drawing">{{electrics}}</div>
       <p class="note">Concept positions only. Routes indicate space for cables. Crossings do not indicate electrical connections.</p>
+      <div class="jump-links"><a class="jump" href="#backup">[icon:energy] Generator and battery transfer</a><a class="jump" href="#plumbing">[icon:pipe] Check pipe routes</a></div>
       <h2>Wall and ceiling routes</h2>
       <div class="detail">{{cable-section}}</div>
       {{Electrical plan}}
     </div>
   </section>
+  {{plumbing}}
+  {{heater}}
   <section class="view article" id="site" hidden>
     <div class="prose wide">
       <div class="detail site-diagram">{{site}}</div>
-      <div class="jump-links"><a class="jump" href="#water">[icon:drop] Water systems [icon:next]</a><a class="jump" href="#maintenance">[icon:wrench] Service routes [icon:next]</a></div>
+      <div class="jump-links"><a class="jump" href="#plot">[icon:cube] 3D plot</a><a class="jump" href="#garden-pipes">[icon:pipe] Garden plumbing</a><a class="jump" href="#backup">[icon:energy] Generator</a><a class="jump" href="#maintenance">[icon:wrench] Service routes</a></div>
       <h2>Site assumptions</h2>{{Site layout}}
     </div>
   </section>
   <section class="view article" id="water" hidden>
     <div class="prose">
+      <div class="jump-links"><a class="jump" href="#plumbing">[icon:pipe] House plumbing</a><a class="jump" href="#garden-pipes">[icon:tree] Garden plumbing</a><a class="jump" href="#connections">[icon:drop] Water connections</a></div>
       <div class="water-demo" data-state="rain">
         <div class="water-head">
           <h2>WC supply</h2>
@@ -295,9 +304,13 @@
           <tr><td>WC supply</td><td>Labelled non-potable pipe, tank filter and sensor, dedicated pump with a certified air-gap backup unit</td><td>Confirm sanitary approval, minimum water level, pump curve, safe overflow and frost-protected entry.</td></tr>
         </tbody>
       </table></div>
-      <a class="jump" href="#installation">[icon:layers] Inspect junctions and installation [icon:next]</a>
+      <div class="jump-links">
+        <a class="jump" href="#bom">[icon:bill] Priced bill of materials [icon:next]</a>
+        <a class="jump" href="#installation">[icon:layers] Inspect junctions and installation [icon:next]</a>
+      </div>
     </div>
   </section>
+  {{bom}}
   <section class="view article" id="installation" hidden>
     <div class="prose">
       <div class="seg" id="sections" role="group" aria-label="Construction detail">
@@ -319,16 +332,18 @@
   <section class="view article" id="systems" hidden>
     <div class="prose">
       <h2>Heating and hot water</h2>
-      <p>The garden door opens into the heater room. The inverter occupies the west side and the pumps the east side. The path between them leads to the wood loading hatch. The living room sees a sealed radiant face.</p>
-      <div class="jump-links"><a class="jump" href="#plan">[icon:plan] Floor plan [icon:next]</a><a class="jump" href="#maintenance">[icon:wrench] Equipment and services [icon:next]</a></div>
+      <p>The heater room has a garden entrance, the inverter to the west and pumps to the east. Load wood and sweep the heater from this room. A locked ceramic pane lets you see the fire from the living room.</p>
+      <div class="jump-links"><a class="jump" href="#heater">[icon:fire] Heater cutaway</a><a class="jump" href="#connections">[icon:pipe] Hot water</a><a class="jump" href="#backup">[icon:energy] Generator backup</a></div>
+      {{bedroom-heat}}
       <div class="heat-flow">
-        <div><b>[icon:energy]Wood heater</b><span>Approved indirect heat circuit</span></div>
+        <div><b>[icon:fire]Wood heater</b><span>Optional approved indirect circuit</span></div>
         <div><b>[icon:pv]Roof solar</b><span>Surplus electricity to immersion element</span></div>
-        <div><strong>Insulated hot water cylinder</strong><span>Domestic hot water to kitchen and bathroom</span></div>
+        <div><strong>144 L electric cylinder · 2 kW</strong><span>Hot water to kitchen, shower and basin</span></div>
       </div>
       {{Heating and hot water}}
       <a class="jump" href="#electrics">[icon:bulb] View outlets and lighting [icon:next]</a>
       <h2>Roof solar</h2>{{Roof solar}}
+      {{backup}}
     </div>
   </section>
   <section class="view article" id="sketches" hidden>

@@ -1,0 +1,141 @@
+<g xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="pl-network" pointer-events="none" font-family="Inter,Arial,sans-serif" fill="#243f34" font-size="21">
+  <title>House plumbing · North wall service routes</title>
+  <desc>The north wall serves all wet fixtures. Cold drinking water from the well enters the east pump bay separately from rainwater. The domestic hot water cylinder feeds the sink, shower and basin. A free air gap protects the well backup at the WC station. Kitchen, greywater and WC drain exits stay separate through the wall.</desc>
+  <defs>
+    <style>
+      .pl-pipe{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+      .pl-edge{fill:none;stroke:#fffdf6;stroke-width:11;stroke-linejoin:round;stroke-linecap:round}
+      .pl-c{stroke:#2268a0}
+      .pl-h{stroke:#c43c36}
+      .pl-r{stroke:#007b68}
+      .pl-f{stroke:#a45820;stroke-dasharray:11 8}
+      .pl-g{stroke:#8c5296;stroke-dasharray:11 8}
+      .pl-title{font-size:21px;letter-spacing:.35px;font-weight:600;paint-order:stroke;stroke-width:7;stroke:#fbfaf6;stroke-linejoin:round;text-anchor:middle}
+      .pl-small{font-size:17px;font-weight:600;paint-order:stroke;stroke-width:5;stroke:#fbfaf6;stroke-linejoin:round;text-anchor:middle}
+      .pl-text{font-size:21px;fill:#32473b}
+    </style>
+    <g id="pl-valve" fill="white" stroke="currentColor" stroke-width="2.8"><rect x="-7.5" y="-7.5" width="15" height="15" rx="1"/><path d="M-7 7L7-7"/></g>
+    <g id="pl-access" stroke="#304839" stroke-width="3" fill="#fff"><circle r="11"/><path d="M-6 0H6M0-6V6"/></g>
+    <g id="pl-station" stroke="currentColor" stroke-width="2.6" fill="white"><circle r="11.5"/><path d="M-3.5-5L5 0L-3.5 5Z" fill="currentColor"/></g>
+    <g id="pl-port"><circle r="6.4" stroke="white" stroke-width="2.2" fill="currentColor"/></g>
+    <path id="pl-kitchen-run" d="M388 101V118H480V-79M448 103V118"/>
+    <path id="pl-wc-run" d="M1325 123H1270V-79"/>
+    <path id="pl-grey-run" d="M925 104V115H1045V-79M1009 101V115"/>
+    <path id="pl-well-run" d="M852-67V132M376 101V55H1075V204H1067M416 55V92H450V103M913 55V101M992 55V101"/>
+    <path id="pl-hot-run" d="M1057 192V69H398V101M937 69V101M1015 69V101"/>
+    <path id="pl-flush-run" d="M830-67V172H895V158H1358V124M852 154V172"/>
+  </defs>
+
+  <g class="pl-text">
+    <g transform="translate(0 -126)">
+      <path d="M0 0H62" class="pl-pipe pl-c"/><text x="77" y="7">Cold · well</text>
+      <path d="M272 0H334" class="pl-pipe pl-h"/><text x="349" y="7">Hot · cylinder</text>
+      <path d="M583 0H645" class="pl-pipe pl-r"/><text x="660" y="7">WC · rain first</text>
+      <path d="M904 0H966" class="pl-pipe pl-f"/><text x="981" y="7">Foul waste</text>
+      <path d="M1181 0H1243" class="pl-pipe pl-g"/><text x="1258" y="7">Greywater</text>
+    </g>
+    <path d="M0-100H1420M0 757H1420" stroke="#cad4c9" stroke-width="1.5"/>
+    <g transform="translate(20 -49)">
+      <path d="M0-29L-12 15L0 8L12 15Z" fill="white" stroke="#334c3d" stroke-width="2"/>
+      <path d="M0-29L-12 15L0 8Z" fill="#334c3d"/>
+      <text x="27" y="2" font-weight="600">North · garden</text>
+    </g>
+  </g>
+
+  <g id="pl-foul">
+    <title>Kitchen sink and washer drain to the foul branch. The kitchen and WC join outdoors only.</title>
+    <use xlink:href="#pl-kitchen-run" class="pl-edge"/><use xlink:href="#pl-wc-run" class="pl-edge"/>
+    <use xlink:href="#pl-kitchen-run" class="pl-pipe pl-f"/><use xlink:href="#pl-wc-run" class="pl-pipe pl-f"/>
+    <path d="M471-68L480-88L489-68ZM1261-68L1270-88L1279-68Z" fill="#a45820"/>
+    <circle cx="448" cy="118" r="6" fill="#a45820"/>
+    <use xlink:href="#pl-access" x="480" y="-45"/><use xlink:href="#pl-access" x="1270" y="-45"/>
+    <g font-weight="600" fill="#8d481e" font-size="20">
+      <text x="455" y="-39" text-anchor="end">Kitchen foul</text><text x="1293" y="-39">WC foul</text>
+    </g>
+  </g>
+  <g id="pl-grey">
+    <title>Shower and bathroom basin share the independent greywater exit.</title>
+    <use xlink:href="#pl-grey-run" class="pl-edge"/>
+    <use xlink:href="#pl-grey-run" class="pl-pipe pl-g"/>
+    <path d="M1036-68L1045-88L1054-68Z" fill="#8c5296"/>
+    <circle cx="1009" cy="115" r="6" fill="#8c5296"/>
+    <use xlink:href="#pl-access" x="1045" y="-45"/>
+    <text x="1067" y="-39" font-size="20" font-weight="600" fill="#7c4584">Greywater</text>
+  </g>
+
+  <!-- Continuous accessible header on the interior side of the north wall.
+       Supply crossings jump the waste pipes. Only filled dots are tees. -->
+  <g id="pl-hot" color="#c43c36">
+    <title>Insulated hot water via the electric-assisted cylinder. Separate indirect heater circuit subject to specialist design.</title>
+    <use xlink:href="#pl-hot-run" class="pl-edge"/>
+    <use xlink:href="#pl-hot-run" class="pl-pipe pl-h"/>
+    <g fill="#c43c36">
+      <circle cx="937" cy="69" r="6"/><circle cx="1015" cy="69" r="6"/>
+      <path d="M577 61L561 69L577 77ZM807 61L791 69L807 77Z"/>
+    </g>
+    <use xlink:href="#pl-valve" x="398" y="84"/><use xlink:href="#pl-valve" x="1015" y="84"/>
+    <use xlink:href="#pl-port" x="398" y="101"/><use xlink:href="#pl-port" x="937" y="101"/><use xlink:href="#pl-port" x="1015" y="101"/>
+  </g>
+  <g id="pl-cold" color="#2268a0">
+    <title>Tested well water to sink, washer, shower, basin and cylinder. The backup spout ends above an air gap.</title>
+    <use xlink:href="#pl-well-run" class="pl-edge"/>
+    <use xlink:href="#pl-well-run" class="pl-pipe pl-c"/>
+    <g fill="#2268a0">
+      <path d="M843-70L852-51L861-70ZM577 47L561 55L577 63ZM962 47L978 55L962 63Z"/>
+      <circle cx="852" cy="55" r="6"/><circle cx="416" cy="55" r="6"/><circle cx="913" cy="55" r="6"/><circle cx="992" cy="55" r="6"/>
+      <text x="870" y="-39" font-size="20" font-weight="600">Well</text>
+    </g>
+    <use xlink:href="#pl-valve" x="852" y="-13"/>
+    <use xlink:href="#pl-valve" x="376" y="84"/><use xlink:href="#pl-valve" x="416" y="84"/>
+    <use xlink:href="#pl-valve" x="992" y="84"/><use xlink:href="#pl-valve" x="1075" y="180"/>
+    <use xlink:href="#pl-port" x="376" y="101"/><use xlink:href="#pl-port" x="450" y="103"/>
+    <use xlink:href="#pl-port" x="913" y="101"/><use xlink:href="#pl-port" x="992" y="101"/>
+    <path d="M845 132H859" stroke="#2268a0" stroke-width="4"/>
+  </g>
+  <g id="pl-flush" color="#007b68">
+    <title>Filtered rainwater to an independent indoor pump. Backup enters through an open air gap. Flush water stays non-potable.</title>
+    <use xlink:href="#pl-flush-run" class="pl-edge"/>
+    <use xlink:href="#pl-flush-run" class="pl-pipe pl-r"/>
+    <path d="M821-70L830-51L839-70ZM1196 150L1212 158L1196 166Z" fill="#007b68"/>
+    <path d="M842 144V154H862V144" fill="none" stroke="#007b68" stroke-width="4"/>
+    <circle cx="852" cy="172" r="5.8" fill="#007b68"/>
+    <use xlink:href="#pl-station" x="830" y="107"/>
+    <use xlink:href="#pl-valve" x="830" y="-13"/>
+    <use xlink:href="#pl-valve" x="1306" y="158"/>
+    <use xlink:href="#pl-port" x="1358" y="124"/>
+    <text x="807" y="-39" style="paint-order:stroke;stroke-width:6;stroke:#fbfaf6" text-anchor="end" font-size="20" fill="#006657" font-weight="600">Cistern</text>
+    <path d="M815 142H839" stroke="#446455" stroke-width="1.8"/>
+    <text x="780" y="148" class="pl-small" fill="#006657">Air gap</text>
+  </g>
+
+  <g class="pl-small">
+    <text x="386" y="148">Sink</text>
+    <text x="463" y="148">Washer</text>
+    <text x="641" y="135" transform="rotate(-90 641 135)">Dry bay</text>
+    <text x="920" y="142">Shower</text>
+    <text x="1008" y="142">Basin</text>
+    <text x="1212" y="103">WC</text>
+  </g>
+  <g class="pl-title">
+    <text x="143" y="193">Pantry</text><text x="404" y="206">Kitchen</text>
+    <text x="736" y="108" font-size="17">Heater room</text>
+    <text x="760" y="274" style="stroke:#e6c6a8">Mass heater</text>
+    <text x="928" y="211" font-size="18">Bath</text>
+    <text x="234" y="568">Bedroom 1</text><text x="537" y="582">Entry</text>
+    <text x="796" y="565">Living room</text><text x="1192" y="569">Bedroom 2</text>
+  </g>
+  <circle cx="1044" cy="219" r="32" fill="#fffbf6" stroke="#a9574c" stroke-width="2.8"/>
+  <text x="1044" y="223" font-size="17" font-weight="700" text-anchor="middle" fill="#9c302a">DHW</text>
+  <path d="M1045 229L1040 235H1046L1042 241" stroke="#9c302a" stroke-width="2" fill="none"/>
+  <g class="pl-text" transform="translate(0 792)">
+    <use xlink:href="#pl-valve" x="10" color="#304839"/><text x="34" y="7">Shutoff</text>
+    <use xlink:href="#pl-station" x="218" color="#007b68"/><text x="242" y="7">WC pump</text>
+    <use xlink:href="#pl-access" x="447"/><text x="471" y="7">Cleanout</text>
+    <path d="M642 0H694" stroke="#304839" stroke-width="4"/><circle cx="668" r="7" fill="#304839"/>
+    <text x="712" y="7">Junction</text>
+    <path d="M875-12V12" stroke="#304839" stroke-width="4"/><path d="M855 0H895" stroke="#fbfaf6" stroke-width="11"/><path d="M855 0H895" stroke="#304839" stroke-width="4"/>
+    <text x="907" y="7">Crossing only</text>
+    <text x="1148" y="7" fill="#9c302a" font-weight="650">DHW</text><text x="1212" y="7">144 L · 2 kW</text>
+    <text x="710" y="52" text-anchor="middle" fill="#536859">Pressure pipes stay above the slab. The kitchen and WC drains join outdoors.</text>
+  </g>
+</g>

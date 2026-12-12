@@ -6,6 +6,8 @@
     walk: ['Walkthrough', 'Furnished interior · Eye level'],
     plan: ['Floor plan', 'Ground floor · Dimensions in metres'],
     electrics: ['Electrical plan', 'Outlets, lighting and accessible cable routes'],
+    plumbing: ['Plumbing plan', 'Water, drains and service access · Select a pipe layer to trace its route'],
+    heater: ['Masonry heater', 'Firebox and counterflow channels · Concept sections'],
     site: ['Site plan', '1,000 m² · Illustrative 25 × 40 m plot'],
     water: ['Water & drainage', 'Well supply, rainwater flushing and frost protection'],
     maintenance: ['Maintenance', 'Accessible pipework and inspection points'],
@@ -13,8 +15,9 @@
     brief: ['Design brief', 'Project requirements and verification'],
     measurements: ['Measurements', 'Room areas and proposed openings'],
     materials: ['Materials', 'Proposed build-ups and selection criteria'],
+    bom: ['Bill of materials', 'Casa Mureș · House v1 · 12 December 2026'],
     installation: ['Installation', 'Envelope details and inspection sequence'],
-    systems: ['Energy systems', 'Wood heating, hot water and roof solar'],
+    systems: ['Energy systems', 'Bedroom heat transfer, wood heating, hot water and roof solar'],
     sketches: ['Source sketches', 'Five studies from the original design']
   };
   const main=$('main'), body=document.body, title=$('#title'), subtitle=$('#subtitle');
@@ -41,7 +44,10 @@
   }
   function route(){
     const hash=location.hash.slice(1);
-    const next=Object.hasOwn(pages,hash)?hash:'model';
+    const subviews={plot:'model',backup:'systems','garden-pipes':'plumbing',connections:'plumbing'};
+    const next=Object.hasOwn(subviews,hash)?subviews[hash]:Object.hasOwn(pages,hash)?hash:'model';
+    if(hash==='plot')lastMode='plot';
+    if(next==='plumbing'&&hash!=='connections')$(hash==='garden-pipes'?'#pl-outdoor':'#pl-indoor').checked=true;
     const model=next==='model'||next==='walk', isViewer=model||next==='plan';
     const nextMode=next==='walk'?'walk':lastMode,changed=mode!==nextMode;
     stopWalk();
@@ -65,6 +71,7 @@
     $('#print').hidden=model;
     $(model?'#model':'#'+page).scrollTop=0;
     if(model) {
+      select('#modes','mode',lastMode);
       showPreview();
       canvas.setAttribute('aria-label',page==='walk'?'Interior. Drag to look, WASD to walk or use arrows to turn and walk.':'House model. Use arrow keys to rotate, plus and minus to zoom, and zero to reset.');
       if(!viewer)requestAnimationFrame(startViewer);
@@ -73,6 +80,7 @@
         viewer.resize();
       }
     }
+    if(hash==='backup'||hash==='connections')$('#'+hash).scrollIntoView({block:'start'});
     if(location.hash) title.focus({preventScroll:true});
   }
   window.addEventListener('hashchange',route);
@@ -119,6 +127,14 @@
 
   // Attach details to model coordinates rather than fixed screen pixels.
   const info={
+    generator:[[4,.86,-11.35], '6 kW generator','Outdoor operation only. Use a compatible charger or an independent transfer to essential loads. Check clearances to homes, vents and openings.','backup'],
+    store:[[-6.5,2,-7.65], 'Garden store','Store the cooled, disconnected generator here only after verifying water protection and fire clearances. Never run it in the shed.','backup'],
+    well:[[-10,1,-27.35], 'Well','Test and treat the water before feeding the kitchen, bathroom and hot water cylinder. Confirm groundwater direction and sanitary setbacks.','garden-pipes'],
+    cistern:[[-9.8,.22,-6.85], 'Buried cistern','Filtered roof water supplies the WC and garden through separate pumps. Keep the cover accessible for service.','garden-pipes'],
+    pond:[[7.5,.1,-23.85], 'Rain-fed pond','Keep the pond isolated from both wastewater systems. Check safe edges, overflow and winter conditions.','water'],
+    wastewater:[[9,.12,-16.5], 'Wastewater access','Separate foul and greywater routes. Use approved collection only if a sewer connection is unavailable and on-site storage is permitted.','garden-pipes'],
+    tapA:[[-8.5,1,-10.85], 'Garden tap A','Seasonal rainwater for the west beds. Isolate and drain the line before frost.','garden-pipes'],
+    tapB:[[2.5,1,-17.85], 'Garden tap B','Non-potable rainwater for the east beds. Irrigation stops before the WC reserve is reached.','garden-pipes'],
     pv: [[.97,4.04,2.75], 'South roof array','Twelve 460 W modules give 5.52 kWp DC. Surplus electricity can heat the water cylinder.','systems'],
     sun: [[-4.67,1.31,3.54], 'South glazing','A 0.95 m overhang shades this opening at midsummer noon. Compare double and triple glazing for winter comfort.','solar'],
     wall: [[7.11,1.48,-.64], 'Insulated wall','Keep the outer insulation continuous over ring beams and the slab edge. Seal the inside with continuous plaster.','installation'],
@@ -133,10 +149,11 @@
     pantry: [[-5.68,.96,-2.76], 'Cămară cu congelator','The 4.88 m² pantry opens directly into the kitchen. Keep the freezer lid, socket and ventilation clear.','plan'],
     electric: [[-.74,1.77,-2.51], 'PV inverter','The west bay in the heater room keeps the inverter away from the pumps. Check heat, dust and service clearances. Battery siting needs separate review.','systems'],
     pumps: [[1.27,1.14,-2.57], 'Water pumps','The east bay holds the rainwater station and well pressure equipment. Keep service panels and valves accessible from the garden door.','water'],
-    stove: [[.52,2.22,-1.03], 'Masonry heater','The 1.77 m² heater allocation sits beside the utility room. Confirm its weight, output and clearances.','systems'],
+    stove: [[.52,2.22,-1.03], 'Masonry heater','A locked ceramic pane faces the living room. Open it for cleaning only when fully cold. Load wood, remove ash and sweep from the utility room.','heater'],
     mass: [[1.14,.05,.80], 'Heat-storing floor','Dark matt tiles absorb winter sun and transfer heat to the screed or concrete below.','materials'],
-    cylinder: [[3.34,1.84,-1.46], 'Hot water cylinder','Trial 0.80 × 0.80 m space next to the bathroom wall. Keep the service face and replacement route clear. Verify the appliance and electrical zones.','systems'],
-    bedroom: [[4,.78,1.36], 'Bedroom 2','14.81 m² on the original drawing. Check overheating and room temperature with the door closed.','plan']
+    cylinder: [[3.34,1.84,-1.46], 'Electric hot water cylinder','The proposed 144 L cylinder uses a 2 kW element to supply the sink, basin and shower. Check the cupboard, replacement route and wet-room electrical zones.','connections'],
+    bedroom: [[4,.78,1.36], 'Bedroom 2','14.81 m² on the original drawing. A high transfer duct and low door grille form a proposed fan-free loop with the hall.','systems'],
+    bedroomWest: [[-2.50,2.43,.22], 'Bedroom 1 air transfer','Warm hall air can enter above the door while cooler air returns through the low door grille. Check capacity with both bedroom doors closed.','systems']
   };
   const pins=$('#pins'), note=$('#annotation'), preview=$('#previews'), canvas=$('canvas');
   let activePin=null,lastCamera=null;
@@ -162,7 +179,8 @@
       $('#annotation strong').textContent=label;
       $('#annotation p').textContent=copy;
       const detail=info[key][4];
-      $('#annotation a').textContent=(detail==='kitchen'?'Kitchen drawing':detail==='shutter'?'Shutter detail':pages[target][0])+' →';
+      const links={kitchen:'Kitchen drawing',shutter:'Shutter detail',backup:'Backup power','garden-pipes':'Garden plumbing',connections:'Water connections'};
+      $('#annotation a').textContent=(links[detail||target]||pages[target][0])+' →';
       $('#annotation a').onclick=detail?()=> $('[data-detail="'+detail+'"]').click():null;
       $('#annotation a').href='#'+target;
       note.hidden=false;updatePins(lastCamera);
@@ -182,8 +200,9 @@
       if($('#walkPosition').textContent!==where)$('#walkPosition').textContent=where;
       return;
     }
-    const show=mode==='kitchen'?['cooking','washer','sink']:['inside','cutaway'].includes(mode)?
-      ['pantry','electric','pumps','stove','mass','cylinder','bedroom','cooking','wcWindow']:[
+    const show=mode==='plot'?['generator','store','well','cistern','pond','wastewater','tapA','tapB','pv']:
+      mode==='kitchen'?['cooking','washer','sink']:['inside','cutaway'].includes(mode)?
+      ['pantry','electric','pumps','stove','mass','cylinder','bedroom','bedroomWest','cooking','wcWindow']:[
       ...(front>.18?['pv']:[]),
       ...(front>.44 && elevation<.83?['sun']:[]),
       ...(side>.25 && elevation<.96?['wall']:[]),
@@ -299,7 +318,7 @@
     }
   }
   function showPreview(){
-    const overhead=['inside','cutaway'].includes(mode);
+    const overhead=['inside','cutaway','plot'].includes(mode);
     $('#shutters').hidden=overhead||mode==='walk';
     $('#scene').classList.toggle('overhead',overhead);
     const name=mode==='walk'?'walk-'+room:mode+(!overhead&&shuttersClosed?'-closed':'');
@@ -318,11 +337,15 @@
   };
   all('[data-mode]').forEach(button=>button.onclick=()=>{
     mode=button.dataset.mode;
+    if(mode==='plot'||location.hash==='#plot')history.replaceState(null,'',mode==='plot'?'#plot':'#model');
     hideDetail();
     lastMode=mode;showPreview();
     select('#modes','mode',mode);
     viewer?.reset(mode);
   });
+  for(const id of ['pl-indoor','pl-outdoor'])$('#'+id).onchange=()=>{
+    history.replaceState(null,'',id==='pl-indoor'?'#plumbing':'#garden-pipes');
+  };
   const planView=panZoom($('#drawing'),$('#drawing>svg'));
   const currentViewer=()=>page==='plan'?planView:viewer;
   $('#plus').onclick=()=>currentViewer()?.magnify(1.23);
@@ -390,19 +413,29 @@
     const layer=$('#'+b.dataset.layer), enabled=layer.style.display==='none';
     layer.style.display=enabled?'':'none';
     pressed(b,enabled);
+    if(b.dataset.layer==='airflow'){
+      const link=$('#planLink');
+      for(const el of all('#fp-bedroom-swings,#fp-area-note'))el.style.display=enabled?'none':'';
+      link.href=enabled?'#systems':'#measurements';
+      link.firstChild.nodeValue=enabled?'Bedroom heating ':'Measurements ';
+      $('#readout').textContent=enabled
+        ?'Winter concept · Orange shows warm air above each door. Blue shows the low return through the closed door.'
+        :'Select a room to inspect its area and use.';
+      all('[data-room]').forEach(el=>{el.classList.remove('selected');pressed(el,false)});
+    }
   });
   const roomNotes={
     pantry:'Pantry with a chest freezer, shelves and a direct door to the kitchen.',
     kitchen:'2.32 m counter with induction hob, electric oven, sink and washer. North window with insulated shutter.',
     utility:'Inverter west, pumps east. Keep the wood loading aisle clear. Verify fit and fire separation.',
-    heater:'Wood loading from the north only. Closed radiant face toward the living room.',
+    heater:'Load and service from the utility room. The locked viewing pane opens only for cleaning when cold.',
     bath:'Tested well water for basin and shower. Insulated shutter on the north window.',
     wc:'High east window, 0.60 × 0.55 m, for occasional airing. Privacy glass, insulated shutter and continuous extract.',
     wardrobe:'Storage along the north wall of Bedroom 2.',
-    west:'South glazing and a west window with an insulated shutter for winter nights and late sun.',
-    east:'South glazing and an east window with an insulated shutter for winter nights and summer mornings.',
+    west:'South glazing and a shuttered west window. Trial high duct from the hall with a low door return.',
+    east:'South glazing and a shuttered east window. Trial high duct from the hall with a low door return.',
     entry:'South vestibule with two successive doors.',
-    living:'South glazing and a radiant heater face. Verify usable living area.'
+    living:'South glazing and a fire view through sealed ceramic glass. Verify usable living area.'
   };
   all('[data-room]').forEach(room=>{
     const d=room.dataset;

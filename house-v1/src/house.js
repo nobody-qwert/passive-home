@@ -157,7 +157,7 @@ function createHouse(T, onTextureLoad) {
   baseShadow.opacity=.20;
   flat(interior,baseShadow,0,-.165,0,15.92,8.35);
   // Landscape plinth, front and rear paving.
-  const yard=new T.Group(); site.add(yard);
+  const yard=new T.Group(), approach=new T.Group(); site.add(yard);yard.add(approach);
   const lawn=new T.PlaneGeometry(72,72,110,110);
   const pos=lawn.attributes.position;
   const colors=[];
@@ -189,9 +189,10 @@ function createHouse(T, onTextureLoad) {
   shade(yard,3.025,-.152,4.62,7.27,1.93);
   for(let i=0;i<16;i++){
     const frontZ=3.985+i*.59;
-    shade(yard,-1.53,-.15,frontZ,1.67,.59);
+    const frontPath=i>10?approach:yard;
+    shade(frontPath,-1.53,-.15,frontZ,1.67,.59);
     shade(yard,-.70,-.15,-frontZ,i<5?3.96:1.88,.59);
-    box(yard,paving,-1.53,-.13,frontZ,1.62,.086,.546);
+    box(frontPath,paving,-1.53,-.13,frontZ,1.62,.086,.546);
     box(yard,paving,-.70,-.13,-frontZ,i<5?3.85:1.78,.086,.546);
   }
   box(yard,walnut,3.025,-.111,4.62,7.35,.098,1.9);
@@ -553,20 +554,75 @@ function createHouse(T, onTextureLoad) {
     const layer=(m,d,W,H)=>put(interior,plane,m,(x+sin(angle)*d)/100-7.1,y/100,(z+cos(angle)*d)/100-3.65,W/100,H/100,1,0,angle);
     layer(pale,1.9,w-4,h-4); layer(print,2,w-15,h-15);
   }
-  // Stone-capped masonry heater. Only the service side has a firebox door.
+  // Only the utility side has a loading door. The living pane is locked.
   part(672,199,850,328,clay,2.12);
   piece(darkStone,761,9,264,178,15,130,1.2);
   piece(stone,761,215.5,264,178,7,130,1.6);
-  piece(walnut,761,210,264,178,3,130);
+  piece(darkStone,761,210,264,178,3,130);
   const ceramic=[clay,matte('#ae6445'),matte('#bf7c52'),matte('#b66c4e')];
-  for(let row=0;row<8;row++)for(let col=0;col<7;col++)
-    piece(ceramic[Math.floor(rand()*4)],684.75+25.4*col,28.5+24*row,329,25,23.6,3.8,.85);
+  for(let row=0;row<8;row++)for(let col=0;col<7;col++){
+    const tile=ceramic[Math.floor(rand()*4)];
+    if(col>=2&&col<=4&&row>=1&&row<=3)continue;
+    piece(tile,684.75+25.4*col,28.5+24*row,329,25,23.6,3.8,.85);
+  }
+  // Recessed ceramic sight glass, iron reveal, recessed keyed latch and hinges.
+  piece(trim,761,76.5,329,76,71.8,3.5,.75);
+  piece(bronze,761,76.5,331,72.8,68.2,2,.9);
+  piece(zinc,761,76.5,332.2,66.1,59.6,.7,.5);
+  const ember=texture(512,454,(c,w,h)=>{
+    const bg=c.createRadialGradient(253,340,18,253,340,387);
+    bg.addColorStop(0,'#ff912a');bg.addColorStop(.4,'#913815');bg.addColorStop(1,'#180f0d');
+    c.fillStyle=bg;c.fillRect(0,0,w,h);
+    c.fillStyle='#380f0755';
+    for(let i=0;i<7;i++)c.fillRect(0,11+i*57,w,3);
+    const flame=(a,y,width,height,lean)=>{
+      c.save();c.translate(a,y);c.scale(width,-height);
+      const colour=c.createLinearGradient(0,0,0,1);
+      colour.addColorStop(0,'#fffdb5');colour.addColorStop(.32,'#ffbc32');
+      colour.addColorStop(.65,'#fe6d09');colour.addColorStop(1,'#ed4d0000');
+      c.fillStyle=colour;c.beginPath();c.moveTo(-.5,0);
+      c.bezierCurveTo(-.77,.51,lean+.05,.39,lean,1);
+      c.bezierCurveTo(lean+.55,.56,.73,.32,.5,0);c.fill();c.restore();
+    };
+    c.globalCompositeOperation='screen';
+    for(let i=0;i<23;i++)flame(73+(i*59)%374,385,29+(i*31)%89,95+(i*91)%275,Math.sin(i)*.83);
+    c.globalCompositeOperation='source-over';
+    for(const [a,y,angle] of [[43,380,-.18],[135,337,.23],[111,420,-.08]]){
+      c.save();c.translate(a,y);c.rotate(angle);
+      const bark=c.createLinearGradient(0,-29,0,28);
+      bark.addColorStop(0,'#fb9145');bark.addColorStop(.14,'#713117');bark.addColorStop(.6,'#281813');bark.addColorStop(1,'#a4350c');
+      c.fillStyle=bark;c.fillRect(0,-28,312,55);
+      for(let i=0;i<60;i++){
+        c.fillStyle=i%6?'#100d0b77':'#f2702a85';
+        c.fillRect((39*i)%271,Math.sin(i*9.2)*24,14+23*Math.cos(i),3);
+      }
+      c.restore();
+    }
+    c.globalCompositeOperation='screen';
+    for(let i=0;i<9;i++)flame(89+(i*61)%316,403,13+i*3,45+i*9,Math.sin(i));
+    for(let i=0;i<54;i++){
+      c.fillStyle='#ffae3c9c';c.fillRect(60+(i*131)%390,270+Math.sin(i*3)*132,2,4);
+    }
+    c.fillStyle='#e7e5df10';c.beginPath();c.moveTo(0,0);c.lineTo(193,0);c.lineTo(58,h);c.lineTo(0,h);c.fill();
+  });
+  put(interior,plane,basic({map:ember}),.51,.765,-.317,.636,.57,1);
+  piece(new T.MeshPhongMaterial({color:'#937663',transparent:true,opacity:.16,shininess:85}),761,76.5,333.4,64,57.4,.4);
+  for(const yy of [54,99])cylinder(trim,725.7,yy,332.4,1.35,8);
+  piece(zinc,795.6,76.5,332.2,2.1,2.1,.9,.24);
+  piece(bronze,795.6,76.5,332.75,.48,1.2,.19);
+  for(const cx of [696,794]){
+    piece(trim,cx,31,197.7,20,21,3,.6);
+    piece(zinc,cx,31,195.9,16,17,1.2,.55);
+    piece(bronze,cx,31,195,5,1.5,.8);
+  }
   piece(bronze,749.5,81,197,61,64,5,1.8);
   piece(zinc,749.5,81,194.6,55,58,1.5);
   piece(bronze,749.5,81,193.5,47,50,1.2);
   piece(steel,776,81,192.4,2.6,30,3,.6);
   for(const y of [59,103])cylinder(trim,720,y,194,2,9);
-  for(let i=0;i<6;i++)piece(trim,749.5,35+i*1.5,198,35,.7,2);
+  piece(trim,749.5,32,197.6,43,20,3,.55);
+  piece(zinc,749.5,32,195.9,39,16,1.2,.55);
+  piece(steel,749.5,32,194.7,15,1.7,1.8,.4);
   cylinder(trim,729,239.5,293,17,41,17,24);
   cylinder(zinc,729,220.3,293,22,2.6,21,24);
   cylinder(bronze,729,223.5,293,18.3,4,18.3,24);
@@ -971,6 +1027,7 @@ function createHouse(T, onTextureLoad) {
   link(bronze,1316,78,63,1297,78,63,1);
   furnish(new T.CylinderGeometry(6.7,6.7,11,30),offwhite,1306,78,63,0,0,PI/2);
   interiorFinishes({T,interior,overhead,walkTrim,frontTrim,put,piece,furnish,cylinder,link,box,oak,steel,offwhite,bronze,trim,matte,walnut,porcelain,cream,forest,linen,copper});
+  const plot=plotModel({T,site,box,put,round,shade,matte,wood,walnut,trim,zinc,stone,turf,texture,grain});
   for(const [group,materials] of batches){
     for(const [m,meshes] of materials){
       const mesh=new T.Mesh(T.mergeGeometries(meshes),m);
@@ -980,5 +1037,5 @@ function createHouse(T, onTextureLoad) {
     }
   }
   plantGarden(T,yard);
-  return {site,roof,interior,yard,glass,headers,curtains,shutters,overhead,walkTrim,lowWall,south};
+  return {site,roof,interior,yard,plot,grassMesh,approach,glass,headers,curtains,shutters,overhead,walkTrim,lowWall,south};
 }

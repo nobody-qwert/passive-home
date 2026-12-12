@@ -1,0 +1,57 @@
+  <section class="view article" id="plumbing" hidden>
+    <div class="prose wide">
+      <div class="pl-toolbar">
+        <div class="seg pl-modes" role="radiogroup" aria-label="Plumbing drawing">
+          <label><input id="pl-indoor" type="radio" name="pl-plan" aria-controls="pl-home" checked>[icon:home] House</label>
+          <label id="garden-pipes"><input id="pl-outdoor" type="radio" name="pl-plan" aria-controls="pl-lot">[icon:tree] Garden</label>
+        </div>
+        <div class="seg pl-controls pl-inside" role="group" aria-label="House pipe layers">
+          <button data-layer="pl-cold" aria-pressed="true" aria-controls="pl-cold">Cold</button>
+          <button data-layer="pl-hot" aria-pressed="true" aria-controls="pl-hot">Hot</button>
+          <button data-layer="pl-flush" aria-pressed="true" aria-controls="pl-flush">WC flush</button>
+          <button data-layer="pl-foul" aria-pressed="true" aria-controls="pl-foul">Foul</button>
+          <button data-layer="pl-grey" aria-pressed="true" aria-controls="pl-grey">Grey</button>
+        </div>
+        <div class="seg pl-controls pl-outside" role="group" aria-label="Site pipe layers">
+          <button data-layer="gp-well" aria-pressed="true" aria-controls="gp-well">Well</button>
+          <button data-layer="gp-rain" aria-pressed="true" aria-controls="gp-rain">Roof &amp; WC</button>
+          <button data-layer="gp-garden" aria-pressed="true" aria-controls="gp-garden">Taps</button>
+          <button data-layer="gp-drains" aria-pressed="true" aria-controls="gp-drains">Drains</button>
+        </div>
+      </div>
+      <section id="pl-home" class="pl-inside" aria-label="House pipe routes">
+        <h2 class="pl-print">House · Indoor distribution</h2>
+        <div class="detail" tabindex="0" aria-label="House plumbing plan">{{house-pipes}}</div>
+        <p class="note">Select the pipe layers above to trace each circuit. Lines show routing space. Crossings without a dot are separate pipes at different levels.</p>
+        <div class="pl-notes">
+          <div><h3>Cold and hot water</h3><p>Tested well water supplies the kitchen, clothes washer, basin, shower and hot water cylinder. The 144 L cylinder uses a 2 kW electric immersion element. Its optional coil keeps the heater circuit separate. Insulate the hot branches and check scald protection.</p></div>
+          <div><h3>WC supply</h3><p>The indoor pump station draws rainwater first. At low level, well water drops across a physical air gap into the backup tank. Keep the overflow visible and drained. The flush line stays non-potable.</p></div>
+          <div><h3>Access for repairs</h3><p>Run water in removable linings above both garden doors, clear of the inverter. Keep valves, traps and pull points reachable. Verify the three short drain exits, venting and falls before any concrete work.</p></div>
+        </div>
+        <div class="jump-links">
+          <a class="jump" href="#water">[icon:drop] WC backup and water budget</a>
+          <a class="jump" href="#connections">[icon:pipe] Water connections</a>
+          <a class="jump" href="#maintenance">[icon:wrench] Service access</a>
+        </div>
+      </section>
+      <section id="pl-lot" class="pl-outside" aria-label="Garden and buried services">
+        <h2 class="pl-print">Garden · Buried services</h2>
+        <div class="detail" tabindex="0" aria-label="Garden plumbing plan">{{garden-pipes}}</div>
+        <p class="note">Coordinates run east and north from the southwest corner of the assumed 25 × 40 m plot. Survey the site and confirm groundwater direction, sewer availability and sanitary clearances before fixing any routes.</p>
+        <div class="pl-notes">
+          <div><h3>Independent garden pump</h3><p>Draw screened rainwater with a pump that lifts out through the cistern cover. Stop irrigation before the WC reserve is reached. Provide no potable connection to the garden branch. Mark both taps <strong>APĂ NEPOTABILĂ</strong>.</p></div>
+          <div><h3>Before frost</h3><p>Isolate and lift out the garden pump. Disconnect hoses and drain the pump, risers and both tap runs at accessible low points. Verify that no water remains trapped. Keep the separate indoor WC supply in service.</p></div>
+          <div><h3>Year-round services</h3><p>Keep buried water pipe crowns below the verified local frost depth. Protect risers, sleeves and tank outlets. Confirm safe drain falls and keep inspection covers accessible under removable paving.</p></div>
+        </div>
+        <div class="jump-links">
+          <a class="jump" href="#site">[icon:map] Plot and setbacks</a>
+          <a class="jump" href="#plot">[icon:cube] 3D plot</a>
+          <a class="jump" href="#water">[icon:drop] Storage and wastewater</a>
+          <a class="jump" href="#connections">[icon:pipe] Water connections</a>
+        </div>
+      </section>
+      <h2 id="connections">Water connections</h2>
+      <div class="detail" tabindex="0" aria-label="Water supply and drainage schematic">{{water-flow}}</div>
+      <p class="note">Trace each source through its controls to the outlets and drains. The electric cylinder can serve the kitchen and bathroom even when the wood heater is cold. Confirm water quality, available pressure, pipe sizes and safety devices with the plumbing designer.</p>
+    </div>
+  </section>

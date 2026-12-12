@@ -1,0 +1,26 @@
+<h2 id="backup">Backup power</h2>
+<p>A manual 6 kW petrol generator can supply the inverter and charge a healthy battery. If either component fails, an independent transfer path can still supply essentials. Select a scenario to trace the proposed routes during a grid outage.</p>
+<div id="backup-study">
+  <style>
+    #backup-study .seg{display:flex;flex-wrap:wrap}
+    #backup-study .seg button{flex:1 0 auto;padding:0 10px}
+    #backup-study .detail{margin:13px 0}
+    #backup-study .diagram-zoom{margin-top:-6px}
+    #backup-study p{padding:10px 15px;border-left:3px solid #799c82;background:#f1f5ef;font-size:14px;border-radius:0 8px 8px 0}
+    @media print{#backup-study .seg{display:none}#backup-study{break-inside:avoid}}
+  </style>
+  <div class="seg" role="group" aria-label="Compare backup power scenarios">
+    <button type="button" data-backup="sun" aria-pressed="true">Solar surplus</button>
+    <button type="button" data-backup="battery" aria-pressed="false">Battery</button>
+    <button type="button" data-backup="charge" aria-pressed="false">Generator + charge</button>
+    <button type="button" data-backup="bypass" aria-pressed="false">Bypass</button>
+    <button type="button" data-backup="off" aria-pressed="false">No supply</button>
+  </div>
+  <div class="detail">{{backup-diagram}}</div>
+  <p id="backup-reading" aria-live="polite" aria-atomic="true">Solar covers essentials first and recharges the battery. The 144 L cylinder can heat when at least 2 kW of sustained surplus remains and its thermostat calls for heat.</p>
+</div>
+<div class="jump-links"><a class="jump" href="#plot">[icon:cube] Generator on the 3D plot</a><a class="jump" href="#electrics">[icon:bulb] House electrical plan</a></div>
+<p><strong>Source isolation.</strong> Have a qualified electrical designer specify and commission a rated, interlocked transfer system. It must disconnect one source before selecting another, isolate any utility supply and prevent backfeed through either generator route. The manual changeover interrupts power. Keep the wood heater’s overheat protection independent of electricity.</p>
+<p><strong>Load limits.</strong> Confirm the inverter supports generator input, battery charging and operation during an outage. Check continuous output, pump starting currents and charger demand together. Keep the immersion element off on battery and generator power by default. Allow a manual request on generator power only with verified spare capacity and automatic load shedding.</p>
+<p><strong>Run outdoors only.</strong> Use the open pad with exhaust directed away from buildings. Screen for at least 6.1 m (20 ft) from homes, doors, windows and vents, including the ventilation intake and neighbouring homes. Verify the site against local requirements and the selected unit’s manual. Never run the generator in the shed, even with its doors open. Let it cool before refuelling or returning it to separate storage. Provide battery-backed carbon monoxide alarms in the house.</p>
+<p class="note">See the <a href="https://www.cpsc.gov/safety-education/safety-education-centers/carbon-monoxide-information-center/protect-your-family-from-carbon-monoxide-poisoning--" target="_blank" rel="noopener noreferrer">CPSC siting guidance</a>, <a href="https://www.cdc.gov/natural-disasters/psa-toolkit/use-a-generator-safely.html" target="_blank" rel="noopener noreferrer">CDC clearances</a>, <a href="https://www.esfi.org/portable-generators/" target="_blank" rel="noopener noreferrer">ESFI generator precautions</a> and <a href="https://www.victronenergy.com/live/multiplus_faq" target="_blank" rel="noopener noreferrer">an inverter manufacturer’s compatibility guide</a>.</p>
