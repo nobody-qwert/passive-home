@@ -400,10 +400,25 @@ function createHouse(T, onTextureLoad) {
   // Interior dimensions use the same NW reference as the plan, in centimetres.
   const part=(x1,z1,x2,z2,m=offwhite,h=2.6,y=0)=>
     box(interior,m,(x1+x2)/200-7.1,y+h/2,(z1+z2)/200-3.65,(x2-x1)/100,h,(z2-z1)/100);
-  const tile = matte(0xffffff,texture(1320,630,(c,w,h)=>{
+  // Honed stone. Low-contrast mineral bands break up the tile surface.
+  const tile = metal('#ffffff',.59,.05);
+  tile.map=texture(2640,1260,(c,w,h)=>{
+    c.scale(2,2);
+    w/=2;h/=2;
     c.fillStyle='#77736b'; c.fillRect(0,0,w,h);
     for(let i=0;i<w;i+=60)for(let j=0;j<h;j+=60){
-      c.fillStyle='hsl(32 7% '+(34+rand()*4)+'%)'; c.fillRect(i,j,59,59);
+      c.fillStyle='hsl(28 5% '+(31+rand()*3.5)+'%)'; c.fillRect(i,j,59.5,59.5);
+      c.save();c.beginPath();c.rect(i,j,59.5,59.5);c.clip();
+      const seed=i*81+j*31;
+      for(let k=0;k<75;k++){
+        c.strokeStyle=k%3?'#ece7de06':'#0805060a';
+        c.lineWidth=.24+.66*(1+sin(k*.7));
+        const start=j+(k*34%85)-18;
+        c.beginPath();c.moveTo(i,start);
+        for(let x=0;x<=61;x+=2)c.lineTo(i+x,start+x*.24+sin(x*.15+seed+k)*1.6+sin(x*.73+k)*.45);
+        c.stroke();
+      }
+      c.restore();
     }
     // Subtle contact shadows along the base of walls and fixed furniture.
     c.save(); c.translate(-50,-50);
@@ -418,8 +433,8 @@ function createHouse(T, onTextureLoad) {
     for(const [x,z,w,d] of [[81,57,120,65],[248,50,232,65],[673,199,177,128],[622,467,44,160],
       [1098,210,230,59],[1328,210,41,155],[882,52,84,85],[974,50,71,48],[1346,88,24,57],
       [879,446,95,193],[1004,179,80,80],[341,445,106,203],[996,425,212,160]]) c.fillRect(x,z,w,d);
-    c.restore(); grain(c,w,h,15);
-  }));
+    c.restore();grain(c,2*w,2*h,16);
+  });
   flat(interior,tile,0,.033,0,13.2,6.30);
   for(const [x,z,x2,z2] of [[234,50,248,150],[234,244,248,315],
     [600,50,612,199],[866,50,880,199],[600,199,672,213],[850,199,880,213],[660,213,672,315],
@@ -449,8 +464,20 @@ function createHouse(T, onTextureLoad) {
     const geo=new T.LatheGeometry(profile.map(([r,h])=>new T.Vector2(r,h)),20);
     furnish(geo.scale(scaleX,1,scaleZ),m,x,y,z);
   }
-  const oak=matte(0xffffff,texture(384,384,(c,w,h)=>{
-    c.fillStyle='#be966a'; c.fillRect(0,0,w,h);
+  const oak=metal('#fffcf6',.63,.02);
+  oak.map=texture(512,512,(c,w,h)=>{
+    c.fillStyle='#b88d65'; c.fillRect(0,0,w,h);
+    for(let i=0;i<800;i++){
+      const radius=i/8;
+      c.strokeStyle=i%3?'#6c442621':'#ffe6b32e';
+      c.lineWidth=.8+.42*cos(i*13.5);
+      c.beginPath();
+      for(let y=0;y<=h;y+=9){
+        const x=172+3.7*radius+6*sin(radius*.2+y*.025)+sin(y*.036)*2;
+        c.lineTo(x-180+41*Math.exp(-((y-292)**2)/17000)*sin(.045*radius),y);
+      }
+      c.stroke();
+    }
     for(let i=0;i<800;i++){
       const x=rand()*w, y=rand()*h;
       c.strokeStyle=rand()<.5?'rgba(75,44,21,.14)':'rgba(255,235,180,.19)';
@@ -458,7 +485,7 @@ function createHouse(T, onTextureLoad) {
       c.quadraticCurveTo(x+rand()*12-6,y+70,x+rand()*5-2.5,y+rand()*260); c.stroke();
     }
     grain(c,w,h,11);
-  }));
+  });
   function weave(base,pattern){
     return matte(0xffffff,texture(384,384,(c,w,h)=>{
       c.fillStyle=base; c.fillRect(0,0,w,h);
@@ -477,7 +504,7 @@ function createHouse(T, onTextureLoad) {
   });
   const copper=matte('#ad784b'), forest=matte('#355544');
   const porcelain=new T.MeshPhongMaterial({color:'#fffdf8',shininess:45,specular:'#555350'});
-  const steel=new T.MeshPhongMaterial({color:'#989f9e',shininess:65,specular:'#bfc3c5'});
+  const steel=metal('#c7cbc9',.23,.73);
   const oatRug=weave('#d8cbb1',(c,w,h)=>{
     for(const i of [9,15,23,29]){
       c.strokeStyle=i===15?'#b78562':'#958769'; c.lineWidth=i===15?6:1.75;
@@ -500,17 +527,29 @@ function createHouse(T, onTextureLoad) {
   }
   // Pinch and loft a rounded textile shell, keeping a soft stitched edge.
   function pillow(m,x,y,z,w,h,d,ry=0,rx=0,rz=0){
-    const geo=new T.SphereGeometry(1,16,10), pts=geo.attributes.position;
+    const geo=new T.SphereGeometry(1,36,22), pts=geo.attributes.position;
     const curve=(a,e)=>Math.sign(a)*Math.pow(Math.abs(a),e);
     for(let i=0;i<pts.count;i++){
       const a=curve(pts.getX(i),.48), b=curve(pts.getY(i),.77), f=curve(pts.getZ(i),.48);
       const pleat=.94+.055*sin(a*12+f*7)*Math.pow(Math.max(Math.abs(a),Math.abs(f)),5);
-      pts.setXYZ(i,a*w*.5,b*h*pleat*.5,f*d*.5);
+      const crease=.075*Math.cos(a*18+2*f)*Math.exp(-((Math.abs(f)-.93)**2)/.025);
+      pts.setXYZ(i,a*w*.5,b*h*(pleat+crease)*.5,f*d*.5);
+      geo.attributes.uv.setXY(i,.5+.48*a,.5+.48*f);
     }
     geo.computeVertexNormals(); furnish(geo,m,x,y,z,rx,ry,rz);
   }
   const plantColors=[forest,matteLeaf,matteSage].map(m=>{
-    const leaf=m.clone(); leaf.side=T.DoubleSide; return leaf;
+    const leaf=m.clone(); leaf.side=T.DoubleSide;
+    leaf.map=texture(128,192,(c,w,h)=>{
+      const green=c.createLinearGradient(0,0,w,0);
+      green.addColorStop(0,'#8e9b86');green.addColorStop(.51,'#f8ffe1');green.addColorStop(.54,'#ccd5b9');green.addColorStop(1,'#fdfbe6');
+      c.fillStyle=green;c.fillRect(0,0,w,h);c.fillStyle='#faf9c34d';c.fillRect(62,0,3,h);
+      c.strokeStyle='#ecefc538';c.lineWidth=1.2;
+      for(let y=25;y<h+45;y+=22)for(const edge of [2,126]){
+        c.beginPath();c.moveTo(64,y);c.quadraticCurveTo(edge,y-23,edge,y-55);c.stroke();
+      }
+    });
+    return leaf;
   });
   function plant(x,y,z,size=1,pot=clay){
     const base=y+27*size;
@@ -521,12 +560,12 @@ function createHouse(T, onTextureLoad) {
       const a=i*2.4, r=(7+rand()*10)*size, h=(8+i*2.6+rand()*12)*size;
       const ex=x+sin(a)*r, ez=z+cos(a)*r;
       link(forest,x,base-2,z,ex,base+h,ez,.42*size,.24*size);
-      const leaf=new T.PlaneGeometry(1,1,2,4), pts=leaf.attributes.position;
+      const leaf=new T.PlaneGeometry(1,1,6,9), pts=leaf.attributes.position;
       const length=(17+rand()*13)*size, rise=i/15;
       for(let j=0;j<pts.count;j++){
         const v=pts.getY(j)+.5, u=pts.getX(j);
         pts.setXYZ(j,u*length*(.02+.53*sin(v*PI)),
-          length*(.19*sin(v*PI)+v*(rise-.35)-.09*Math.abs(u)),length*v*(1-.5*rise));
+          length*(.18*sin(v*PI)+v*(rise-.35)-.19*Math.abs(u)+.045*sin(19*v+i)*u),length*v*(1-.5*rise));
       }
       leaf.computeVertexNormals();
       furnish(leaf,plantColors[i%3],ex,base+h,ez,0,a);
@@ -559,7 +598,21 @@ function createHouse(T, onTextureLoad) {
   piece(darkStone,761,9,264,178,15,130,1.2);
   piece(stone,761,215.5,264,178,7,130,1.6);
   piece(darkStone,761,210,264,178,3,130);
-  const ceramic=[clay,matte('#ae6445'),matte('#bf7c52'),matte('#b66c4e')];
+  const ceramic=['#b3704e','#a86144','#bb7450','#b56b4a'].map((colour,k)=>{
+    const glaze=metal(colour,.45+.026*k,.03);
+    glaze.map=texture(256,256,(c,w,h)=>{
+      c.fillStyle='#fefbf5';c.fillRect(0,0,w,h);
+      const pool=c.createRadialGradient(113,131,105,128,128,172);
+      pool.addColorStop(0,'#80594400');pool.addColorStop(1,'#752f1f3a');
+      c.fillStyle=pool;c.fillRect(0,0,w,h);
+      for(let i=0;i<1400;i++){
+        c.fillStyle=i%3?'#5e381b22':'#fff4d666';
+        c.fillRect(128+sin(i*11+k)*124,128+sin(i*31)*123,.85,1.3);
+      }
+    });
+    glaze.bumpMap=glaze.map;glaze.bumpScale=.0008;
+    return glaze;
+  });
   for(let row=0;row<8;row++)for(let col=0;col<7;col++){
     const tile=ceramic[Math.floor(rand()*4)];
     if(col>=2&&col<=4&&row>=1&&row<=3)continue;
@@ -707,13 +760,14 @@ function createHouse(T, onTextureLoad) {
     }
   }
   // Slim veins and aggregate on the pale counter.
-  const counter=matte(0xffffff,texture(512,512,(c,w,h)=>{
+  const counter=metal('#f5eee4',.36,.018);
+  counter.map=texture(512,512,(c,w,h)=>{
     c.fillStyle='#e6e2d9';c.fillRect(0,0,w,h);grain(c,w,h,13);
     for(let i=0;i<3200;i++){
       c.fillStyle=i%2?'#aba69644':'#fffef580';
       c.fillRect(rand()*w,rand()*h,rand()*4,rand()*3);
     }
-  }));
+  });
   for(const [x,z,x2,z2] of [[248,50,365,115],[411,50,480,115],[365,50,411,62],[365,103,411,115]])
     part(x,z,x2,z2,counter,.055,.88);
   for(const z of [62,103]){
@@ -727,6 +781,14 @@ function createHouse(T, onTextureLoad) {
   piece(matteBorder,388,77,82.5,46,2,41,1);
   cylinder(darkStone,393,78.2,83,3.1,.4);
   faucet(388,93.5,56);
+  // Stainless drainer, a soap dispenser, and a pair of fluted glass oil bottles.
+  cylinder(forest,421,100.2,62,3.4,13.4,3.4,28);
+  cylinder(steel,421,107.8,62,1.5,2);
+  link(steel,421,109,62,417.3,109,62,.42);
+  for(const [x,z,h] of [[255,58,18],[264,59,16]]){
+    turned(forest,x,93.5,z,[[0,0],[3.6,0],[3.8,1],[3.8,h-4],[1.6,h],[1.3,h+5]]);
+    cylinder(copper,x,h+99,z,1.55,3);
+  }
   // Four-zone induction hob and separate built-in electric oven.
   piece(obsidian,298,94,83,58,1,50,.48);
   for(const x of [284,312]) for(const z of [71,93]){
@@ -779,7 +841,7 @@ function createHouse(T, onTextureLoad) {
   dial(steel,469,14,113,4.7,.5);
   dial(enamel,469,14,113.4,4.45,.52);
   // Glazed backsplash, wall-mounted hood and lit work area.
-  const backsplash=[matte('#b0beb1'),matte('#b8c2b5'),matte('#a9b5a7')];
+  const backsplash=['#a2bbad','#bac6b3','#9eafa2'].map(colour=>metal(colour,.26,.04));
   for(let i=0;i<23;i++)for(let j=0;j<(i<9?7:2);j++)
     piece(backsplash[(i+j*7+Math.floor(rand()*3))%3],253+10*i,100+13*j,50.61,9.8,12.76,1.1,.36);
   const above=(m,x,y,z,w,h,d)=>box(overhead,m,x/100-7.1,y/100,z/100-3.65,w/100,h/100,d/100);
@@ -909,10 +971,10 @@ function createHouse(T, onTextureLoad) {
       pillow(a>0?striped:linen,tx,69,tz,width<120?56:64,17,34,angle+(a>0?-.035:.05),.15);
     }
     const drape=(m,start,end,lift,sweep)=>{
-      const geo=new T.PlaneGeometry(1,1,24,20), p=geo.attributes.position;
+      const geo=new T.PlaneGeometry(1,1,52,40), p=geo.attributes.position;
       for(let i=0;i<p.count;i++){
         const u=p.getX(i)*2, v=.5-p.getY(i);
-        const across=u*(width/2+19);
+        const across=u*(width/2+19+lift*.28);
         const down=start+(end-start)*v+1.9*sin(u*6+v*1.6)+u*sweep;
         // A quarter-circle return at each edge, then a short vertical drop.
         const bend=(v,edge)=>v<edge?v:edge+9*sin(Math.min(PI/2,(v-edge)/9));
@@ -920,11 +982,13 @@ function createHouse(T, onTextureLoad) {
           const a=Math.max(0,v-edge);
           return 9*(1-cos(Math.min(PI/2,a/9)))+Math.max(0,a-PI*4.5);
         };
-        const side=fall(Math.abs(across),width/2-6), foot=fall(down,length-7);
-        const fold=sin(u*13+2*v)+.5*sin(29*u-v*8)+.4*sin(u*4+v*24);
+        const edge=width/2-6+lift*.48;
+        const side=fall(Math.abs(across),edge), foot=fall(down,length-7);
+        const fold=1.3*sin(u*13+down*.026)+.7*sin(29*u-down*.071)+.62*sin(u*4+down*.19)
+          +.22*sin(down*.51+u*12)+.26*sin(39*u+sin(down*.13));
         const gather=1.5*Math.exp(-70*(v-.055)**2);
         const y=65+lift+fold+gather-Math.max(side,foot)-Math.min(side,foot)*.36;
-        p.setXYZ(i,Math.sign(u)*bend(Math.abs(across),width/2-6)+side*.065*fold,
+        p.setXYZ(i,Math.sign(u)*(bend(Math.abs(across),edge)+side*.042*fold),
           y,bend(down,length-7)+foot*.065*sin(17*u));
       }
       geo.computeVertexNormals();
@@ -933,7 +997,7 @@ function createHouse(T, onTextureLoad) {
     };
     drape(duvet,59,length+19,0,1.8);
     drape(cream,59,80,2.9,1.8);
-    drape(throwMat,length-54,length-15,6.6,-3.6);
+    drape(throwMat,length-54,length-15,3.8,-3.6);
   }
   bed(393,445,106,203,0,moss,striped);
   bed(996,505,160,212,PI/2,linen,russet);
@@ -986,7 +1050,7 @@ function createHouse(T, onTextureLoad) {
   for(let i=0;i<3;i++)piece(i===1?walnut:oak,668.4,38,494+53*i,2,34,52,.8);
   for(let i=0;i<12;i++)piece(oak,670,38,524+i*4.2,1.7,33,1.65);
   piece(bronze,643,96,547,4,69,120,1.4);
-  piece(trim,645.3,96,547,.7,65,116);
+  piece(metal('#111719',.15,.42),645.3,96,547,.7,65,116);
   for(const z of [513,581])piece(bronze,645,59,z,24,6,3);
   plant(650,56,477,.43,clay);
   book(646,56,616,forest,.05,25,14);
@@ -1003,6 +1067,18 @@ function createHouse(T, onTextureLoad) {
   pillow(cream,918,70,596,45,16,46,-.08,-.08,1.1);
   plant(932,3.4,407,.79,clay);
   framed(975,153,548,86,88,-PI/2);
+  // Piping follows the rounded front edges of the upholstered seat pads.
+  const piping=matte('#67745a');
+  for(const z of [500,585])for(const y of [35.5,46.8]){
+    link(piping,875.7,y,z-34,875.7,y,z+34,.31);
+    for(const s of [-1,1]){
+      link(piping,883,y,z+s*41.7,930,y,z+s*41.7,.31);
+      for(let i=0;i<8;i++){
+        const point=j=>[883-7.3*cos(j*PI/16),y,z+s*(34+7.7*sin(j*PI/16))];
+        link(piping,...point(i),...point(i+1),.31);
+      }
+    }
+  }
   // Splayed legs sit on the rug. A turned lip under the table edge catches light.
   for(const x of [746,798]) for(const z of [504,578])
     link(walnut,x+(x-772)*.18,4.6,z+(z-541)*.13,x,39,z,1.9,3.6);
@@ -1013,6 +1089,8 @@ function createHouse(T, onTextureLoad) {
   cylinder(copper,791,44.5,523,6.6,1);
   cylinder(porcelain,791,49,523,3.6,8.5,5);
   cylinder(walnut,791,53.35,523,4.2,.3);
+  furnish(new T.TorusGeometry(2.65,.58,9,24),porcelain,795.8,49,523);
+  for(const side of [-1,1])furnish(new T.TorusGeometry(2.5,.57,9,24),forest,366+19*side,83.5,238);
   turned(clay,783,44,568,[[0,0],[6,0],[9,9],[7,15],[3,18],[3.5,22],[2.5,22],[2.4,18]]);
   for(let i=0;i<5;i++){
     const a=2.4*i;

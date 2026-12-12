@@ -177,10 +177,10 @@ function modelViewer(canvas,onCamera,mode='outside') {
     for(const light of accents)light.visible=inside;
     house.yard.visible=!inside||kitchen;
     renderer.shadowMap.needsUpdate=true;
-    bounce(kitchen?4.7:inside?3.2:0);
-    scene.environmentIntensity=kitchen?.36:.68;
-    sky.intensity=kitchen?.59:inside?.72:1.42;
-    sun.intensity=kitchen?3.6:inside?1.44:3.23;
+    bounce(kitchen?4.14:inside?2.9:0);
+    scene.environmentIntensity=kitchen?.44:.68;
+    sky.intensity=kitchen?.59:inside?.78:1.42;
+    sun.intensity=kitchen?2.83:inside?1.44:3.23;
     Object.assign(sun.shadow,{bias:kitchen?-.000045:-.00015,normalBias:kitchen?.004:.012});
     sun.target.position.set(0,0,plot?-9:0);
     sun.target.updateMatrixWorld();

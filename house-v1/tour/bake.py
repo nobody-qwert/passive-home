@@ -24,7 +24,7 @@ starts = np.concatenate(starts).astype(np.float32)
 normals = np.concatenate(normals)
 print(f'{len(starts)} texels, {len(triangles)} triangles, {len(layout["patches"])} surfaces',flush=True)
 rng = np.random.default_rng(86491)
-count = int(sys.argv[2]) if len(sys.argv)>2 else 128
+count = int(sys.argv[2]) if len(sys.argv)>2 else 384
 # Cosine-weighted hemisphere, stratified in elevation, scrambled in azimuth.
 ring = np.arange(count,dtype=np.float32)[None,:]
 lighting = np.empty_like(starts)
@@ -43,13 +43,13 @@ for i in range(0,len(starts),4096):
     enclosure = np.exp(-distance*.71).mean(axis=1)
     sky = ((distance>25)*(1+.4*directions[:,:,1])).mean(axis=1)
     bounced = np.maximum(0,.61-.58*enclosure-.55*contact)
-    lighting[i:i+len(points)] = (bounced[:,None]*[1,.925,.84]+
+    lighting[i:i+len(points)] = (bounced[:,None]*[1,.953,.885]+
                                 sky[:,None]*[2.12,2.38,2.76])
 offset=0
 for x,y,w,h,*_ in layout['patches']:
     patch = lighting[offset:offset+w*h].reshape(h,w,3)
     offset+=w*h
-    filtered = gaussian_filter(patch,(.70,.70,0))
+    filtered = gaussian_filter(patch,(.93,.93,0))
     padded = np.pad(filtered,((margin,margin),(margin,margin),(0,0)),mode='edge')
     atlas[y-margin:y+h+margin,x-margin:x+w+margin] = np.clip(padded*174,0,255)
 Image.fromarray(atlas).save('assets/bounce.webp',lossless=True,method=5)
