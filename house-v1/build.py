@@ -109,7 +109,7 @@ assets = {
     'sketches': ''.join(f'<button class="sketch" data-enlarge="{i}"><img alt="{label}" src="{data(f"assets/sketches/{name}.webp","image/webp")}"><strong>{label}</strong><span>{caption}</span></button>'
                         for i,(name,label,caption) in enumerate(sketches)),
     'preview-images': previews(),
-    **{f'view-{v}':data(f'assets/{v}.webp','image/webp') for v in ['meadow','turf']},
+    **{f'view-{v}':data(f'assets/{v}.webp','image/webp') for v in ['meadow','turf','bounce']},
     **{key:read('assets/'+key+'.svg') for key in ['plan','threshold','section','site','services','supply','cable-section','shutter','kitchen','loads']},
     **{f'font-{s}':data(f'assets/vendor/inter-{s}-wght-normal.woff2','font/woff2') for s in ['latin','latin-ext']},
     **chapters

@@ -59,18 +59,21 @@ function modelViewer(canvas,onCamera,mode='outside') {
   const ceiling=new T.Mesh(new T.BoxGeometry(14.20,.10,7.3),new T.MeshLambertMaterial({color:0xfff9ec}));
   ceiling.position.y=2.65;
   scene.add(ceiling);
+  const bounce=roomLighting(T,house,ceiling,invalidate);
   const shaded=contactPass(T,renderer);
   const sky=new T.HemisphereLight(0xe4eeff,0xdaceb7,1.44);
-  const taskLight=new T.PointLight(0xffdfae,.65,1.1,1.65);
+  const taskLight=new T.PointLight(0xffdeb0,.48,1.38,1.7);
   taskLight.position.set(-4.12,1.61,-2.8);
-  const daylight=new T.PointLight(0xdcecff,1.6,3.8,1.2);
+  const daylight=new T.PointLight(0xdcecff,1.75,3.8,1.2);
   daylight.position.set(-3.06,1.7,-2.94);
   scene.add(taskLight,daylight);
   const accents=[];
   for(const [x,y,z,colour,intensity,reach] of [
     [-4.7,1.65,2.77,0xfff0cf,2.5,4.6],[.76,1.65,2.77,0xffefcd,2.1,4.7],[4.68,1.65,2.77,0xfff0d7,2.5,4.7],
-    [3.98,1.8,-2.86,0xe0f3ff,1.55,3.2],[-1.28,2.22,.33,0xffddaa,1.55,3.6],
-    [1.81,1.32,-.22,0xffcf96,.57,1.87],[-5.66,2.18,-1.96,0xffdfa6,.78,2.6]
+    [3.98,1.8,-2.86,0xe0f3ff,1.55,3.2],[-1.28,2.22,.33,0xffddaa,.9,3.6],
+    [.51,.76,.045,0xff9240,.27,1.8],[-5.66,2.18,-1.96,0xffdfa6,1.05,3.7],
+    [-3.88,.94,.98,0xffd497,.26,1.7],[3.1,.94,.25,0xffd497,.19,1.42],
+    [.28,2.28,-2.16,0xffe6ca,1.12,2.7],[-2.65,2.16,-1.85,0xffefda,1.05,2.8]
   ]){
     const light=new T.PointLight(colour,intensity,reach,1.75);
     light.position.set(x,y,z);accents.push(light);scene.add(light);
@@ -168,20 +171,23 @@ function modelViewer(canvas,onCamera,mode='outside') {
     house.curtains.visible=!kitchen;
     house.walkTrim.visible=kitchen;
     ceiling.visible=kitchen;
-    ceiling.castShadow=walking;
+    ceiling.castShadow=kitchen;
     taskLight.visible=kitchen;
     daylight.visible=inside&&!house.shutters[0].visible;
     for(const light of accents)light.visible=inside;
     house.yard.visible=!inside||kitchen;
     renderer.shadowMap.needsUpdate=true;
-    sky.intensity=walking?2.12:kitchen?1.84:inside?1.35:1.42;
-    sun.intensity=walking?1.35:kitchen?1.52:inside?1.56:3.23;
+    bounce(kitchen?4.7:inside?3.2:0);
+    scene.environmentIntensity=kitchen?.36:.68;
+    sky.intensity=kitchen?.59:inside?.72:1.42;
+    sun.intensity=kitchen?3.6:inside?1.44:3.23;
+    Object.assign(sun.shadow,{bias:kitchen?-.000045:-.00015,normalBias:kitchen?.004:.012});
     sun.target.position.set(0,0,plot?-9:0);
     sun.target.updateMatrixWorld();
     Object.assign(sun.shadow.camera,plot?{left:-28,right:28,top:28,bottom:-28,far:95}:
-      {left:-14,right:14,top:11,bottom:-11,far:48});
+      kitchen?{left:-8.4,right:8.4,top:5,bottom:-5,far:38}:{left:-14,right:14,top:11,bottom:-11,far:48});
     sun.shadow.camera.updateProjectionMatrix();
-    sun.position.set(...(plot?[-22,34,8]:walking?[-6,8,17]:kitchen?[5,12,3]:inside?[-4,29,6]:[-14.5,12,10.7]));
+    sun.position.set(...(plot?[-22,34,8]:kitchen?[-6.3,6.2,17]:inside?[-4,29,6]:[-14.5,12,10.7]));
     view=walking?walkView(T,room):houseView(T,mode,canvas.clientWidth<canvas.clientHeight);
     azimuth=view.azimuth;
     elevation=view.elevation;
@@ -338,10 +344,10 @@ function contactPass(T,renderer){
 }
 // The same rectangle packing runs in the offline baker and the WebGL viewer.
 // Centred UVs and a two-pixel border keep neighbouring surfaces from bleeding.
-function roomLighting(T,house,ceiling){
+function roomLighting(T,house,ceiling,invalidate){
   const patches=[],materials=[],triangles=[];
   const width=2048,height=1024,margin=2;
-  const baking=!document.getElementById('bounce');
+  const baking=!invalidate;
   const texture=baking?null:new T.Texture(document.getElementById('bounce'));
   if(texture){
     texture.flipY=false;
@@ -349,14 +355,13 @@ function roomLighting(T,house,ceiling){
     texture.generateMipmaps=false;
     texture.minFilter=T.LinearFilter;
     texture.needsUpdate=true;
-    texture.image.addEventListener('load',()=>{texture.needsUpdate=true});
+    texture.image.addEventListener('load',()=>{texture.needsUpdate=true;invalidate()},{once:true});
   }
   function collect(mesh){
     if(!mesh.isMesh||mesh.material.transparent||mesh.material.isMeshBasicMaterial)return;
     const geometry=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry;
     const world=geometry.getAttribute('position').clone().applyMatrix4(mesh.matrixWorld);
     if(baking)triangles.push(world.array);
-    if(!texture&&!baking)return;
     const uv=new T.BufferAttribute(new Float32Array(world.count*2),2);
     for(let i=0;i<world.count;i++)uv.setXY(i,2/width,2/height);
     let used=false;
