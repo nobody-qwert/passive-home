@@ -3,6 +3,7 @@
   const all = sel => [...document.querySelectorAll(sel)];
   const pages = {
     model: ['Passive House', ''],
+    walk: ['Walkthrough', 'Furnished interior · Eye level'],
     plan: ['Floor plan', 'Ground floor · Dimensions in metres'],
     electrics: ['Electrical plan', 'Outlets, lighting and accessible cable routes'],
     site: ['Site plan', '1,000 m² · Illustrative 25 × 40 m plot'],
@@ -23,7 +24,7 @@
   function select(group,key,selected) {
     all(group+' button').forEach(button=>pressed(button,button.dataset[key]===selected));
   }
-  let page='', viewer=null, mode='outside';
+  let page='', viewer=null, mode='outside', shuttersClosed=false, lastMode='outside', room='living';
   function menu(show){
     body.classList.toggle('nav-open',show);
     main.inert=show;
@@ -41,12 +42,15 @@
   function route(){
     const hash=location.hash.slice(1);
     const next=Object.hasOwn(pages,hash)?hash:'model';
-    const isViewer=next==='model'||next==='plan';
+    const model=next==='model'||next==='walk', isViewer=model||next==='plan';
+    const nextMode=next==='walk'?'walk':lastMode,changed=mode!==nextMode;
+    stopWalk();
+    if(model)mode=nextMode;
     menu(false);
     focusView(false);
     hideDetail();
     main.dataset.page=page=next;
-    all('.view').forEach(el=>el.hidden=el.id!==page);
+    all('.view').forEach(el=>el.hidden=el.id!==(model?'model':page));
     all('nav a').forEach(link=>{
       if(link.hash==='#'+page)link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
@@ -56,12 +60,18 @@
     if(page==='model')subtitle.innerHTML=locationLine;
     else subtitle.textContent=pages[page][1];
     all('[data-for]').forEach(el=>el.hidden=el.dataset.for!==page);
-    $('#full').hidden=$('#zoom').hidden=!isViewer;
-    $('#print').hidden=page==='model';
-    $('#'+page).scrollTop=0;
-    if(page==='model') {
+    $('#full').hidden=!isViewer;
+    $('#zoom').hidden=!isViewer||page==='walk';
+    $('#print').hidden=model;
+    $(model?'#model':'#'+page).scrollTop=0;
+    if(model) {
+      showPreview();
+      canvas.setAttribute('aria-label',page==='walk'?'Interior. Drag to look, WASD to walk or use arrows to turn and walk.':'House model. Use arrow keys to rotate, plus and minus to zoom, and zero to reset.');
       if(!viewer)requestAnimationFrame(startViewer);
-      else viewer.resize();
+      else {
+        if(changed)viewer.reset(mode,room);
+        viewer.resize();
+      }
     }
     if(location.hash) title.focus({preventScroll:true});
   }
@@ -115,7 +125,11 @@
     gutter: [[-6.92,1.56,-3.76], 'Roof drainage','Both roof slopes feed the buried cistern. Filtered rainwater can supply the toilet through its own pump.','water'],
     kitchen: [[-1.70,1.16,-3.65], 'Kitchen garden door','The kitchen exit shifts 0.67 m west to make space for the inverter bay. Keep the sill insulated and drained.','installation'],
     service: [[.30,1.16,-3.65], 'Heater room entrance','The garden door serves the pumps and inverter. Keep the path to the wood loading hatch clear.','maintenance'],
-    north: [[3.98,1.68,-3.65], 'North windows','Keep a small window in the kitchen and bathroom. The original drawing had four rear windows.','measurements'],
+    north: [[3.98,1.68,-3.65], 'Insulated shutters','The kitchen, bathroom, east WC and both bedroom side windows have insulated exterior shutters. Lower them on cold nights and reopen for daylight.','installation','shutter'],
+    wcWindow:[[7.12,1.98,-2.47], 'East WC window','A high 600 × 550 mm tilting window with privacy glass and an insulated shutter. Keep the WC extract running with the window shut.','measurements'],
+    cooking:[[-4.12,.76,-2.48], 'Electric cooking','A 600 mm induction hob sits above a separate electric oven. Check hob ventilation and hood clearance with the selected appliances.','installation','kitchen'],
+    washer:[[-2.61,.64,-2.47], 'Electric clothes washer','A 620 mm bay next to the sink gives access to the shutoff and drain. Verify washer depth including hoses and door.','installation','kitchen'],
+    sink:[[-3.22,.97,-2.85], 'Kitchen services','Use tested well water for the sink and washer. Keep valves in the sink cupboard and traps accessible above the floor.','maintenance'],
     pantry: [[-5.68,.96,-2.76], 'Cămară cu congelator','The 4.88 m² pantry opens directly into the kitchen. Keep the freezer lid, socket and ventilation clear.','plan'],
     electric: [[-.74,1.77,-2.51], 'PV inverter','The west bay in the heater room keeps the inverter away from the pumps. Check heat, dust and service clearances. Battery siting needs separate review.','systems'],
     pumps: [[1.27,1.14,-2.57], 'Water pumps','The east bay holds the rainwater station and well pressure equipment. Keep service panels and valves accessible from the garden door.','water'],
@@ -147,7 +161,9 @@
       hideDetail();activePin=key;pin.setAttribute('aria-expanded','true');
       $('#annotation strong').textContent=label;
       $('#annotation p').textContent=copy;
-      $('#annotation a').textContent=pages[target][0]+' →';
+      const detail=info[key][4];
+      $('#annotation a').textContent=(detail==='kitchen'?'Kitchen drawing':detail==='shutter'?'Shutter detail':pages[target][0])+' →';
+      $('#annotation a').onclick=detail?()=> $('[data-detail="'+detail+'"]').click():null;
       $('#annotation a').href='#'+target;
       note.hidden=false;updatePins(lastCamera);
     };
@@ -159,10 +175,19 @@
     const front=Math.cos(azimuth), side=Math.sin(azimuth);
     const width=$('#scene').clientWidth,height=$('#scene').clientHeight;
     $('#directions').setAttribute('transform','rotate('+(azimuth*180/Math.PI)+')');
-    const show=mode==='inside'?['pantry','electric','pumps','stove','mass','cylinder','bedroom']:[
+    if(mode==='walk'){
+      const {x,z}=camera.camera.position;
+      $('#walkMarker').setAttribute('transform','translate('+(710+100*x)+' '+(365+100*z)+') rotate('+(-azimuth*180/Math.PI)+')');
+      const where=camera.location||walkRooms[room];
+      if($('#walkPosition').textContent!==where)$('#walkPosition').textContent=where;
+      return;
+    }
+    const show=mode==='kitchen'?['cooking','washer','sink']:['inside','cutaway'].includes(mode)?
+      ['pantry','electric','pumps','stove','mass','cylinder','bedroom','cooking','wcWindow']:[
       ...(front>.18?['pv']:[]),
       ...(front>.44 && elevation<.83?['sun']:[]),
       ...(side>.25 && elevation<.96?['wall']:[]),
+      ...(side>.7 && elevation<.86?['wcWindow']:[]),
       ...(front<-.57 && elevation<.82?['kitchen','service','north','gutter']:[])
     ];
     const placed=[];
@@ -170,6 +195,7 @@
       const pin=$('#pin-'+key);
       const [x,y]=project(...point);
       pin.hidden=!show.includes(key)||x<15||x>width-15||y<17||y>height-17||
+         (!$('#shutters').hidden && x<200 && y<65)||
          placed.some(([u,v])=>Math.hypot(u-x,v-y)<30);
       if(!pin.hidden){
         placed.push([x,y]);
@@ -203,6 +229,7 @@
     }
     const length=()=>{const [a,b]=fingers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)};
     element.onpointerdown=e=>{
+      if(e.target.closest('button,a,#annotation')){moved=0;return;}
       e.target.setPointerCapture(e.pointerId);
       fingers.set(e.pointerId,e);moved=0;
       if(fingers.size===2)distance=length();
@@ -229,6 +256,8 @@
   }
   function stillViewer(){
     canvas.hidden=true;preview.hidden=false;
+    main.classList.add('still-only');
+    $('#walkTip').textContent='Use Jump to for rendered room views. Free movement requires WebGL.';
     $('#gestures').textContent='Rendered views · WebGL unavailable';
     $('#gestures').classList.add('still');
     const views=all('#previews img[data-tall]').map(img=>({img,wide:img.src,tall:img.dataset.tall}));
@@ -241,36 +270,56 @@
         preview.classList.toggle('portrait',portrait);
         for(const view of views)view.img.src=portrait?view.tall:view.wide;
       }
-      const {azimuth,elevation,position,camera}=houseView(THREE,mode);
+      const {azimuth,elevation,position,camera}=mode==='walk'?walkView(THREE,room):houseView(THREE,mode);
       position(1440,725,1,0,0,azimuth,elevation);
-      const scale=zoom*(portrait&&mode!=='inside'?Math.max(w,h/2)/1440:Math.min(w/1440,h/725));
+      const exterior=mode==='outside'||mode==='garden';
+      const scale=zoom*(portrait&&exterior?Math.max(w,h/2)/1440:Math.min(w/1440,h/725));
       const project=(x,y,z)=>{
         const point=new THREE.Vector3(x,y,z).project(camera);
         return [w/2+tx+720*scale*point.x,h/2+ty-362.5*scale*point.y];
       };
-      updatePins({azimuth,elevation,project});
+      updatePins({azimuth,elevation,project,camera});
     });
   }
   function startViewer(){
-    if(viewer||page!=='model')return;
+    if(viewer||!['model','walk'].includes(page))return;
     try{viewer=modelViewer(canvas,c=>{preview.hidden=true;updatePins(c)},mode)}
     catch(err){console.warn('Using rendered house views.',err)}
     if(!viewer)viewer=stillViewer();
     else {
+      viewer.setShutters(shuttersClosed);
       canvas.addEventListener('webglcontextlost',event=>{
         event.preventDefault();preview.hidden=false;canvas.hidden=true;
         pins.hidden=true;hideDetail();
       });
       canvas.addEventListener('webglcontextrestored',()=>{
         canvas.hidden=false;pins.hidden=$('#markers').getAttribute('aria-pressed')!=='true';
-        viewer.resize();viewer.reset(mode);
+        viewer.resize();viewer.reset(mode,room);
       });
     }
   }
-  all('[data-mode]').forEach((button,index)=>button.onclick=()=>{
+  function showPreview(){
+    const overhead=['inside','cutaway'].includes(mode);
+    $('#shutters').hidden=overhead||mode==='walk';
+    $('#scene').classList.toggle('overhead',overhead);
+    const name=mode==='walk'?'walk-'+room:mode+(!overhead&&shuttersClosed?'-closed':'');
+    all('#previews img').forEach(img=>img.hidden=img.dataset.view!==name);
+  }
+  $('#shutters').onclick=()=>{
+    hideDetail();
+    shuttersClosed=!shuttersClosed;
+    const toggle=$('#shutters'),action=shuttersClosed?'Open':'Close';
+    pressed(toggle,shuttersClosed);
+    toggle.title=action+' all five shutters on the north, east and west windows';
+    toggle.setAttribute('aria-label',action+' five insulated shutters');
+    $('#shutters span').textContent=shuttersClosed?'Closed':'Open';
+    showPreview();
+    viewer?.setShutters?.(shuttersClosed);
+  };
+  all('[data-mode]').forEach(button=>button.onclick=()=>{
     mode=button.dataset.mode;
     hideDetail();
-    all('#previews img').forEach((img,i)=>img.hidden=index!==i);
+    lastMode=mode;showPreview();
     select('#modes','mode',mode);
     viewer?.reset(mode);
   });
@@ -279,6 +328,64 @@
   $('#plus').onclick=()=>currentViewer()?.magnify(1.23);
   $('#minus').onclick=()=>currentViewer()?.magnify(1/1.23);
   $('#reset').onclick=()=>{hideDetail();currentViewer()?.reset()};
+  // The walkthrough reuses the 3D scene and keeps its own pose and controls.
+  const held=new Map(), walkKeys={KeyW:'forward',KeyS:'back',KeyA:'left',KeyD:'right',
+    ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'turnLeft',ArrowRight:'turnRight'};
+  let walkFrame=0,lastTick=0;
+  for(const [key,name] of Object.entries(walkRooms))$('#walkRoom').add(new Option(name,key));
+  $('#walkRoom').value=room;
+  function enterRoom(){
+    stopWalk();
+    room=$('#walkRoom').value;
+    showPreview();
+    viewer?.reset('walk',room);
+    if(!canvas.hidden)canvas.focus({preventScroll:true});
+  }
+  $('#walkRoom').onchange=$('#restartWalk').onclick=enterRoom;
+  $('#walkMap').onclick=e=>pressed(e.currentTarget,e.currentTarget.getAttribute('aria-pressed')!=='true');
+  function stopWalk(){
+    held.clear();cancelAnimationFrame(walkFrame);walkFrame=0;
+    all('[data-walk]').forEach(b=>b.classList.remove('down'));
+  }
+  function tickWalk(now){
+    if(!held.size||page!=='walk'||main.inert||!viewer?.move)return stopWalk();
+    const dt=Math.max(.001,Math.min(.10,(now-lastTick)*.001));lastTick=now;
+    const has=key=>Number([...held.values()].includes(key));
+    const f=has('forward')-has('back'),r=has('right')-has('left');
+    const speed=1.38*dt/Math.max(1,Math.hypot(f,r));
+    viewer.move(f*speed,r*speed,dt*1.72*(has('turnLeft')-has('turnRight')));
+    walkFrame=requestAnimationFrame(tickWalk);
+  }
+  function hold(key,action){
+    held.set(key,action);
+    if(!walkFrame){
+      lastTick=performance.now()-42;
+      tickWalk(performance.now());
+    }
+  }
+  all('[data-walk]').forEach(button=>{
+    button.onpointerdown=e=>{
+      e.preventDefault();button.setPointerCapture(e.pointerId);
+      button.classList.add('down');hold(e.pointerId,button.dataset.walk);
+    };
+    button.onpointercancel=button.onlostpointercapture=button.onpointerup=e=>{
+      button.classList.remove('down');held.delete(e.pointerId);
+    };
+    button.onclick=e=>{
+      if(e.detail===0){
+        const d=button.dataset.walk;
+        viewer?.move?.(d==='forward'?.2:d==='back'?-.2:0,d==='right'?.2:d==='left'?-.2:0,0);
+      }
+    };
+  });
+  document.addEventListener('keydown',e=>{
+    if(page!=='walk'||main.inert||!viewer?.move||e.target=== $('#walkRoom')||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(walkKeys[e.code]){e.preventDefault();hold(e.code,walkKeys[e.code])}
+    if(e.code==='Digit0')enterRoom();
+  });
+  document.addEventListener('keyup',e=>held.delete(e.code));
+  window.addEventListener('blur',stopWalk);
+  document.addEventListener('visibilitychange',stopWalk);
   all('[data-layer]').forEach(b=>b.onclick=()=>{
     const layer=$('#'+b.dataset.layer), enabled=layer.style.display==='none';
     layer.style.display=enabled?'':'none';
@@ -286,14 +393,14 @@
   });
   const roomNotes={
     pantry:'Pantry with a chest freezer, shelves and a direct door to the kitchen.',
-    kitchen:'Well-fed sink, pantry door and garden exit. Check the shorter worktop.',
+    kitchen:'2.32 m counter with induction hob, electric oven, sink and washer. North window with insulated shutter.',
     utility:'Inverter west, pumps east. Keep the wood loading aisle clear. Verify fit and fire separation.',
     heater:'Wood loading from the north only. Closed radiant face toward the living room.',
-    bath:'Tested well water serves the basin, shower and hot water cylinder (DHW).',
-    wc:'Rainwater for flushing, with automatic well backup across a physical air gap.',
+    bath:'Tested well water for basin and shower. Insulated shutter on the north window.',
+    wc:'High east window, 0.60 × 0.55 m, for occasional airing. Privacy glass, insulated shutter and continuous extract.',
     wardrobe:'Storage along the north wall of Bedroom 2.',
-    west:'South and west glazing. Provide exterior shade for late sun.',
-    east:'South and east glazing. Check morning heat gain.',
+    west:'South glazing and a west window with an insulated shutter for winter nights and late sun.',
+    east:'South glazing and an east window with an insulated shutter for winter nights and summer mornings.',
     entry:'South vestibule with two successive doors.',
     living:'South glazing and a radiant heater face. Verify usable living area.'
   };

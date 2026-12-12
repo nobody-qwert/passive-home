@@ -39,7 +39,7 @@ function houseView(T,mode) {
     return density;
   };
   if(mode==='inside')return {camera,position,azimuth:0,elevation:Math.PI/2};
-  return {camera,position,azimuth:inside?.15:rear?Math.PI+.43:.53,elevation:inside?1.14:rear?.081:.084};
+  return {camera,position,azimuth:inside?.14:rear?Math.PI+.43:.53,elevation:inside?1.075:rear?.081:.084};
 }
 
 function modelViewer(canvas,onCamera,mode='outside') {
@@ -63,6 +63,15 @@ function modelViewer(canvas,onCamera,mode='outside') {
   const daylight=new T.PointLight(0xdcecff,1.6,3.8,1.2);
   daylight.position.set(-3.06,1.7,-2.94);
   scene.add(taskLight,daylight);
+  const accents=[];
+  for(const [x,y,z,colour,intensity,reach] of [
+    [-4.7,1.65,2.77,0xfff0cf,2.5,4.6],[.76,1.65,2.77,0xffefcd,2.1,4.7],[4.68,1.65,2.77,0xfff0d7,2.5,4.7],
+    [3.98,1.8,-2.86,0xe0f3ff,1.55,3.2],[-1.28,2.22,.33,0xffddaa,1.55,3.6],
+    [1.81,1.32,-.22,0xffcf96,.57,1.87],[-5.66,2.18,-1.96,0xffdfa6,.78,2.6]
+  ]){
+    const light=new T.PointLight(colour,intensity,reach,1.75);
+    light.position.set(x,y,z);accents.push(light);scene.add(light);
+  }
   const sun=new T.DirectionalLight(0xffefd5,3.04);
   sun.castShadow=true;
   Object.assign(sun.shadow.camera,{left:-14,right:14,top:11,bottom:-11,near:.2,far:48});
@@ -105,7 +114,8 @@ function modelViewer(canvas,onCamera,mode='outside') {
   dome.frustumCulled=false;dome.renderOrder=-15;dome.position.y=horizon-.177;dome.rotation.y=heading;
   house.yard.add(dome);
 
-  let view,azimuth,elevation,zoom,panX,panY,width,height,density,frame;
+  let view,azimuth,elevation,zoom,panX,panY,width,height,density,frame,room='living';
+  let settle, moving=false, fullQuality=1;
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
   const project=(x,y,z)=>{
     const p=new T.Vector3(x,y,z).project(view.camera);
@@ -114,34 +124,50 @@ function modelViewer(canvas,onCamera,mode='outside') {
   function render(){
     frame=0;
     if(!canvas.clientWidth||!landscapeReady)return;
+    const ratio=moving?Math.min(fullQuality,1,Math.sqrt(600000/(width*height))):fullQuality;
+    if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
     density=view.position(width,height,zoom,panX,panY,azimuth,elevation);
     shaded(scene,view.camera,density);
-    onCamera({azimuth,elevation,zoom,project,mode});
+    onCamera({azimuth,elevation,zoom,project,mode,camera:view.camera,location:view.roomName?.()});
   }
   function invalidate(){if(!frame)frame=requestAnimationFrame(render)}
+  // Reduce fragment work while moving. The stationary view always returns
+  // to the full-resolution render, including its contact shadows.
+  function motion(){
+    moving=true;
+    clearTimeout(settle);
+    settle=setTimeout(()=>{moving=false;invalidate()},240);
+    invalidate();
+  }
   function setShutters(closed){
     for(const leaf of house.shutters)leaf.visible=closed;
-    daylight.visible=mode==='kitchen'&&!closed;
+    daylight.visible=['kitchen','walk','cutaway','inside'].includes(mode)&&!closed;
     renderer.shadowMap.needsUpdate=true;
     invalidate();
   }
-  function reset(newMode=mode){
-    mode=newMode;
-    const kitchen=mode==='kitchen', inside=mode==='inside'||mode==='cutaway'||kitchen;
+  function reset(newMode=mode,newRoom=room){
+    clearTimeout(settle);moving=false;
+    mode=newMode;room=newRoom;
+    const walking=mode==='walk', kitchen=mode==='kitchen'||walking, inside=mode==='inside'||mode==='cutaway'||kitchen;
     house.roof.visible=!inside;
     house.interior.visible=inside;
+    for(const group of house.south)group.visible=mode!=='cutaway';
+    house.lowWall.visible=mode==='cutaway';
     house.headers.visible=mode!=='inside';
     house.overhead.visible=kitchen||mode==='cutaway';
     house.curtains.visible=!kitchen;
+    house.walkTrim.visible=kitchen;
     ceiling.visible=kitchen;
+    ceiling.castShadow=walking;
     taskLight.visible=kitchen;
-    daylight.visible=kitchen&&!house.shutters[0].visible;
+    daylight.visible=inside&&!house.shutters[0].visible;
+    for(const light of accents)light.visible=inside;
     house.yard.visible=!inside||kitchen;
     renderer.shadowMap.needsUpdate=true;
-    sky.intensity=kitchen?1.84:inside?1.92:1.42;
-    sun.intensity=kitchen?1.52:inside?1.55:3.23;
-    sun.position.set(...(kitchen?[5,12,3]:inside?[-4,29,6]:[-14.5,12,10.7]));
-    view=houseView(T,mode);
+    sky.intensity=walking?2.12:kitchen?1.84:inside?1.35:1.42;
+    sun.intensity=walking?1.35:kitchen?1.52:inside?1.56:3.23;
+    sun.position.set(...(walking?[-6,8,17]:kitchen?[5,12,3]:inside?[-4,29,6]:[-14.5,12,10.7]));
+    view=walking?walkView(T,room):houseView(T,mode);
     azimuth=view.azimuth;
     elevation=view.elevation;
     zoom=1;panX=panY=0;
@@ -150,32 +176,37 @@ function modelViewer(canvas,onCamera,mode='outside') {
   function resize(){
     width=canvas.clientWidth;height=canvas.clientHeight;
     if (!width || !height)return;
-    renderer.setPixelRatio(Math.min(2,Math.max(1.5,devicePixelRatio),2700/width,Math.sqrt(2400000/(width*height))));
+    fullQuality=Math.min(2,Math.max(1.5,devicePixelRatio),2700/width,Math.sqrt(2400000/(width*height)));
+    renderer.setPixelRatio(fullQuality);
     renderer.setSize(width,height,false);
     invalidate();
   }
   function magnify(ratio){
-    zoom=clamp(zoom*ratio,mode==='kitchen'?.82:.6,3.8);
-    invalidate();
+    zoom=clamp(zoom*ratio,['kitchen','walk'].includes(mode)?.82:.6,3.8);
+    motion();
   }
   function orbit(dx,dy){
-    if(mode==='kitchen'){
+    if(mode==='walk'){
+      azimuth+=dx*.004;
+      elevation=clamp(elevation-dy*.004,-1.36,1.36);
+    }else if(mode==='kitchen'){
       azimuth=clamp(azimuth+dx*.004,-1.04,1.33);
       elevation=clamp(elevation-dy*.004,-.55,1.12);
     }else{
       azimuth-=dx*.007;
       elevation=clamp(elevation+dy*.006,['inside','cutaway'].includes(mode)?.035:-.062,Math.PI/2);
     }
-    invalidate();
+    motion();
   }
   function pan(dx,dy){
     if(!density)return;
+    if(mode==='walk'){orbit(dx,dy);return}
     if(mode==='kitchen'){
       panX=clamp(panX-dx/density,-1.23,1.32);panY=clamp(panY+dy/density,-.48,.63);
     }else{
       panX=clamp(panX+dx/density,-10,10); panY=clamp(panY+dy/density,-6,6);
     }
-    invalidate();
+    motion();
   }
   const fingers=new Map();
   canvas.oncontextmenu=e=>e.preventDefault();
@@ -200,13 +231,19 @@ function modelViewer(canvas,onCamera,mode='outside') {
   canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-clamp(e.deltaY,-150,150)*.0019))};
   canvas.ondblclick=()=>reset();
   canvas.onkeydown=e=>{
+    if(mode==='walk')return;
     const commands={ArrowLeft:()=>orbit(30,0),ArrowRight:()=>orbit(-30,0),ArrowUp:()=>orbit(0,22),ArrowDown:()=>orbit(0,-22),
       '=':()=>magnify(1.2),'+':()=>magnify(1.2),'-':()=>magnify(1/1.2),'0':()=>reset()};
     if(commands[e.key]){e.preventDefault();commands[e.key]()}
   };
   new ResizeObserver(resize).observe(canvas);
   reset();resize();
-  return {reset,magnify,resize,render,orbit,setShutters};
+  function move(forward,right,turn){
+    if(mode!=='walk')return;
+    azimuth+=turn;
+    if(view.step(forward,right,azimuth)||turn)motion();
+  }
+  return {reset,magnify,resize,render,orbit,setShutters,move};
 }
 // Contact shading from the visible surface depth. A small screen-space kernel
 // keeps the ribs of the roof, window reveals and furniture grounded on orbit.

@@ -25,6 +25,7 @@
     <div class="nav-group">
       <h2>Views</h2>
       <a href="#model" title="3D model" aria-current="page">[icon:cube]<span>3D model</span></a>
+      <a href="#walk" title="Walkthrough">[icon:walk]<span>Walkthrough</span></a>
       <a href="#plan" title="Floor plan">[icon:plan]<span>Floor plan</span></a>
       <a href="#electrics" title="Electrical plan">[icon:bulb]<span>Electrical plan</span></a>
       <a href="#site" title="Site plan">[icon:map]<span>Site plan</span></a>
@@ -63,6 +64,11 @@
         <button data-mode="kitchen" aria-pressed="false">[icon:cook]Kitchen</button>
       </div>
     </div>
+    <div class="actions walk-actions" data-for="walk" hidden>
+      <label for="walkRoom">Jump to</label>
+      <select id="walkRoom" aria-label="Jump to room"></select>
+      <button id="restartWalk" class="control icon-btn" aria-label="Reset to selected room" title="Reset to selected room">[icon:reset]</button>
+    </div>
     <div class="actions" data-for="plan" hidden>
       <div class="seg" id="layers" role="group" aria-label="Visible plan layers">
         <button data-layer="dimensions" aria-pressed="true">Dimensions</button>
@@ -86,10 +92,32 @@
       <canvas tabindex="0" aria-label="House model. Use arrow keys to rotate, plus and minus to zoom, and zero to reset."></canvas>
       <div id="pins"></div>
       <button id="shutters" class="btn" aria-label="Close five insulated shutters" aria-pressed="false" title="Close all five shutters on the north, east and west windows">[icon:shutter] Shutters <span>Open</span></button>
+      <div id="walk" aria-label="Walkthrough controls">
+        <div class="walk-keys" role="group" aria-label="Hold to walk">
+          <button data-walk="forward" aria-label="Walk forward">[icon:next]</button>
+          <button data-walk="left" aria-label="Step left">[icon:next]</button>
+          <button data-walk="back" aria-label="Walk backward">[icon:next]</button>
+          <button data-walk="right" aria-label="Step right">[icon:next]</button>
+        </div>
+        <button id="walkMap" aria-label="Toggle locator map" aria-pressed="true">
+          <svg viewBox="-35 -35 1490 800" aria-hidden="true">
+            <use href="#fp-walls"/>
+            <g id="walkMarker" fill="#287659">
+              <path d="M0 0L-99 -136A180 180 0 0 1 99 -136Z" opacity=".36"/>
+              <circle r="48" stroke="#fff" stroke-width="16"/>
+            </g>
+          </svg>
+          <span>[icon:map]<b id="walkPosition">Living room</b></span>
+        </button>
+      </div>
       <div id="annotation" role="region" aria-live="polite" hidden>
         <button class="icon-btn dismiss" aria-label="Dismiss detail">[icon:close]</button>
         <strong></strong><p></p><a href="#brief"></a>
       </div>
+    </div>
+    <div class="walk-foot">
+      <span id="walkTip">Drag to look around · Hold the controls or use WASD to walk</span>
+      <a href="#model" class="jump">[icon:cube] 3D model</a>
     </div>
     <div class="viewer-foot">
       <div class="compass" aria-label="Compass">

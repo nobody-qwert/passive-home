@@ -58,6 +58,11 @@ def previews():
         'cutaway': 'Angled cutaway of the furnished rooms with the masonry heater in the centre',
         'kitchen': 'Induction hob, electric oven, sink and front-loading clothes washer',
     }
+    for key in ['living','kitchen','west','east','entry','bath','wc','pantry','utility']:
+        views['walk-'+key] = 'Interior view from ' + {
+            'west':'Bedroom 1', 'east':'Bedroom 2', 'utility':'heater room',
+            'living':'living room', 'wc':'WC', 'bath':'bathroom'
+        }.get(key, key)
     images = []
     for mode, alt in views.items():
         for state in (['', '-closed'] if mode in ('outside','garden','kitchen') else ['']):
@@ -77,7 +82,8 @@ assets = {
     'ground-study': read('src/ground.html'),
     'icons': read('src/icons.svg'),
     'js': '\n'.join(read(path).replace('export function ', 'function ') for path in [
-        'assets/vendor/three.min.js','src/plants.js','src/house.js','src/viewer.js','src/app.js','src/ground.js']),
+        'assets/vendor/three.min.js','src/plants.js','src/finish.js','src/house.js','src/walk.js',
+        'src/viewer.js','src/app.js','src/ground.js']),
     'licenses': ('Illustrative environment and lawn adapted from Meadow 2 by Sergej Majboroda, '
                  'Poly Haven, CC0. https://polyhaven.com/a/meadow_2\n') +
                 '\n'.join(read(f'assets/vendor/{name}-LICENSE.txt') for name in ['Inter','Three']),

@@ -2,7 +2,10 @@
 function createHouse(T, onTextureLoad) {
   const site = new T.Group(), roof = new T.Group(), shell = new T.Group(), interior = new T.Group();
   const headers=new T.Group(), overhead=new T.Group(), curtains=new T.Group(), shutters=[];
-  site.add(shell, roof, interior, headers, overhead, curtains);
+  const walkTrim=new T.Group();
+  site.add(shell, roof, interior, headers, overhead, curtains,walkTrim);
+  const frontTrim=new T.Group(), lowWall=new T.Group(), south=[frontTrim];
+  interior.add(frontTrim,lowWall);
   let seed = 12676;
   const rand = () => (seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296;
   const {PI, sin, cos} = Math, pitch = PI / 6;
@@ -150,6 +153,9 @@ function createHouse(T, onTextureLoad) {
   const flat=(g,m,x,y,z,w,d)=>put(g,plane,m,x,y,z,w,d,1,-PI/2);
   const round=(g,m,x,y,z,r,h,top=r,rx=0)=>put(g,new T.CylinderGeometry(top,r,h,24),m,x,y,z,1,1,1,rx);
   const shade=(g,x,y,z,w,d)=>flat(g,contact,x,y,z,w*1.16,d*1.17);
+  const baseShadow=contact.clone();
+  baseShadow.opacity=.20;
+  flat(interior,baseShadow,0,-.165,0,15.92,8.35);
   // Landscape plinth, front and rear paving.
   const yard=new T.Group(); site.add(yard);
   const lawn=new T.PlaneGeometry(72,72,110,110);
@@ -226,6 +232,7 @@ function createHouse(T, onTextureLoad) {
     const lintel=new T.Group(), curtain=new T.Group();
     for(const g of [lintel,curtain]){g.position.copy(face.position);g.rotation.y=angle}
     headers.add(lintel); curtains.add(curtain);
+    if(angle===0)south.push(face,lintel,curtain);
     const block=(mat,x,y,d,w,h,b)=>box(face,mat,x,y,d,w,h,b);
     const wall=(a,b,base,top)=>{if(b>a&&top>base)block(plaster,(a+b)/2,(base+top)/2,-.25,b-a,top-base,.5)};
     let cursor = -length/2;
@@ -282,6 +289,17 @@ function createHouse(T, onTextureLoad) {
   facade(14.20,0,-3.65,PI,[[-3.98,1.12,1.20,2.25,2],[-.3,.94,0,2.25],[1.70,.94,0,2.25],[3.06,1.12,1.20,2.25,1]]);
   facade(6.30,7.1,0,PI/2,[[-1.46,1.12,.90,2.25,2],[2.47,.60,1.70,2.25,'wc']]);
   facade(6.30,-7.1,0,-PI/2,[[1.46,1.12,.90,2.25,0]]);
+  // The cutaway slices the front wall at sill level so the occupied rooms
+  // are visible without changing the full model or the measured floor plan.
+  for(const [left,right] of [[-7.10,-1.97],[-1.10,7.10]]){
+    box(lowWall,plaster,(left+right)/2,.225,3.40,right-left,.45,.50);
+  }
+  for(const x of [-4.67,.76,4.68]){
+    box(lowWall,walnut,x,.463,3.28,2.5,.026,.32);
+    box(lowWall,trim,x,.47,3.53,2.5,.04,.14);
+    box(lowWall,zinc,x,.446,3.679,2.56,.022,.158);
+  }
+  box(lowWall,wood,-1.535,.023,3.40,.87,.046,.50);
 
   // Exterior lights at the two independent garden exits.
   for(const x of [-2.32,-.70]){
@@ -567,6 +585,18 @@ function createHouse(T, onTextureLoad) {
   for(const z of [135,218,305])part(51,z,82,z+3,cedar,1.92);
   for(const x of [92,158,225])part(x,280,x+3,308,cedar,1.92);
   for(let i=0;i<5;i++)round(interior,i%2?clay:matteSage,-6.45,1.96,-2.14+i*.23,.082,.17);
+  // Dry goods and baskets stay to one side of the freezer lid.
+  for(let i=0;i<8;i++){
+    const z=150+i*18,h=17+i%3*3;
+    cylinder([cream,copper,matteSage][i%3],69,104+h/2,z,7,h,7,18);
+    cylinder(walnut,69,105+h,z,7.1,2.4,7.1,18);
+    piece(pale,76,105+h/2,z,.36,7,7);
+    for(let n=0;n<3;n++)piece(walnut,76.2,107+h/2-n*1.3,z,.15,.47,4-n*.5);
+  }
+  for(const z of [155,193,253,289]){
+    piece(linen,67,31,z,26,22,32,1.5);
+    piece(walnut,80.3,36,z,.75,3,11,.3);
+  }
 
   // Two equipment bays inside the heater room, with the original loading aisle between them.
   // Symbolic equipment and removable fronts. No battery location is assumed.
@@ -836,7 +866,7 @@ function createHouse(T, onTextureLoad) {
     };
     drape(duvet,59,length+19,0,1.8);
     drape(cream,59,80,2.9,1.8);
-    drape(throwMat,length-54,length-15,4,-3.6);
+    drape(throwMat,length-54,length-15,6.6,-3.6);
   }
   bed(393,445,106,203,0,moss,striped);
   bed(996,505,160,212,PI/2,linen,russet);
@@ -928,14 +958,27 @@ function createHouse(T, onTextureLoad) {
   piece(linen,484,48,599,28,7,87,3.3);
   for(const z of [560,638])piece(oak,484,23,z,24,39,3);
   piece(oak,484,15,599,24,3,81);
+  piece(oak,469,165,600,3.8,13,72,1.5);
+  for(const z of [574,591,608,625]){
+    link(bronze,470.5,164,z,476,166,z,1.15);
+    link(bronze,476,166,z,478.5,170,z,1.1);
+  }
+  pillow(moss,481,66,605,21,28,44,.03,0,-.36);
+  // Small wall accessories keep the privacy window and its control unobstructed.
+  piece(oak,1359,111,118,22,3,55,1);
+  plant(1357,112.5,131,.41,stone);
+  link(bronze,1316,78,50,1316,78,63,1.3);
+  link(bronze,1316,78,63,1297,78,63,1);
+  furnish(new T.CylinderGeometry(6.7,6.7,11,30),offwhite,1306,78,63,0,0,PI/2);
+  interiorFinishes({T,interior,overhead,walkTrim,frontTrim,put,piece,furnish,cylinder,link,box,oak,steel,offwhite,bronze,trim,matte,walnut,porcelain,cream,forest,linen,copper});
   for(const [group,materials] of batches){
     for(const [m,meshes] of materials){
       const mesh=new T.Mesh(T.mergeGeometries(meshes),m);
-      mesh.castShadow=!m.transparent;
+      mesh.castShadow=!m.transparent&&group!==walkTrim;
       mesh.receiveShadow=!m.transparent;
       group.add(mesh);
     }
   }
   plantGarden(T,yard);
-  return {site,roof,interior,yard,glass,headers,curtains,shutters,overhead};
+  return {site,roof,interior,yard,glass,headers,curtains,shutters,overhead,walkTrim,lowWall,south};
 }
