@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 313" role="img" aria-labelledby="sup-title sup-desc">
+  <title id="sup-title">Separate well and rainwater systems</title>
+  <desc id="sup-desc">Tested potable well water supplies the kitchen sink, cold feed to the clothes washer, basin, shower and hot water cylinder. The WC pump normally draws rainwater. When the cistern runs low it draws from a small tank filled through an open air gap. All water leaving the WC pump is non-potable.</desc>
+  <rect x="228" y="21" width="403" height="270" rx="14" fill="#ecf1ea" stroke="#bcc8bc" stroke-dasharray="6 5"/>
+  <g font-family="Inter,Arial,sans-serif" fill="#263e35" font-size="17" font-weight="570" text-anchor="middle">
+    <g fill="#fff" stroke="#ccd6d0">
+      <rect x="20" y="28" width="176" height="76" rx="10"/>
+      <rect x="662" y="28" width="218" height="76" rx="10"/>
+      <rect x="20" y="205" width="176" height="76" rx="10"/>
+      <rect x="662" y="205" width="218" height="76" rx="10"/>
+    </g>
+    <text x="108" y="62">Well water</text>
+    <text x="108" y="86" fill="#296999" font-size="15">Tested and treated</text>
+    <text x="771" y="50">Sink, basin and shower</text>
+    <text x="771" y="71" fill="#296999" font-size="15">Clothes washer · cold</text>
+    <text x="771" y="91" fill="#296999" font-size="15">Hot water cylinder</text>
+    <text x="108" y="239">Roof cistern</text>
+    <text x="108" y="263" fill="#147268" font-size="15">Filtered rainwater</text>
+    <text x="771" y="239">WC flush tank</text>
+    <text id="supplyStatus" x="771" y="263" fill="#147268" font-size="15">Rainwater</text>
+    <text x="457" y="49" font-size="13" letter-spacing="1.5" fill="#576e5a">HEATER ROOM · WET BAY</text>
+    <path d="M196 66H649" stroke="#296999" stroke-width="4" fill="none"/>
+    <path d="M646 59L660 66 646 73Z" fill="#296999"/>
+    <g class="backup-path">
+      <path d="M320 66V106" fill="none" stroke="#296999" stroke-width="4"/>
+      <circle cx="320" cy="66" r="5" fill="#296999"/>
+      <path d="M311 105H329" stroke="#296999" stroke-width="5"/>
+      <path d="M320 114q-10 14 0 14t0-14" fill="#296999"/>
+      <path d="M268 140V194H372V140" fill="white" stroke="#365c54" stroke-width="3"/>
+      <path d="M270 160q12-6 25 0t25 0t25 0t25 0v32H270Z" fill="#94cfc6"/>
+      <path d="M372 178H477V243" fill="none" stroke="#087d73" stroke-width="4"/>
+      <path d="M431 171L445 178 431 185Z" fill="#087d73"/>
+    </g>
+    <path d="M349 108h8v29h-8" fill="none" stroke="#6b796e" stroke-width="1.6"/>
+    <text x="369" y="127" text-anchor="start" font-size="16">Open air gap</text>
+    <text x="320" y="216" font-size="15">Backup tank</text>
+    <g class="rain-path">
+      <path d="M196 243H477" fill="none" stroke="#087d73" stroke-width="4"/>
+      <path d="M427 236L441 243 427 250Z" fill="#087d73"/>
+    </g>
+    <g class="wc-path">
+      <path d="M477 243H649" fill="none" stroke="#087d73" stroke-width="4"/>
+      <path d="M646 236L660 243 646 250Z" fill="#087d73"/>
+      <circle cx="477" cy="243" r="7" stroke-width="3" stroke="#087d73" fill="white"/>
+      <circle cx="548" cy="243" r="25" stroke-width="3.5" stroke="#087d73" fill="white"/>
+      <path d="M537 260V226L568 243Z" fill="#087d73"/>
+    </g>
+    <text x="548" y="201" font-size="16">WC pump</text>
+    <path class="fault-mark" d="M531 226l34 34m-34 0 34-34" stroke-linecap="round" stroke="#a0452e" fill="none" stroke-width="5"/>
+    <text x="428" y="280" font-size="13" letter-spacing="1.3" fill="#48695e">APĂ NEPOTABILĂ</text>
+  </g>
+</svg>

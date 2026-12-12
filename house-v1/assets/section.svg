@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" aria-labelledby="sec-title sec-desc">
+  <title id="sec-title">South window section from the slab to the ventilated attic</title>
+  <desc id="sec-desc">Illustrative concept. The eave extends 950 mm beyond the glass, which is 120 mm behind the outside face. Connect the air barrier to the frame and floor. The wall support continues below this cut, separate from the floor slab. Check the thermal bridge at the base.</desc>
+  <defs>
+    <pattern id="sec-wool" width="20" height="20" patternUnits="userSpaceOnUse" x="344" y="89">
+      <rect width="20" height="20" fill="#dfe8cd"/>
+      <path d="M0 10Q5-8 10 10T20 10" stroke="#8eab79" stroke-width="1.25" fill="none"/>
+    </pattern>
+    <pattern id="sec-plinth" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#e2ebd5"/>
+      <path d="M0 0V9" stroke="#a5bb8b" stroke-width="2.8"/>
+    </pattern>
+    <pattern id="sec-bca" width="15" height="13" patternUnits="userSpaceOnUse">
+      <rect width="15" height="13" fill="#f3e8cd"/>
+      <path d="M2 2h2m4 7h2M11 3h1" stroke="#b09e79" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="sec-stone" width="28" height="22" patternUnits="userSpaceOnUse">
+      <rect width="28" height="22" fill="#e4e3de"/>
+      <path d="M3 5l5 3-6 2zM13 14l5 4-6 1zM20 3l4 4-6 1zM6 17h1.5M14 4h1.5M23 15h1.5" stroke="#a3a59b" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="sec-fill" width="21" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <rect width="21" height="14" fill="#eee7da"/>
+      <path d="M2 3h9m2 6h6" stroke="#c6bcaa" stroke-width="1"/>
+    </pattern>
+    <marker id="sec-drip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L6 3L0 6Z" fill="#307c9e"/>
+    </marker>
+    <marker id="sec-dot" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.5" fill="#485d50"/>
+    </marker>
+    <style>
+      .sec-text { font-family:Inter,Arial,sans-serif; font-size:17px; fill:#263d33 }
+      .sec-tag { font-size:15px; font-weight:600; letter-spacing:1.55px; fill:#536659 }
+      .sec-edge { stroke:#39463f; stroke-width:1.55; stroke-linejoin:round; stroke-linecap:round }
+      .sec-thin { stroke:#7a877b; stroke-width:1.1; fill:none }
+      .sec-lead { stroke:#596e61; stroke-width:1.2; fill:none; marker-end:url(#sec-dot) }
+      .sec-dim { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums }
+      .sec-thermal,.sec-air,.sec-water { fill:none; stroke-linecap:round; stroke-linejoin:round }
+      .sec-thermal { stroke:#48814d; stroke-width:3.8 }
+      .sec-air { stroke:#be573d; stroke-width:3.2; stroke-dasharray:8 4 }
+      .sec-water { stroke:#307c9e; stroke-width:2.8 }
+    </style>
+  </defs>
+
+  <g class="sec-edge">
+    <!-- The cut stops within the roof slope. Roof members are schematic. -->
+    <path d="M261 136V121L442 16L448 26Z" fill="#dec3a0"/>
+    <path d="M261 121L442 16L439 10L255 116Z" fill="#4a544f"/>
+    <path d="M254 111L437 6" fill="none" stroke="#303b36" stroke-width="2.6"/>
+    <path d="M261 119H271V136H261Z" fill="#c8ac89"/>
+    <path d="M271 131H344V136H271Z" fill="#e7cfaf"/>
+    <path d="M283 131H311V136H283Z" fill="#646e63"/>
+    <path d="M240 118Q245 144 261 126V118Z" fill="#747e79"/>
+    <path d="M341 96L433 43" fill="none" stroke-width="2.4"/>
+    <path d="M344 89H664V129H364V136H344Z" fill="url(#sec-wool)"/>
+    <path d="M394 129H664V136H394Z" fill="#ecd7bb"/>
+    <path d="M344 89V136M364 129H394V136H364Z" fill="#ddbf96"/>
+    <path d="M364 136H394V171H364Z" fill="url(#sec-stone)"/>
+    <path d="M344 136H364V171H344Z" fill="url(#sec-wool)"/>
+    <path d="M344 351H364V384H344Z" fill="url(#sec-wool)"/>
+    <path d="M364 351H394V408H364Z" fill="url(#sec-bca)"/>
+    <path d="M341 136H344V171H341ZM341 351H344V384H341Z" fill="#d4c8ad"/>
+    <path d="M364 404H394" stroke="#2f3732" stroke-width="3"/>
+    <path d="M394 351V408M394 136V171" fill="none" stroke="#b9bbae" stroke-width="4"/>
+    <!-- Frame, glass and sill. The assembly is a design option. -->
+    <path d="M352 171H367V184H352ZM352 338H367V351H352Z" fill="#bd986f"/>
+    <path d="M352 181H367M352 341H367" fill="none"/>
+    <path d="M356 184H362V338H356Z" fill="#dce8e7" stroke="#466563"/>
+    <path d="M353 346L332 351V356" stroke="#3a4843" stroke-width="2.4" fill="none"/>
+    <path d="M367 349H399V353H367Z" fill="#eee2cf"/>
+    <!-- Slab, plinth and ground -->
+    <path d="M223 471V438L349 420H401V441H664V471" fill="url(#sec-fill)" stroke="none"/>
+    <path d="M223 438L349 420" stroke="#867e6d" fill="none"/>
+    <!-- The cut stops above the strip footing. The slab bears on its own insulation. -->
+    <path d="M349 470V384H364V470" fill="url(#sec-plinth)"/>
+    <path d="M364 470V408H394V470" fill="url(#sec-stone)"/>
+    <path d="M349 470H360L367 465L377 474L384 470H394" fill="none"/>
+    <path d="M394 397H401V436H664V441H394Z" fill="url(#sec-plinth)"/>
+    <path d="M401 408H664V436H401Z" fill="url(#sec-stone)"/>
+    <path d="M401 396H664V408H401Z" fill="#d1c6b0"/>
+    <path d="M401 396H664" stroke="#4e5048" stroke-width="5"/>
+    <path d="M446 394V399M506 394V399M566 394V399M626 394V399" stroke="#bfbfb5"/>
+  </g>
+
+  <!-- Separate continuity paths. -->
+  <path class="sec-thermal" d="M662 108H354V177L357 185V338L354 346V384L357 389V464M397 409V439H662"/>
+  <path class="sec-air" d="M662 129H394V171H367V184L362 189V333L367 338V351H394V408H662"/>
+  <path class="sec-water" d="M423 11L251 110L248 121" marker-end="url(#sec-drip)"/>
+  <path class="sec-water" d="M350 340V343L328 349V365" marker-end="url(#sec-drip)"/>
+  <path class="sec-water" d="M338 417L258 428" marker-end="url(#sec-drip)"/>
+  <path class="sec-water" d="M365 406H400V435H663"/>
+  <g class="sec-thin">
+    <path d="M288 144Q290 123 320 107L384 69" stroke-dasharray="4 4" stroke-width="1.6"/>
+    <path d="M375 69H384L380 77" stroke-width="1.6"/>
+    <path d="M261 141V164M356 159V171"/>
+    <path d="M405 136H461M405 171H461M405 351H461M405 396H461M452 136V396"/>
+    <path d="M255 155H361M256 160L266 150M351 160L361 150M447 141L457 131M447 176L457 166M447 356L457 346M447 401L457 391" stroke="#42584b" stroke-width="1.65"/>
+  </g>
+
+  <g class="sec-text">
+    <text class="sec-tag" x="22" y="31">SOUTH · EXTERIOR</text>
+    <text x="22" y="66">30° metal roof</text>
+    <path class="sec-lead" d="M155 61H275L321 78"/>
+    <text x="22" y="104">Ventilated eave</text>
+    <path class="sec-lead" d="M164 99H222L294 134"/>
+    <text class="sec-dim" x="22" y="161">950 mm from glass</text>
+    <path class="sec-thin" d="M187 155H245" stroke-dasharray="3 4"/>
+    <text x="22" y="214">120 mm glass recess</text>
+    <path class="sec-lead" d="M204 209H302L356 220"/>
+    <text x="22" y="264">Low-e double or triple unit</text>
+    <path class="sec-lead" d="M240 259H357"/>
+    <text x="22" y="316">Drained sill</text>
+    <path class="sec-lead" d="M129 311H271L332 351"/>
+    <text x="22" y="366">200 mm mineral wool</text>
+    <path class="sec-lead" d="M210 361H284L350 371"/>
+    <text x="22" y="407">150 mm plinth insulation</text>
+    <path class="sec-lead" d="M232 402H353"/>
+    <text x="22" y="462">Separate wall support</text>
+    <path class="sec-lead" d="M215 457H303L378 442"/>
+
+    <text class="sec-tag" x="694" y="31">COLD ATTIC · E–W RIDGE</text>
+    <text x="694" y="68">Wind baffle</text>
+    <path class="sec-lead" d="M680 63H487L417 52"/>
+    <text x="694" y="104">400 mm mineral wool</text>
+    <path class="sec-lead" d="M680 99H651"/>
+    <text x="694" y="147">Sealed ceiling membrane</text>
+    <path class="sec-lead" d="M680 142H657L635 129"/>
+    <text x="694" y="191">Tape to wall plaster</text>
+    <path class="sec-lead" d="M680 186H558L539 195H422L392 171"/>
+    <text class="sec-tag" x="694" y="258">HEATED ROOM</text>
+    <text x="694" y="301">300 mm BCA masonry</text>
+    <path class="sec-lead" d="M680 296H574L545 326H419L379 368"/>
+    <text x="694" y="363">Dark tile over screed</text>
+    <path class="sec-lead" d="M680 358H632L588 396"/>
+    <text x="694" y="423">Ground-bearing floor slab</text>
+    <path class="sec-lead" d="M680 418H643"/>
+    <text x="694" y="460">50 mm floor-grade XPS · trial</text>
+    <path class="sec-lead" d="M680 455H671L649 439"/>
+    <text x="457" y="471" font-size="15">Ground membrane</text>
+    <path class="sec-lead" d="M449 465H427L420 436"/>
+
+    <g class="sec-dim">
+      <text x="465" y="152">+2.60 m</text>
+      <text x="465" y="177">+2.25 m</text>
+      <text transform="translate(440 261) rotate(-90)" text-anchor="middle">1.80 m opening</text>
+      <text x="465" y="357">+0.45 m</text>
+      <text x="465" y="388">±0.00 m</text>
+    </g>
+    <path class="sec-thin" d="M22 482H978" opacity=".55"/>
+    <path class="sec-thermal" d="M23 506H57"/>
+    <text x="69" y="512">Insulation</text>
+    <path class="sec-air" d="M224 506H258"/>
+    <text x="270" y="512">Air barrier</text>
+    <path class="sec-water" d="M424 506H458"/>
+    <text x="470" y="512">Moisture control</text>
+    <text class="sec-tag" x="978" y="512" text-anchor="end">TRIAL BUILD-UP · SCHEMATIC</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<details id="ground-study">
+  <summary>
+    <span>
+      <strong>Insulation below the slab</strong>
+      <span id="ground-comparison">Estimate for 50 mm of rigid board under the floor compared with perimeter insulation alone</span>
+    </span>
+    <span class="ground-result" aria-live="polite" aria-atomic="true">
+      <b id="ground-percent">42.4%</b>
+      <span id="ground-caption">less heat transfer through the floor</span>
+    </span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </summary>
+  <div class="ground-grid">
+    <div class="ground-settings">
+      <div>
+        <div class="range-label"><label for="ground-layer">Rigid board under floor</label><output id="ground-layer-value" for="ground-layer">50 mm</output></div>
+        <input type="range" id="ground-layer" min="0" max="250" step="10" value="50">
+        <small>0 mm leaves perimeter insulation only.</small>
+      </div>
+      <div>
+        <div class="range-label"><label for="ground-depth">Perimeter insulation depth</label><output id="ground-depth-value" for="ground-depth">0.80 m</output></div>
+        <input type="range" id="ground-depth" min="0.3" max="1.2" step="0.05" value="0.8" aria-describedby="ground-depth-note">
+        <small id="ground-depth-note">Measured below grade. Footing depth is independent.</small>
+      </div>
+      <div>
+        <div class="range-label"><label for="ground-soil">Soil conductivity</label><output id="ground-soil-value" for="ground-soil">2.0 W/(m·K)</output></div>
+        <input type="range" id="ground-soil" min="1" max="3.5" step="0.1" value="2">
+      </div>
+      <button type="button" class="text-btn" id="ground-reset">Restore assumptions</button>
+    </div>
+    <div class="ground-graph">
+      <strong>Heat transfer to ground</strong>
+      <span>Lower W/K means less heat loss for the same temperature difference.</span>
+      <div class="ground-pair"><span>Perimeter alone</span><b id="ground-base">39.6 W/K</b></div>
+      <div class="ground-track" aria-hidden="true"><i></i></div>
+      <div class="ground-pair"><span id="ground-case">Perimeter + 50 mm below</span><b id="ground-test">22.8 W/K</b></div>
+      <div class="ground-track" aria-hidden="true"><i id="ground-bar" style="width:57.6%"></i></div>
+      <p id="ground-targets"><span>First thickness to reach each reduction, tested in 10 mm steps</span><span>20% reduction <strong id="ground-at20">20 mm</strong></span><span>50% reduction <strong id="ground-at50">70 mm</strong></span></p>
+    </div>
+  </div>
+  <div class="ground-notes">
+    <p><strong>Thermal estimate only.</strong> Both cases keep the same 150 mm vertical insulation. This calculation omits the local heat paths through wall and stove supports. The Loads drawing shows where separate structural and thermal checks are needed.</p>
+    <p>The estimate uses a 13.20 × 6.30 m internal floor (83.16 m²), 39 m of exposed perimeter and a 0.50 m wall. Both insulation layers use 0.036 W/(m·K). The bare floor, inside surface and outside surface resistances are 0.15, 0.17 and 0.04 m²·K/W respectively.</p>
+    <p><a href="https://www.iso.org/standard/65716.html" rel="noopener noreferrer" target="_blank">ISO 13370:2017</a> §7.1 and Annex D give the steady-state slab calculation and vertical edge correction. This comparison excludes separate wall-to-floor thermal bridges and seasonal effects. Verify the soil and junctions before selecting a thickness.</p>
+  </div>
+</details>

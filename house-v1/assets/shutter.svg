@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" width="1100" height="550" role="img" aria-labelledby="sh-title sh-desc">
+  <title id="sh-title">Insulated exterior roller shutters on five windows</title>
+  <desc id="sh-desc">A section through the window head shows a serviceable cassette outside the full wall insulation. The slats close against a sill that drains outwards. Shutters cover the north kitchen and bathroom windows, the east and west bedroom windows and the high, operable east WC window with obscured glass. South windows and all doors remain clear.</desc>
+  <defs>
+    <pattern id="sh-mineral" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#dfe8cd"/>
+      <path d="M0 8Q4-6 8 8T16 8" stroke="#8eab79" stroke-width="1.1" fill="none"/>
+    </pattern>
+    <pattern id="sh-block" width="36" height="23" patternUnits="userSpaceOnUse">
+      <rect width="36" height="23" fill="#eee7d7"/>
+      <path d="M0 0H36V23H0V0M14 5L18 9M6 17L9 14M25 14L27 17" stroke="#cabda8" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="sh-core" width="15" height="16" patternUnits="userSpaceOnUse" x="281" y="164">
+      <rect width="15" height="16" fill="#4a5955"/>
+      <rect x="2" y="0.9" width="11" height="13.8" rx="3" fill="#f3d9a5"/>
+    </pattern>
+    <pattern id="sh-slat" width="18" height="8" patternUnits="userSpaceOnUse">
+      <rect width="18" height="8" fill="#74807e"/>
+      <path d="M0 1H18" stroke="#a1aba9"/>
+      <path d="M0 7H18" stroke="#455452" stroke-width="1.5"/>
+    </pattern>
+    <marker id="sh-dot" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.5" fill="#485d50"/>
+    </marker>
+    <style>
+      .sh-tag { font-size:14px; font-weight:650; letter-spacing:1.35px; fill:#52665a }
+      .sh-edge { stroke:#39463f; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round }
+      .sh-lead { fill:none; stroke:#596e61; stroke-width:1.3; stroke-linejoin:round; marker-end:url(#sh-dot) }
+      .sh-air { fill:none; stroke:#be573d; stroke-width:3.2; stroke-dasharray:8 4; stroke-linejoin:round; stroke-linecap:round }
+      .sh-thermal { fill:none; stroke:#48814d; stroke-width:3.8; stroke-linejoin:round; stroke-linecap:round }
+      .sh-water { fill:none; stroke:#307c9e; stroke-width:3; stroke-linejoin:round; stroke-linecap:round }
+    </style>
+  </defs>
+  <g font-family="Inter,Arial,sans-serif" fill="#263d33" font-size="17">
+    <text class="sh-tag" x="24" y="34">ROLLER SHUTTER · VERTICAL SECTION</text>
+    <text class="sh-tag" x="652" y="34" text-anchor="end">SCHEMATIC</text>
+    <path d="M678 23V527M24 477H652M704 345H1076" stroke="#cdd4ca" stroke-width="1.2"/>
+
+    <!-- The roller and service cover sit clear of the insulation plane. -->
+    <g class="sh-edge">
+      <path d="M308 67H375V165H308ZM308 385H375V450H308Z" fill="url(#sh-mineral)"/>
+      <path d="M375 67H465V165H375ZM375 385H465V450H375Z" fill="url(#sh-block)"/>
+      <path d="M303 67H308V165H303ZM303 385H308V450H303Z" fill="#dbd0b6"/>
+      <path d="M223 83H302V164H233L221 152V84Z" fill="#e1e6e3"/>
+      <path d="M225 85H217V155L231 168H275V161H234L225 151Z" fill="#596865"/>
+      <circle cx="258" cy="123" r="28" fill="#c6d0cc"/>
+      <circle cx="258" cy="123" r="9" fill="#667875"/>
+      <path d="M247 121C247 103 274 105 273 124C273 149 238 150 238 122C238 92 284 92 284 123L289 169" fill="none" stroke="#657471" stroke-width="4"/>
+      <rect x="281" y="164" width="15" height="193" fill="url(#sh-core)"/>
+      <path d="M278 357H299V374H278Z" fill="#5a6966"/>
+      <path d="M281 374H296V380L281 383Z" fill="#293d38"/>
+      <path d="M326 165H373V193H326ZM326 357H373V385H326Z" fill="#c6a889"/>
+      <path d="M327 184H373M327 366H373" fill="none"/>
+      <path d="M340 193H356V357H340Z" fill="#dce8e7" stroke="#466563"/>
+      <path d="M348 193V357" stroke="#709991"/>
+      <path d="M326 375L263 386V397L257 399" fill="none" stroke-width="3"/>
+      <path d="M373 377H472V385H373Z" fill="#eee2cf"/>
+    </g>
+    <path class="sh-thermal" d="M340 68V181L343 193V357L340 369V449"/>
+    <path class="sh-air" d="M465 68V165H373V193L356 200V350L373 357V385H465V449"/>
+    <path class="sh-water" d="M275 362V379L257 382V411M251 403L257 411L263 403"/>
+    <text class="sh-tag" x="24" y="82">OUTSIDE</text>
+    <text class="sh-tag" x="487" y="82">INSIDE</text>
+    <text x="24" y="120">Removable cover</text>
+    <path class="sh-lead" d="M178 115H220"/>
+    <text x="24" y="202">Insulated slats</text>
+    <path class="sh-lead" d="M159 197H225L287 219"/>
+    <text x="24" y="279">Air gap</text>
+    <path class="sh-lead" d="M101 274H317"/>
+    <text x="24" y="343">Replaceable seal</text>
+    <path class="sh-lead" d="M171 338H243L288 378"/>
+    <text x="24" y="433">Outward sill drainage</text>
+    <path class="sh-lead" d="M211 428H228L257 393"/>
+    <text x="487" y="114">Full insulation</text>
+    <text x="487" y="136">behind box</text>
+    <path class="sh-lead" d="M478 125H414L350 111"/>
+    <text x="487" y="171" font-weight="600">+2.25 m head</text>
+    <text x="487" y="228">Frame tape to</text>
+    <text x="487" y="250">airtight plaster</text>
+    <path class="sh-lead" d="M476 222H445L409 165"/>
+    <text x="487" y="312">Insulated glazing</text>
+    <path class="sh-lead" d="M476 307H392L349 294"/>
+    <text x="487" y="391">Sill height</text>
+    <text x="487" y="413">varies by room</text>
+    <path class="sh-thermal" d="M25 508H58"/>
+    <text x="71" y="514">Insulation</text>
+    <path class="sh-air" d="M214 508H247"/>
+    <text x="260" y="514">Air barrier</text>
+    <path class="sh-water" d="M405 508H438"/>
+    <text x="451" y="514">Moisture control</text>
+
+    <!-- Elevations share a head height. Sizes refer to the nominal openings. -->
+    <text class="sh-tag" x="704" y="34">FIVE WINDOWS · SHUTTERS CLOSED</text>
+    <text x="890" y="70" text-anchor="middle">Sealed side guides</text>
+    <path d="M700 110H1076" stroke="#7d9183" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <g class="sh-edge">
+      <path d="M709 95H807V110H709ZM841 95H939V110H841ZM994 95H1050V110H994Z" fill="#55635f"/>
+      <path d="M713 110H803V194H713ZM845 110H935V218H845ZM998 110H1046V154H998Z" fill="url(#sh-slat)"/>
+      <path d="M712 110H717V194H712ZM799 110H804V194H799ZM844 110H849V218H844ZM931 110H936V218H931ZM997 110H1002V154H997ZM1042 110H1047V154H1042Z" fill="#45534f"/>
+      <path d="M708 194H808V198H708ZM840 218H940V222H840ZM993 154H1051V158H993Z" fill="#687572"/>
+    </g>
+    <path class="sh-lead" d="M836 79L824 93V133H802"/>
+    <path class="sh-lead" d="M944 79L956 93V133H934"/>
+    <path class="sh-lead" d="M956 133H999"/>
+    <g text-anchor="middle" font-size="16">
+      <g font-weight="600">
+        <text x="758" y="246">North pair</text>
+        <text x="890" y="246">Bedrooms</text>
+        <text x="1022" y="246">East WC</text>
+      </g>
+      <text x="758" y="269">1.12 × 1.05 m</text>
+      <text x="890" y="269">1.12 × 1.35 m</text>
+      <text x="1022" y="269">0.60 × 0.55 m</text>
+    </g>
+    <text x="704" y="302" font-size="16">The east and west bedrooms have one each.</text>
+    <text x="704" y="325" font-size="16">WC · Operable, obscured glass, 1.70 m sill.</text>
+    <text x="704" y="377" class="sh-tag">OPERATION AND ACCESS</text>
+    <text x="704" y="410">Operate each shutter from inside.</text>
+    <text x="704" y="434">Seal the hand crank shaft at the wall.</text>
+    <text x="704" y="472">Have the architect check emergency</text>
+    <text x="704" y="496">release and escape routes, including</text>
+    <text x="704" y="520">when ice blocks a shutter.</text>
+  </g>
+</svg>

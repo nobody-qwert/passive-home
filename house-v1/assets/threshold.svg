@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" aria-labelledby="th-title th-desc">
+  <title id="th-title">Door threshold, from the original sketch to a drained and insulated section</title>
+  <desc id="th-desc">Historical dimensions on the left are for reference only. The proposal on the right shows independent external paving, a sill tray draining outward, an engineered insulating support continuous with the plinth insulation, and an interior frame seal joined to the concrete slab.</desc>
+  <defs>
+    <pattern id="th-archive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#eeeee9"/>
+      <path d="M1 0V8" stroke="#a2a49d" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="th-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#e1e2db"/>
+      <path d="M0 0L12 12M0 12L12 0" fill="none" stroke="#969b90" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="th-door" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#e1ebd3"/>
+      <path d="M0 10Q5-8 10 10T20 10" stroke="#95ac7e" stroke-width="1.25" fill="none"/>
+    </pattern>
+    <pattern id="th-plinth" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#e2ebd5"/>
+      <path d="M0 0V9" stroke="#a5bb8b" stroke-width="2.8"/>
+    </pattern>
+    <pattern id="th-support" width="15" height="15" patternUnits="userSpaceOnUse">
+      <rect width="15" height="15" fill="#c2d6ad"/>
+      <path d="M0 0L15 15M0 15L15 0" fill="none" stroke="#839f72" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="th-stone" width="35" height="31" patternUnits="userSpaceOnUse">
+      <rect width="35" height="31" fill="#e4e3de"/>
+      <path d="M4 5l7 4-8 2zM17 20l5 4-6 2zM26 3l5 6-9 1zM6 22h2M17 6h2M29 19h2M3 16h1M27 27h1M16 13h2" stroke="#a3a59b" stroke-width="1.1" fill="none"/>
+    </pattern>
+    <pattern id="th-screed" width="17" height="16" patternUnits="userSpaceOnUse">
+      <rect width="17" height="16" fill="#e8e0cd"/>
+      <path d="M4 5h1.5M14 13h2M9 10h1M12 2h2" stroke="#ad9e84" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="th-fill" width="26" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <rect width="26" height="16" fill="#eee7da"/>
+      <path d="M2 3h12m2 6h6" stroke="#c6bcaa" stroke-width="1.2"/>
+    </pattern>
+    <marker id="th-drip" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4.5L0 9Z" fill="#307c9e"/>
+    </marker>
+    <marker id="th-dot" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.5" fill="#485d50"/>
+    </marker>
+    <style>
+      .th-text { font-family:Inter,Arial,sans-serif; font-size:17px; fill:#263d33 }
+      .th-tag { font-size:15px; font-weight:600; letter-spacing:1.55px; fill:#536659 }
+      .th-edge { stroke:#39463f; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round }
+      .th-thin { stroke:#7a877b; stroke-width:1.1; fill:none }
+      .th-lead { stroke:#596e61; stroke-width:1.2; fill:none; marker-end:url(#th-dot) }
+      .th-dim { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums }
+      .th-thermal,.th-air,.th-water { fill:none; stroke-linecap:round; stroke-linejoin:round }
+      .th-thermal { stroke:#48814d; stroke-width:3.8 }
+      .th-air { stroke:#be573d; stroke-width:3.2; stroke-dasharray:8 4 }
+      .th-water { stroke:#307c9e; stroke-width:2.8 }
+    </style>
+  </defs>
+
+  <path class="th-thin" d="M300 20V458" opacity=".55"/>
+  <!-- The historical marks refer only to this small reference detail. -->
+  <g stroke="#72786d" stroke-width="1.4" stroke-linejoin="round" fill="none">
+    <path d="M22 155H83"/>
+    <path d="M83 125H173V215H83Z" fill="#e6e1d5"/>
+    <path d="M173 185H233V215H173Z" fill="url(#th-grid)"/>
+    <path d="M233 185H267V299H233Z" fill="url(#th-archive)"/>
+    <path d="M178 125H278V173H178Z" fill="#efeee8"/>
+    <path d="M267 185H278V299H267" fill="#f3f1e9"/>
+    <path d="M84 136Q94 128 106 126M83 207Q95 215 107 214M161 125Q173 134 172 144M172 196Q170 210 157 215"/>
+    <circle cx="128" cy="170" r="38"/>
+    <circle cx="128" cy="170" r="26"/>
+    <circle cx="128" cy="170" r="13"/>
+    <circle cx="128" cy="170" r="3"/>
+    <path d="M83 159V219H233M159 120H176V178H243V192M176 178L278 173" stroke="#464d44" stroke-width="3"/>
+    <path d="M83 225V259M233 221V259M77 253H239M78 258L88 248M228 258L238 248"/>
+    <path d="M30 125H78M30 216H78M36 119V223M31 130L41 120M31 221L41 211"/>
+  </g>
+  <g class="th-text" fill="#5b655b">
+    <text class="th-tag" x="22" y="31">01 · OWNER SKETCH</text>
+    <text x="22" y="65" font-weight="600">Küszöb · Threshold</text>
+    <text x="22" y="90">Timber and foam concept</text>
+    <text x="158" y="245" text-anchor="middle" class="th-dim">250 mm</text>
+    <text transform="translate(26 170) rotate(-90)" text-anchor="middle" class="th-dim">150 mm</text>
+    <text x="229" y="155" text-anchor="middle" class="th-dim">80 mm</text>
+    <text class="th-tag" x="22" y="351">REFERENCE ONLY</text>
+    <text x="22" y="381">Other marks are 100 mm</text>
+    <text x="22" y="405">and 50 mm. Recheck all</text>
+    <text x="22" y="429">levels with the door supplier.</text>
+  </g>
+
+  <!-- The proposed sill rests on an engineered support. Profiles are indicative. -->
+  <g class="th-edge">
+    <path d="M324 344L483 330L483 369H510V426H324Z" fill="url(#th-fill)" stroke="none"/>
+    <path d="M324 313L483 298V331L324 346Z" fill="url(#th-stone)"/>
+    <path d="M408 305V338" stroke="#656d62"/>
+    <path d="M483 327L510 326V369H483Z" fill="#dbd6ca" stroke="none"/>
+    <path d="M484 319L491 313L499 317L497 326H487ZM500 318L509 314V327L501 325ZM493 327L501 326L507 334L505 340L496 338ZM484 329L491 327L495 338L485 341ZM484 345L495 340L501 345L496 353L488 354ZM500 351L504 341H510V354ZM485 357L498 354L502 363L495 368H485ZM500 355L510 358V369L501 368Z" fill="#e1ddcf" stroke="#a3a392" stroke-width="1.1"/>
+    <path d="M510 235L551 231V369H978V426H510Z" fill="url(#th-plinth)"/>
+    <path d="M551 287H978V369H551Z" fill="url(#th-stone)"/>
+    <path d="M551 231L648 224V287H551Z" fill="url(#th-support)"/>
+    <path d="M648 206H663V287H648Z" fill="url(#th-plinth)"/>
+    <path d="M663 220H978V287H663Z" fill="url(#th-screed)"/>
+    <path d="M663 205H978V220H663Z" fill="#555d56"/>
+    <path d="M795 205V220M925 205V220" stroke="#dddcd2"/>
+    <!-- Insulated door leaf and compression seal. -->
+    <path d="M554 60V171H625V60" fill="#cfaa7c"/>
+    <path d="M565 60V155H614V60" fill="url(#th-door)"/>
+    <path d="M559 75V109M559 128V149M620 94V130M576 163H590M601 163H609" stroke="#b48b60"/>
+    <path d="M554 153H548V175H535V181H560V163H554Z" fill="#707c72"/>
+    <path d="M563 171V178Q566 185 573 178V171ZM607 171V177Q612 186 620 177V171Z" fill="#2c3c35"/>
+    <path d="M563 183H625V193H648V223L515 232V209H553V193H563Z" fill="#e2dfd3"/>
+    <path d="M502 212L552 201V189H563V183H577V228L515 232V216L504 220Z" fill="#929d94"/>
+    <path d="M577 183H604V226L577 228Z" fill="url(#th-plinth)"/>
+    <path d="M604 183H625V193H648V223L604 226Z" fill="#9ca69e"/>
+    <path d="M524 216L559 208V191H571V222L524 226ZM612 192H620V200H641V217L612 219Z" fill="#f3f3eb" stroke-width="1.4"/>
+    <path d="M496 236L650 224V201M496 236V247" stroke-width="3" fill="none"/>
+  </g>
+  <path class="th-thermal" d="M589 63V258H531V395H976"/>
+  <path class="th-air" d="M625 63V168L616 174V183L629 193H650V217L657 229V275L672 287H976"/>
+  <path class="th-water" d="M648 206V223L494 236V256" marker-end="url(#th-drip)"/>
+  <path class="th-water" d="M471 286L347 298" marker-end="url(#th-drip)"/>
+  <path class="th-water" d="M550 289V369H976"/>
+  <g class="th-text">
+    <text class="th-tag" x="324" y="31">02 · PROPOSED DETAIL</text>
+    <text class="th-tag" x="324" y="76">OUTSIDE</text>
+    <text class="th-tag" x="978" y="76" text-anchor="end">INSIDE</text>
+    <text x="324" y="117">Insulated door</text>
+    <path class="th-lead" d="M453 112H577"/>
+    <text x="324" y="162">Compression seal</text>
+    <path class="th-lead" d="M478 157H506L567 178"/>
+    <text x="324" y="212">Drained sill tray</text>
+    <path class="th-lead" d="M465 207H477L495 237"/>
+    <text x="324" y="266">Fall away</text>
+    <path class="th-lead" d="M412 261H448L458 287"/>
+    <text x="977" y="118" text-anchor="end">Thermally broken sill</text>
+    <path class="th-lead" d="M787 113H716L592 201"/>
+    <text x="977" y="165" text-anchor="end">Tape frame to slab</text>
+    <path class="th-lead" d="M803 160H715L656 230"/>
+    <text x="960" y="256" text-anchor="end" font-weight="600" paint-order="stroke" stroke="#e8e0cd" stroke-width="5" stroke-linejoin="round">Load-rated support</text>
+    <path class="th-lead" d="M777 251H627L610 259"/>
+    <text x="819" y="335" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#e4e3de" stroke-width="5" stroke-linejoin="round">Engineered slab</text>
+    <text x="324" y="458">Continuous plinth insulation</text>
+    <path class="th-lead" d="M529 436V411"/>
+    <text x="978" y="458" text-anchor="end">Below-slab insulation</text>
+    <path class="th-lead" d="M890 436V411"/>
+
+    <path class="th-thin" d="M22 482H978" opacity=".55"/>
+    <path class="th-thermal" d="M23 506H57"/>
+    <text x="69" y="512">Insulation</text>
+    <path class="th-air" d="M224 506H258"/>
+    <text x="270" y="512">Air barrier</text>
+    <path class="th-water" d="M424 506H458"/>
+    <text x="470" y="512">Moisture control</text>
+    <text class="th-tag" x="978" y="512" text-anchor="end">PROPOSED DETAIL · SCHEMATIC</text>
+  </g>
+</svg>

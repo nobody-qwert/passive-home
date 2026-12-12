@@ -1,0 +1,99 @@
+"""Rebuild the self-contained page with python3 build.py (requires markdown-it-py).
+The input SVGs, scripts and Markdown belong to this project and are trusted sources.
+"""
+from pathlib import Path
+import base64
+import re
+from markdown_it import MarkdownIt
+
+ROOT = Path(__file__).resolve().parent
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+def data(path, mime):
+    body = base64.b64encode((ROOT / path).read_bytes()).decode('ascii')
+    return f'data:{mime};base64,{body}'
+
+def icon(name):
+    return f'<svg class="icon" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+sketches = [
+    ('floor-plan', 'Floor plan', 'Original room layout and measurements'),
+    ('door-threshold', 'Door threshold', 'Küszöb · insulated sill and waterproofing'),
+    ('base-model', 'Base model', 'Floor, wall and sill connection'),
+    ('envelope-section', 'Foundation, wall and roof', 'Alap, fal, tető · original section'),
+    ('timber-roof', 'Timber roof study', 'Fa tetőszerkezet vázlat · crossing the joists'),
+]
+markdown = MarkdownIt('commonmark',{'html':False}).enable('table')
+parts = re.split('^## (.+)$',read('REQUIREMENTS.md'),flags=re.M)
+chapters = {}
+for heading, text in zip(parts[1::2],parts[2::2]):
+    html = markdown.render(text)
+    html = html.replace('<table>', '<div class="table-wrap" tabindex="0"><table>').replace('</table>', '</table></div>')
+    html = re.sub('<a href="https:', '<a target="_blank" rel="noopener noreferrer" href="https:',html)
+    for i,(stem,_,_) in enumerate(sketches):
+        html=html.replace(f'href="assets/sketches/{stem}.webp"',f'href="#sketches" data-enlarge="{i}"')
+    chapters[heading] = html
+
+def electrical_drawing():
+    # Keep one source for openings, room outlines and furniture. Namespace the
+    # second drawing so both SVGs can live in the same self-contained document.
+    floor = read('assets/plan.svg').split('<g id="labels"')[0]
+    floor = re.sub(r'<text\b[^>]*>.*?</text>', '', floor, flags=re.S)
+    floor = floor.replace('data-room=', 'data-base-room=')
+    floor = floor.replace('fp-', 'base-')
+    floor = re.sub(r'id="(?!base-)([^"]+)"', r'id="base-\1"', floor)
+    floor = floor.replace('id="base-furniture"', 'id="base-furniture" opacity="0.30"')
+    floor = re.sub('<title .*?</title>', '<title id="base-title">Electrical layout</title>', floor, count=1)
+    floor = re.sub('<desc .*?</desc>', '<desc id="base-desc">Proposed socket, light and switch locations with cable routes.</desc>', floor, count=1)
+    floor = floor.replace('-147 -166 1714 1074','-48 -165 1516 1040').replace('width="1714" height="1074"','width="1516" height="1040"')
+    return floor + read('assets/electrical.svg') + '</svg>'
+
+def previews():
+    # Keep the fallback camera names identical to the interactive presets.
+    views = {
+        'outside': 'South entrance and east wall with high WC window',
+        'garden': 'Kitchen and bathroom windows with separate garden doors',
+        'inside': 'Furnished 3D floor plan viewed from above, north at the top',
+        'cutaway': 'Angled cutaway of the furnished rooms with the masonry heater in the centre',
+        'kitchen': 'Induction hob, electric oven, sink and front-loading clothes washer',
+    }
+    images = []
+    for mode, alt in views.items():
+        for state in (['', '-closed'] if mode in ('outside','garden','kitchen') else ['']):
+            image = mode + state
+            attrs = [f'data-view="{image}"', f'src="{data(f"assets/{image}.webp","image/webp")}"']
+            if mode in ('outside', 'garden'):
+                attrs.append(f'data-tall="{data(f"assets/{image}-tall.webp","image/webp")}"')
+            if image != 'outside':
+                attrs.append('hidden')
+            label = alt + (', shutters closed' if state else '')
+            images.append('<img ' + ' '.join(attrs) + f' alt="{label}">')
+    return '\n'.join(images)
+
+assets = {
+    'css': read('src/styles.css') + '\n' + read('src/ground.css'),
+    'electrics': electrical_drawing(),
+    'ground-study': read('src/ground.html'),
+    'icons': read('src/icons.svg'),
+    'js': '\n'.join(read(path).replace('export function ', 'function ') for path in [
+        'assets/vendor/three.min.js','src/plants.js','src/house.js','src/viewer.js','src/app.js','src/ground.js']),
+    'licenses': ('Illustrative environment and lawn adapted from Meadow 2 by Sergej Majboroda, '
+                 'Poly Haven, CC0. https://polyhaven.com/a/meadow_2\n') +
+                '\n'.join(read(f'assets/vendor/{name}-LICENSE.txt') for name in ['Inter','Three']),
+    'brief': data('REQUIREMENTS.md','text/markdown'),
+    'sketches': ''.join(f'<button class="sketch" data-enlarge="{i}"><img alt="{label}" src="{data(f"assets/sketches/{name}.webp","image/webp")}"><strong>{label}</strong><span>{caption}</span></button>'
+                        for i,(name,label,caption) in enumerate(sketches)),
+    'preview-images': previews(),
+    **{f'view-{v}':data(f'assets/{v}.webp','image/webp') for v in ['meadow','turf']},
+    **{key:read('assets/'+key+'.svg') for key in ['plan','threshold','section','site','services','supply','cable-section','shutter','kitchen','loads']},
+    **{f'font-{s}':data(f'assets/vendor/inter-{s}-wght-normal.woff2','font/woff2') for s in ['latin','latin-ext']},
+    **chapters
+}
+page = read('src/index.html')
+page = page.replace('{{css}}', assets['css'])
+page = re.sub(r'\{\{([^{}]+)\}\}',lambda m:assets[m[1]],page)
+page = re.sub(r'\[icon:([a-z-]+)\]',lambda m:icon(m[1]),page)
+file = ROOT / 'index.html'
+file.write_text(page, encoding="utf-8")
+print(f"Built {file.name} with {len(chapters)} chapters and {len(sketches)} references ({file.stat().st_size/1e6:.2f} MB)")

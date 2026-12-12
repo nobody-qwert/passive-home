@@ -1,0 +1,185 @@
+<g xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="electrical" class="fp-type" pointer-events="none">
+  <title>Electrical concept · Fixture locations and service paths</title>
+  <desc>Proposed points only. Dashed blue routes run in the ceiling service void. Solid blue routes follow room-side linings and the west bed headboard. Dashed ochre routes serve lighting. Route crossings are not electrical joints. Keep the central heater clear and verify all wet zones.</desc>
+  <defs>
+    <style>
+      .el-wall,.el-above,.el-branch {fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+      .el-wall {stroke:#266995}
+      .el-above {stroke:#266995;stroke-dasharray:13 8}
+      .el-branch {stroke:#b06117;stroke-dasharray:5 6}
+      .el-letter {font-family:Arial,sans-serif;font-weight:bold;font-size:19px;text-anchor:middle;fill:white}
+      .el-note {font-size:17px;font-weight:600;letter-spacing:1px;fill:#415447;paint-order:stroke;stroke-width:6;stroke:#fbfaf6;stroke-linejoin:round;text-anchor:middle}
+    </style>
+    <g id="el-outlet">
+      <circle r="15" fill="#fbfaf6" stroke="#1b5b89" stroke-width="3.6"/>
+      <path d="M-4.5-5V5M4.5-5V5" fill="none" stroke="#1b5b89" stroke-width="3.8" stroke-linecap="round"/>
+    </g>
+    <g id="el-equipment">
+      <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#215a7e" stroke="#fbfaf6" stroke-width="2"/>
+      <text class="el-letter" y="6.5">E</text>
+    </g>
+    <g id="el-switch">
+      <rect x="-15" y="-15" width="30" height="30" rx="6" fill="#ad5319" stroke="#fff9ee" stroke-width="2"/>
+      <text class="el-letter" y="6.5">S</text>
+    </g>
+    <g id="el-lamp">
+      <circle r="19.5" fill="#fffdf3"/>
+      <circle r="16.5" fill="#ffe2a1" stroke="#a05519" stroke-width="3.5"/>
+      <path d="M-11-11L11 11M-11 11L11-11" fill="none" stroke="#a05519" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g id="el-board">
+      <rect x="-24" y="-16" width="48" height="32" rx="4" fill="#263e37" stroke="#fbfaf6" stroke-width="2"/>
+      <text class="el-letter" y="6.5">DB</text>
+    </g>
+  </defs>
+
+  <g id="el-routes">
+    <!-- The hall serves as the common ceiling path. Cross doorways above the lintels. -->
+    <path class="el-above" d="M491 523V404H90M491 404H1350M265 404V213H69M265 213H581V110H831M490 523V591H590M641 404V513M1065 404V219H1044"/>
+    <path class="el-wall" d="M69 83V266M265 269V248M265 146V62H322M449 62V104M581 213V160M68 417H90V349H196M68 599V644M434 444V461H326M641 513V582M953 404V473M1012 404V433M1012 611V649M1350 404V433M1350 593V645"/>
+    <path class="el-above" d="M449 213V104M265 248V146M434 404V444M68 417V599M953 473V651M1012 433V611M1350 433V593"/>
+    <!-- Drawings indicate service paths rather than circuit topology. -->
+    <path class="el-branch" d="M490 523H547V649H491M547 523V365H557M547 439H490V449M547 439H613V463M547 365H785V531M547 365H927M547 365H427V347H243V525H203M243 461H287"/>
+    <path class="el-branch" d="M557 365V224H453V178H321V145M453 178H581M453 178V298M321 178H134V182M215 178V133M581 178V139H741V64H678"/>
+    <path class="el-branch" d="M927 365H1167V611H1049M1167 390H1013M1167 433H1049M927 365V288H959M927 302H1116V128H1070M1116 128H1272V114M1206 128V68"/>
+    <path class="el-branch" d="M581 178V149H478V-37M678 64H640V-37M491 649H488V765H625"/>
+  </g>
+
+  <g class="el-note" id="el-names">
+    <text x="148" y="237">Pantry</text>
+    <text x="380" y="265">Kitchen</text>
+    <text x="741" y="180">Heater room</text>
+    <text x="1015" y="160">Bathroom</text>
+    <text x="1326" y="167">WC</text>
+    <text x="762" y="267" style="stroke:#e6c6a8">Mass heater</text>
+    <text x="228" y="586">Bedroom 1</text>
+    <text x="547" y="626">Entry</text>
+    <text x="784" y="597">Living</text>
+    <text x="1246" y="572">Bedroom 2</text>
+  </g>
+  <g id="el-outlets">
+    <g><title>Entry · Main distribution board on the west wall</title><use xlink:href="#el-board" x="490" y="523"/></g>
+    <g><title>Pantry · Chest freezer, service and provisional fridge point</title>
+      <use xlink:href="#el-outlet" x="69" y="83"/>
+      <use xlink:href="#el-outlet" x="69" y="208"/>
+      <use xlink:href="#el-outlet" x="69" y="266"/>
+      <text class="el-note" x="140" y="89" style="fill:#215a7e">Freezer</text>
+      <text class="el-note" x="140" y="289" style="fill:#215a7e">Fridge</text>
+    </g>
+    <g><title>Kitchen · Counter return, dining and east wall. Separate equipment locations for hob, oven and front-loading washer</title>
+      <use xlink:href="#el-outlet" x="265" y="269"/>
+      <use xlink:href="#el-outlet" x="265" y="134"/>
+      <use xlink:href="#el-outlet" x="581" y="213"/>
+      <use xlink:href="#el-equipment" x="279" y="62"/>
+      <use xlink:href="#el-equipment" x="322" y="62"/>
+      <use xlink:href="#el-equipment" x="449" y="62"/>
+      <text class="el-note" x="300" y="103" style="fill:#215a7e">Hob / oven</text>
+      <text class="el-note" x="449" y="103" style="fill:#215a7e">Washer</text>
+    </g>
+    <g><title>Heater room · Dry inverter bay and fixed pump equipment only</title>
+      <text class="el-note" transform="translate(639 162) rotate(-90)" style="fill:#215a7e">PV</text>
+      <text class="el-note" transform="translate(831 162) rotate(-90)" style="fill:#215a7e">Pump</text>
+      <use xlink:href="#el-equipment" x="639" y="110"/>
+      <use xlink:href="#el-equipment" x="831" y="110"/>
+    </g>
+    <g><title>Bathroom · Cylinder connection reserved for specialist design</title>
+      <text class="el-note" x="1044" y="191" style="fill:#215a7e">DHW</text>
+      <use xlink:href="#el-equipment" x="1044" y="219"/>
+    </g>
+    <g><title>Bedroom 1 · Desk, west wall and headboard</title>
+      <use xlink:href="#el-outlet" x="114" y="349"/>
+      <use xlink:href="#el-outlet" x="196" y="349"/>
+      <use xlink:href="#el-outlet" x="68" y="417"/>
+      <use xlink:href="#el-outlet" x="68" y="644"/>
+      <use xlink:href="#el-outlet" x="326" y="461"/>
+    </g>
+    <g><title>Entry · Cleaning socket between open door leaves</title>
+      <use xlink:href="#el-outlet" x="590" y="591"/>
+    </g>
+    <g><title>Living room · Media cabinet and sofa ends</title>
+      <text class="el-note" x="676" y="551" style="fill:#215a7e">TV</text>
+      <use xlink:href="#el-outlet" x="641" y="513"/>
+      <use xlink:href="#el-outlet" x="641" y="582"/>
+      <use xlink:href="#el-outlet" x="953" y="473"/>
+      <use xlink:href="#el-outlet" x="953" y="651"/>
+    </g>
+    <g><title>Bedroom 2 · Two bedside points and both ends of the east wall</title>
+      <use xlink:href="#el-outlet" x="1012" y="433"/>
+      <use xlink:href="#el-outlet" x="1012" y="649"/>
+      <use xlink:href="#el-outlet" x="1350" y="404"/>
+      <use xlink:href="#el-outlet" x="1350" y="645"/>
+    </g>
+  </g>
+
+  <g id="el-lights">
+    <g><title>Pantry · Door switch</title>
+      <use xlink:href="#el-lamp" x="134" y="182"/>
+      <use xlink:href="#el-switch" x="215" y="133"/>
+    </g>
+    <g><title>Kitchen · General and counter lighting, controls at both doors</title>
+      <use xlink:href="#el-lamp" x="453" y="178"/>
+      <use xlink:href="#el-lamp" x="321" y="145"/>
+      <use xlink:href="#el-switch" x="581" y="160"/>
+      <use xlink:href="#el-switch" x="453" y="298"/>
+    </g>
+    <g><title>Heater room · Clear loading aisle, switch at north door</title>
+      <use xlink:href="#el-lamp" x="741" y="139"/>
+      <use xlink:href="#el-switch" x="678" y="64"/>
+    </g>
+    <g><title>Bathroom and WC · Bathroom control in dry hall</title>
+      <use xlink:href="#el-lamp" x="1070" y="128"/>
+      <use xlink:href="#el-lamp" x="1272" y="114"/>
+      <use xlink:href="#el-switch" x="959" y="288"/>
+      <use xlink:href="#el-switch" x="1206" y="68"/>
+    </g>
+    <g><title>Bedroom 1 · Entry and bedside controls</title>
+      <use xlink:href="#el-lamp" x="203" y="525"/>
+      <use xlink:href="#el-switch" x="427" y="347"/>
+      <use xlink:href="#el-switch" x="287" y="461"/>
+    </g>
+    <g><title>Living and hall · Wall control near the media side</title>
+      <use xlink:href="#el-lamp" x="785" y="531"/>
+      <use xlink:href="#el-lamp" x="557" y="365"/>
+      <use xlink:href="#el-switch" x="613" y="463"/>
+    </g>
+    <g><title>Bedroom 2 · Door and both bedside controls</title>
+      <use xlink:href="#el-lamp" x="1167" y="519"/>
+      <use xlink:href="#el-switch" x="1013" y="390"/>
+      <use xlink:href="#el-switch" x="1049" y="433"/>
+      <use xlink:href="#el-switch" x="1049" y="611"/>
+    </g>
+    <g><title>Entry · Controls by front door and inside the hall</title>
+      <use xlink:href="#el-lamp" x="547" y="569"/>
+      <use xlink:href="#el-switch" x="491" y="649"/>
+      <use xlink:href="#el-switch" x="490" y="449"/>
+    </g>
+    <g><title>Outdoor approach lights · Two at the entrance and one at each garden exit</title>
+      <use xlink:href="#el-lamp" x="478" y="-37"/>
+      <use xlink:href="#el-lamp" x="640" y="-37"/>
+      <use xlink:href="#el-lamp" x="488" y="765"/>
+      <use xlink:href="#el-lamp" x="625" y="765"/>
+    </g>
+  </g>
+  <g id="el-key" fill="#33493e" font-size="21" text-anchor="start">
+    <g transform="translate(30 -120)">
+      <path d="M0 0H82" class="el-wall"/>
+      <text x="100" y="7">Wall lining or headboard</text>
+      <path d="M470 0H552" class="el-above"/>
+      <text x="570" y="7">Ceiling service void</text>
+      <path d="M904 0H986" class="el-branch"/>
+      <text x="1004" y="7">Ceiling lighting branch</text>
+    </g>
+    <g transform="translate(30 825)">
+      <use xlink:href="#el-outlet"/>
+      <text x="31" y="7">Socket position</text>
+      <use xlink:href="#el-equipment" x="257"/>
+      <text x="288" y="7">Fixed equipment</text>
+      <use xlink:href="#el-board" x="539"/>
+      <text x="581" y="7">Distribution board</text>
+      <use xlink:href="#el-switch" x="861"/>
+      <text x="892" y="7">Switch station</text>
+      <use xlink:href="#el-lamp" x="1127"/>
+      <text x="1158" y="7">Light point</text>
+    </g>
+  </g>
+</g>

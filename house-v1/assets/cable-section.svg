@@ -1,0 +1,59 @@
+<svg viewBox="0 0 990 454" xmlns="http://www.w3.org/2000/svg" aria-labelledby="dr-title dr-desc" role="img">
+  <title id="dr-title">Wall elevation and service lining for sockets and lighting</title>
+  <desc id="dr-desc">Cable paths in the warm ceiling void turn down vertically to each point. Switch centres are proposed at 1.05 metres and general dry room outlet centres at 0.30 metres above finished floor. The service lining sits in front of continuous airtight plaster.</desc>
+  <defs>
+    <pattern id="dr-mineral" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e2e8d2"/><path d="M-1 1L11 13M11-1L13 1" stroke="#a9ba8b" stroke-width="1"/></pattern>
+    <pattern id="dr-block" width="34" height="23" patternUnits="userSpaceOnUse"><rect width="34" height="23" fill="#eee7d7"/><path d="M0 0H34V23H0V0M14 5L18 9M6 17L9 14M25 14L27 17" stroke="#cabda8" stroke-width="1" fill="none"/></pattern>
+  </defs>
+  <g font-family="Inter,Arial,sans-serif" fill="#2c4035" font-size="16">
+    <g fill="#56695e" font-size="14" font-weight="650" letter-spacing="1.25">
+      <text x="25" y="34">DRY ROOM · WALL ELEVATION</text>
+      <text x="553" y="34">EXTERIOR WALL · ENLARGED SECTION</text>
+    </g>
+    <path d="M529 22V432" stroke="#d3d9d2"/>
+    <rect x="28" y="61" width="475" height="303" fill="#f3efe6" stroke="#b3b8ad"/>
+    <path d="M28 61H503V95H28Z" fill="#e3e7e0"/>
+    <path d="M28 61H503" stroke="#248665" stroke-width="4"/>
+    <path d="M28 95H503" stroke="#7d8378" stroke-width="3"/>
+    <path d="M32 73H255Q263 73 263 82V255M263 73H464V100" fill="none" stroke="#b06117" stroke-width="3.5" stroke-dasharray="6 4"/>
+    <path d="M32 85H421Q428 85 428 92V333" stroke="#266995" stroke-width="3.5" stroke-dasharray="11 5" fill="none"/>
+    <path d="M428 96V333" stroke="#266995" stroke-width="3.5"/>
+    <rect x="72" y="143" width="101" height="221" fill="#c6a889" stroke="#7e6a51" stroke-width="2"/>
+    <path d="M151 258H163" stroke="#483a2d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M28 365H503" stroke="#575b51" stroke-width="5"/>
+    <rect x="248" y="240" width="30" height="30" rx="6" fill="#ad5319"/>
+    <text x="263" y="261" text-anchor="middle" fill="#fff" font-weight="600">S</text>
+    <circle cx="428" cy="333" r="13" fill="#fff" stroke="#266995" stroke-width="3"/>
+    <path d="M424 328V338M432 328V338" stroke="#266995" stroke-width="3"/>
+    <path d="M454 96h20v7h-20Z" fill="#414b43"/><path d="M457 104h14v4h-14Z" fill="#deba6e"/>
+    <path d="M245 255H195M206 251V367M200 259L212 251M200 368L212 360M372 333H409M380 331V366M374 337L386 329M374 368L386 360" stroke="#60766a" stroke-width="1.5" fill="none"/>
+    <text x="220" y="316" font-weight="600">1.05 m</text>
+    <text x="365" y="354" text-anchor="end" font-weight="600">0.30 m</text>
+    <text x="46" y="119">Ceiling service void</text>
+    <text x="344" y="151" text-anchor="middle">Vertical drops</text>
+    <path d="M285 161H267M405 161H422" stroke="#57685f" stroke-width="1.5"/>
+    <text x="28" y="397">Suggested centres above finished floor.</text>
+    <text x="28" y="422">Check reach, furniture and the door swing.</text>
+    <rect x="552" y="160" width="412" height="208" fill="#f6f3eb" stroke="#b9c3b4"/>
+    <rect x="552" y="160" width="97" height="208" fill="url(#dr-mineral)" stroke="#afbb9b"/>
+    <rect x="649" y="160" width="106" height="208" fill="url(#dr-block)" stroke="#bba88f"/>
+    <path d="M755 160V368" stroke="#248665" stroke-width="6"/>
+    <rect x="758" y="160" width="89" height="208" fill="#e3e7e0"/>
+    <rect x="847" y="160" width="16" height="208" fill="#ccc5b7" stroke="#9e9b91"/>
+    <path d="M794 159V298H819" stroke="#266995" stroke-width="7" fill="none"/>
+    <rect x="801" y="266" width="67" height="63" rx="3" fill="#d4e4ee" stroke="#266995" stroke-width="3"/>
+    <rect x="864" y="256" width="8" height="82" rx="3" fill="#fff" stroke="#596c60" stroke-width="2"/>
+    <path d="M565 82H755V147" fill="none" stroke="#248665" stroke-width="2"/>
+    <text x="565" y="73" fill="#21624b" font-weight="600">Airtight plaster</text>
+    <path d="M784 147V123H946" stroke="#718378" stroke-width="1.5" fill="none"/>
+    <text x="786" y="113">Removable lining</text>
+    <text x="894" y="303">Socket</text>
+    <text x="910" y="188" text-anchor="middle" font-size="14" fill="#62766a">INSIDE</text>
+    <g font-size="15" font-weight="600" text-anchor="middle">
+      <text x="601" y="252">Exterior</text><text x="601" y="273">insulation</text>
+      <text x="702" y="263">BCA</text>
+    </g>
+    <text x="553" y="397">Keep the box and conduit inside the lining.</text>
+    <text x="553" y="422">Allow space for fittings and future access.</text>
+  </g>
+</svg>

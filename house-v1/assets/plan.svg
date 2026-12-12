@@ -1,0 +1,477 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-147 -166 1714 1074" width="1714" height="1074" role="img" aria-labelledby="fp-title fp-desc">
+  <title id="fp-title">Mureș passive home · Ground floor proposal</title>
+  <desc id="fp-desc">North up. Two bedrooms flank the south-facing living room and entrance. The kitchen and utility room have separate garden exits. A kitchen door leads into the northwest pantry and its chest freezer. The utility has two provisional 0.60 m side bays for dry photovoltaic equipment to the west and pumps to the east. A central mass heater opens for loading on the utility side only. Dimensions in metres, reconstructed from the owner's floor plan.</desc>
+  <style>
+    .fp-ink { stroke:#293731; stroke-width:1.55; stroke-linejoin:round; stroke-linecap:round }
+    .fp-light { stroke:#747b6e; stroke-width:1.15; stroke-linejoin:round; stroke-linecap:round }
+    .fp-frame { stroke:#334b43; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round }
+    .fp-arc { fill:none; stroke:#818a80; stroke-width:1.2; stroke-dasharray:4 3 }
+    .fp-type { font-family:Inter,Arial,sans-serif; text-anchor:middle; font-variant-numeric:tabular-nums }
+    .fp-room { fill:#20372f; font-size:22px; font-weight:600; letter-spacing:-.3px }
+    .fp-area { fill:#496150; font-size:20px; font-weight:400 }
+    .fp-dim { fill:#425348; font-size:18px; font-weight:500; paint-order:stroke; stroke:#fbfaf6; stroke-width:5; stroke-linejoin:round }
+    .fp-ticks { fill:none; stroke:#616f64; stroke-width:1.15 }
+    .fp-ext { fill:none; stroke:#a0a89f; stroke-width:1 }
+    .fp-overall { font-size:21px; font-weight:600; fill:#263d33 }
+    .fp-note { font-size:16px; font-weight:600; letter-spacing:2px; fill:#4e6256 }
+    .fp-meas { font-size:17px; fill:#526658; font-weight:400 }
+    #rooms [data-room]:is(:focus-visible,.selected,.active,[aria-selected="true"]) { fill:#c9decb }
+  </style>
+  <defs>
+    <pattern id="fp-tile" width="60" height="60" x="50" y="20" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#afa999" opacity=".27" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="fp-smalltile" width="30" height="30" x="50" y="20" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#94a7a0" opacity=".26" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="fp-wood" width="150" height="38" patternUnits="userSpaceOnUse">
+      <path d="M0 0H150M0 19H150M32 0V19M105 19V38" fill="none" stroke="#c1b09b" opacity=".58" stroke-width="1"/>
+    </pattern>
+    <pattern id="fp-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#809184"/>
+      <path d="M0 0V8" fill="none" stroke="#c1cdc0" stroke-width="2"/>
+    </pattern>
+    <pattern id="fp-rug" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#ded4bf"/>
+      <path d="M0 0V8M4 0V8" fill="none" stroke="#eee6d4" stroke-width="2.1"/>
+    </pattern>
+    <g id="fp-tick">
+      <path d="M-5 6L5 -6" fill="none" stroke="#48594e" stroke-width="1.65"/>
+    </g>
+    <!-- Small and large opening symbols, centred within the wall thickness -->
+    <g id="fp-small-window" class="fp-frame" fill="#f3f6f1">
+      <rect width="112" height="50"/>
+      <path d="M0 28H112M0 37H112" stroke="#abb8ad" stroke-width="1.2"/>
+      <path d="M0 13H112V24H0Z" fill="#d0dfdc"/>
+      <path d="M0 18.5H112" stroke="#557b77" stroke-width="1.4"/>
+      <path d="M0 11H7V26H0ZM105 11H112V26H105Z" fill="#62766b"/>
+      <path d="M-5 -3H117" stroke="#347957" stroke-width="5.5"/>
+    </g>
+    <g id="fp-south-window" class="fp-frame" fill="#f6f7f2">
+      <rect width="250" height="50"/>
+      <path d="M0 14H250M0 23H250" stroke="#abb8ad" stroke-width="1.2"/>
+      <path d="M0 26H250V37H0Z" fill="#d0dfdc"/>
+      <path d="M0 31.5H250" stroke="#557b77" stroke-width="1.4"/>
+      <path d="M0 24H7V39H0ZM243 24H250V39H243ZM80 24H87V39H80ZM163 24H170V39H163Z" fill="#62766b"/>
+    </g>
+    <g id="fp-plant">
+      <circle r="20" fill="#bc9f82" stroke="#886e57" stroke-width="1.4"/>
+      <circle r="16" fill="#6a7250"/>
+      <g fill="#889a75" stroke="#53684b" stroke-width="1.15">
+        <path d="M1 0Q-25 5-30-14Q-9-21 1 0Z"/>
+        <path d="M0 1Q-14-19-6-32Q11-24 0 1Z" fill="#a0b38a"/>
+        <path d="M0 1Q3-19 26-21Q29-3 0 1Z" fill="#769066"/>
+        <path d="M0 1Q19-10 33 11Q10 19 0 1Z" fill="#a0b38a"/>
+        <path d="M0 0Q21 5 13 30Q-3 25 0 0Z"/>
+        <path d="M1-1Q6 17-17 27Q-22 8 1-1Z" fill="#789360"/>
+        <path d="M0 1Q-15 17-30 6Q-25-10 0 1Z" fill="#a2b18c"/>
+        <path d="M0 0L-21-9M0 0L-4-22M0 0L16-13M0 0L23 7M0 0L10 19M0 0L-12 17M0 0L-19 4"/>
+      </g>
+    </g>
+    <g id="fp-burner" fill="none" stroke="#58685f" stroke-width="1.5">
+      <circle r="8"/><circle r="5"/>
+    </g>
+    <g id="fp-seat" class="fp-light">
+      <rect width="44" height="46" rx="8" fill="#e1ceb2"/>
+      <rect x="3" y="3" width="37" height="40" rx="7" fill="#f1e7d5"/>
+      <rect x="-2" y="2" width="6" height="42" rx="3" fill="#ccb190"/>
+    </g>
+    <g id="fp-pillow" class="fp-light" fill="#fffdf7">
+      <path d="M1 2Q24 6 42 1Q38 30 43 63Q22 59 0 64Q5 34 1 2Z"/>
+      <path d="M7 7L11 12M37 9L34 16M5 57L11 52" stroke="#d4cbb6" fill="none"/>
+    </g>
+    <g id="fp-nightstand" class="fp-light">
+      <rect width="45" height="45" rx="2" fill="#e1cfb1"/>
+      <path d="M40 1V44" fill="none"/>
+      <circle cx="21" cy="22.5" r="13" fill="#f7f2dc"/>
+      <circle cx="21" cy="22.5" r="4" fill="none"/>
+    </g>
+    <g id="fp-scat" class="fp-light">
+      <path d="M0 0Q18 4 35 0Q32 17 35 36Q16 32 0 36Q3 18 0 0Z" fill="#e8e2cf"/>
+      <path d="M5 6L11 13M30 31L24 25" stroke="#aca693"/>
+    </g>
+  </defs>
+
+  <!-- 100 drawing units = 1 m. X runs east, Y south from the north-west corner. -->
+  <rect x="0" y="0" width="1420" height="730" fill="#f9f7ef"/>
+  <g id="rooms">
+    <g id="room-pantry" data-room="pantry" data-name="Cămară cu congelator" data-area="4.88" fill="#f2f1e8"><rect x="50" y="50" width="184" height="265"/></g>
+    <g id="room-kitchen" data-room="kitchen" data-name="Kitchen" data-area="9.98" fill="#f6f4eb"><path d="M248 50H600V213H660V315H248Z"/></g>
+    <g id="room-utility" data-room="utility" data-name="Heater room" data-area="3.76" fill="#efeee6"><rect x="612" y="50" width="254" height="149"/></g>
+    <g id="room-heater" data-room="heater" data-name="Mass heater" data-area="1.77" fill="#e6c6a8"><rect x="674" y="213" width="176" height="101"/></g>
+    <g id="room-bath" data-room="bath" data-name="Bathroom" data-area="5.63" fill="#eaf0eb"><path d="M880 50H1172V196H1084V259H864V213H880Z"/></g>
+    <g id="room-wc" data-room="wc" data-name="WC" data-area="2.69" fill="#eaf0eb"><rect x="1186" y="50" width="184" height="146"/></g>
+    <g id="room-wardrobe" data-room="wardrobe" data-name="Wardrobe" data-area="2.20" fill="#eee7d9"><path d="M1098 210H1370V357H1331V265H1098Z"/></g>
+    <g id="room-west" data-room="west" data-name="Bedroom 1" data-area="14.12" fill="#f6f0e5"><rect x="50" y="329" width="403" height="351"/></g>
+    <g id="room-entry" data-room="entry" data-name="Entry" data-area="2.93" fill="#f2f1e8"><rect x="467" y="471" width="141" height="209"/></g>
+    <g id="room-living" data-room="living" data-name="Living &amp; hall" data-area="15.05" fill="#f1efe6"><path d="M467 329H864V273H977V680H622V457H467Z"/></g>
+    <g id="room-east" data-room="east" data-name="Bedroom 2" data-area="14.81" fill="#f6f0e5"><path d="M991 273H1323V365H1370V680H991Z"/></g>
+  </g>
+  <g pointer-events="none">
+    <path d="M50 50H866V199H660V315H50ZM467 329H864V273H977V680H467Z" fill="url(#fp-tile)"/>
+    <path d="M880 50H1370V196H1084V259H864V213H880Z" fill="url(#fp-smalltile)"/>
+    <path d="M50 329H453V680H50ZM991 273H1323V365H1370V680H991Z" fill="url(#fp-tile)"/>
+    <path d="M1098 210H1370V357H1331V265H1098Z" fill="url(#fp-wood)"/>
+  </g>
+
+  <g id="fp-walls" class="fp-ink" fill="#3c4842" pointer-events="none">
+    <path fill-rule="evenodd" d="M0 0H1420V730H0ZM50 50V680H1370V50Z"/>
+    <path fill-rule="evenodd" d="M0 0H1420V730H0ZM10 10V720H1410V10Z" fill="url(#fp-hatch)"/>
+    <path d="M234 50H248V150H234ZM234 244H248V315H234ZM600 50H612V199H866V50H880V213H864V259H876V273H864V329H598V315H660V213H600ZM674 213V314H850V213Z" fill-rule="evenodd"/>
+    <path d="M50 315H475V329H467V340H453V329H50ZM453 434H467V457H511V471H467V680H453ZM598 457H622V680H608V471H598Z"/>
+    <path d="M1172 50H1186V84H1172ZM1172 178H1186V196H1370V210H1098V273H991V281H977V273H970V259H1084V196H1172ZM977 375H991V680H977Z"/>
+    <path d="M1098 265H1331V357H1370V365H1323V273H1098Z" fill="#829084" stroke-width="1.1"/>
+    <path d="M1103 265H1178M1181 273H1254M1257 265H1323M1331 277V352" stroke="#fbfaf6" stroke-width="3.3"/>
+  </g>
+  <g id="fp-openings" pointer-events="none">
+    <use xlink:href="#fp-small-window" x="348"/>
+    <use xlink:href="#fp-small-window" x="1052"/>
+    <use xlink:href="#fp-small-window" transform="translate(0 567) rotate(-90)"/>
+    <use xlink:href="#fp-small-window" transform="translate(1420 455) rotate(90)"/>
+    <g class="fp-frame" transform="translate(1420 88) rotate(90)">
+      <title>High east WC window · 0.60 × 0.55 m, sill 1.70 m, inward tilt with privacy glass and insulated shutter</title>
+      <rect width="60" height="50" fill="#f3f6f1"/>
+      <path d="M0 13H60V24H0Z" fill="#d0dfdc"/>
+      <path d="M0 18.5H60M0 28H60M0 37H60" stroke="#70948a" stroke-width="1.25"/>
+      <path d="M0 11H7V26H0ZM53 11H60V26H53Z" fill="#62766b"/>
+      <path d="M-5 -3H65" stroke="#347957" stroke-width="5.5"/>
+    </g>
+    <use xlink:href="#fp-south-window" x="118" y="680"/>
+    <use xlink:href="#fp-south-window" x="661" y="680"/>
+    <use xlink:href="#fp-south-window" x="1053" y="680"/>
+    <!-- Pantry access is exclusively through the kitchen. -->
+    <path d="M241 150A94 94 0 0 0 147 244" class="fp-arc"/>
+    <path d="M147 238H241V244H147Z" class="fp-ink" fill="#e7d6bb"/>
+    <!-- Front entrance and two independent north garden doors -->
+    <path d="M493 0H587V50H493ZM693 0H787V50H693ZM513 680H600V730H513Z" fill="#f8f6ef" stroke="#afb7a8" stroke-width="1.2"/>
+    <path d="M493 0V50M587 0V50M693 0V50M787 0V50M513 680V730M600 680V730" stroke="#25342d" stroke-width="2.35"/>
+    <path d="M493 31H587M693 15H787M513 686H600" stroke="#62766b" stroke-width="1.4"/>
+    <path d="M493 31A94 94 0 0 0 587 125M693 15A94 94 0 0 1 787-79M513 686A87 87 0 0 1 600 599" class="fp-arc"/>
+    <path d="M581 31H587V125H581ZM781 15H787V-79H781ZM594 686H600V599H594Z" fill="#c6a479" class="fp-ink"/>
+    <!-- Internal hinged and sliding doors -->
+    <path d="M459 340A94 94 0 0 0 365 434M511 465A87 87 0 0 0 598 552M983 375A94 94 0 0 0 1077 281M876 265A94 94 0 0 1 970 171M1178 84A94 94 0 0 1 1272 178" class="fp-arc"/>
+    <path d="M365 428H459V434H365ZM592 465H598V552H592ZM983 281H1077V287H983ZM964 171H970V265H964ZM1178 172H1272V178H1178Z" class="fp-ink" fill="#e7d6bb"/>
+    <path d="M475 317H538V322H475ZM535 322H598V327H535Z" fill="#f7f4e9" class="fp-frame"/>
+    <!-- The only loading hatch is in the north face. -->
+    <path d="M719 198H779V213H719Z" fill="#a86440" class="fp-ink"/>
+    <path d="M717 198H781M760 193H774" stroke="#3b3027" stroke-width="4" stroke-linecap="round"/>
+    <path d="M684 223H840V304H684Z" fill="none" stroke="#bc8963" stroke-width="1.4"/>
+    <path d="M660 315H864V329H660Z" fill="#af724e" stroke="#583f2c" stroke-width="1.7"/>
+    <path d="M690 315V329M726 315V329M762 315V329M798 315V329M834 315V329" stroke="#885635" stroke-width="1.25"/>
+  </g>
+  <g id="furniture" pointer-events="none">
+    <g class="fp-light">
+      <!-- Chest freezer, 1.20 × 0.65 m, and pantry shelving -->
+      <g>
+        <title>Chest freezer, 1.20 × 0.65 m</title>
+        <rect x="82" y="53" width="120" height="65" rx="4" fill="#dee7e5"/>
+        <rect x="87" y="58" width="110" height="55" rx="2" fill="#f8faf8"/>
+        <path d="M130 114H154V118H130Z" fill="#7a938a"/>
+        <g transform="translate(142 85)" stroke="#759995" stroke-width="1.8" fill="none">
+          <path id="fp-ice" d="M0 -16V16M-5 -12L0 -7L5 -12M-5 12L0 7L5 12"/>
+          <use xlink:href="#fp-ice" transform="rotate(60)"/>
+          <use xlink:href="#fp-ice" transform="rotate(-60)"/>
+        </g>
+      </g>
+      <path d="M52 277H232V313H52Z" fill="#e1cfb4"/>
+      <path d="M52 282H232M112 282V313M172 282V313" fill="none"/>
+      <!-- Reserve the two side bays. The central 1.34 m remains clear. -->
+      <g class="fp-type" font-size="16" font-weight="600">
+        <title>Provisional dry bay for the PV inverter, subject to approval</title>
+        <rect x="616" y="85" width="52" height="109" rx="3" fill="#dbe6d6" stroke-dasharray="4 3"/>
+        <text transform="translate(648 139.5) rotate(-90)" stroke="none" fill="#395540">Inverter*</text>
+      </g>
+      <g class="fp-type" font-size="17" font-weight="600">
+        <title>Wet bay for well pressure equipment, WC pump station and heating circulator</title>
+        <rect x="810" y="85" width="52" height="109" rx="3" fill="#d9e8e8" stroke-dasharray="4 3"/>
+        <text transform="translate(842 139.5) rotate(-90)" stroke="none" fill="#345a5a">Pumps</text>
+      </g>
+      <!-- Kitchen -->
+      <rect x="248" y="50" width="232" height="65" fill="#dfd5c3"/>
+      <path d="M248 110H480M268 110V115M328 110V115M358 110V115M418 50V115" fill="none"/>
+      <rect x="269" y="57" width="58" height="51" rx="3" fill="#b9c3b9"/>
+      <use xlink:href="#fp-burner" x="284" y="71"/>
+      <use xlink:href="#fp-burner" x="284" y="94"/>
+      <use xlink:href="#fp-burner" x="312" y="71"/>
+      <use xlink:href="#fp-burner" x="312" y="94"/>
+      <rect x="364" y="62" width="48" height="42" rx="4" fill="#f3f5ef"/>
+      <rect x="368" y="66" width="40" height="34" rx="4" fill="#d0dcd5"/>
+      <circle cx="388" cy="79" r="3" fill="none"/>
+      <rect x="386" y="55" width="4" height="19" rx="2" fill="#fbfaf6"/>
+      <use xlink:href="#fp-plant" transform="translate(449 78) scale(.42)"/>
+      <g class="fp-type" font-size="16" stroke="none" fill="#305046" font-weight="600">
+        <text x="298" y="134">Hob + oven</text>
+        <text x="449" y="134">Washer</text>
+      </g>
+      <use xlink:href="#fp-seat" x="293" y="243"/>
+      <use xlink:href="#fp-seat" transform="translate(438 289) rotate(180)"/>
+      <rect x="324" y="220" width="83" height="93" rx="4" fill="#d7bb96"/>
+      <path d="M342 221V312M365 221V312M388 221V312" stroke="#c5a981"/>
+      <circle cx="365" cy="265" r="12" fill="#f4ecde" stroke="#8f8067"/>
+      <path d="M358 265Q365 255 371 265Q366 275 358 265" fill="#a5ae7e" stroke="none"/>
+      <!-- Bathroom fittings -->
+      <rect x="882" y="52" width="85" height="85" fill="#e0e9e4"/>
+      <path d="M882 52L967 137M967 52L882 137" stroke="#b3c2b9"/>
+      <rect x="886" y="56" width="77" height="77" rx="6" fill="none"/>
+      <circle cx="924.5" cy="94.5" r="4" fill="#f7faf6"/>
+      <path d="M882 95H902" fill="none" stroke="#828f89" stroke-width="3"/>
+      <circle cx="903" cy="95" r="7" fill="#f9faf7"/>
+      <rect x="974" y="52" width="71" height="48" rx="2" fill="#ded4c1"/>
+      <rect x="979" y="55" width="61" height="42" rx="3" fill="#fbfaf6"/>
+      <ellipse cx="1009.5" cy="76" rx="23" ry="15" fill="#dfe9e5"/>
+      <path d="M1008 54H1011V68H1008Z" fill="#f2f5ef"/>
+      <circle cx="1009.5" cy="79" r="2" fill="#fff"/>
+      <g>
+        <title>Trial 0.80 × 0.80 m hot water cylinder cupboard</title>
+        <rect x="1004" y="179" width="80" height="80" fill="#e1e9e9"/>
+        <circle cx="1044" cy="219" r="32" fill="#f3f8f6" stroke="#638079"/>
+        <text x="1044" y="225" class="fp-type" font-size="16" stroke="none" fill="#315b53">DHW</text>
+      </g>
+      <path d="M1349 102H1322C1294 102 1294 143 1322 143H1349Z" fill="#fafbf8"/>
+      <ellipse cx="1326" cy="122.5" rx="17" ry="14" fill="#e5eee9"/>
+      <rect x="1349" y="99" width="19" height="47" rx="5" fill="#fafbf8"/>
+      <circle cx="1358" cy="123" r="3" fill="#d1dcd3"/>
+      <path d="M1331 265L1370 210M1331 300H1370M1331 325H1370" fill="none" stroke="#baae97"/>
+      <!-- West bedroom -->
+      <rect x="91" y="333" width="138" height="55" rx="3" fill="#e0cba9"/>
+      <use xlink:href="#fp-seat" transform="translate(138 417) rotate(-90)"/>
+      <rect x="120" y="367" width="62" height="18" rx="2" fill="#ece7de"/>
+      <rect x="125" y="344" width="52" height="5" rx="1" fill="#939e97"/>
+      <path d="M142 355H160M151 349V355" fill="none" stroke-width="1.7"/>
+      <use xlink:href="#fp-plant" transform="translate(207 357) scale(.57)"/>
+      <use xlink:href="#fp-nightstand" x="289" y="448"/>
+      <rect x="339" y="449" width="108" height="199" rx="4" fill="#ccbca1"/>
+      <rect x="342" y="453" width="102" height="192" rx="7" fill="#f8f6ec"/>
+      <use xlink:href="#fp-pillow" transform="translate(424 456) rotate(90)"/>
+      <rect x="342" y="510" width="102" height="136" rx="6" fill="#d3d8c6"/>
+      <path d="M343 512H443V533Q410 538 342 533Z" fill="#e3e7d9"/>
+      <path d="M343 598H443V628Q395 625 343 629Z" fill="#9fae96" stroke="#839780"/>
+      <path d="M344 604H443M344 609H443" stroke="#c2cbb7"/>
+      <use xlink:href="#fp-plant" transform="translate(123 605) scale(1.05)"/>
+      <!-- Living room -->
+      <rect x="624" y="465" width="44" height="162" rx="2" fill="#d6c3a6"/>
+      <path d="M628 465V627M663 465V627" fill="none" stroke="#b8a684"/>
+      <rect x="638" y="482" width="7" height="125" fill="#79857b"/>
+      <rect x="697" y="461" width="231" height="166" rx="3" fill="url(#fp-rug)" stroke="#d4c6a9"/>
+      <rect x="729" y="484" width="83" height="117" rx="7" fill="#d1b28e"/>
+      <path d="M734 505H807M734 535H807M734 565H807" stroke="#bf9d73" stroke-width="1"/>
+      <path d="M751 514H777V549H751Z" fill="#9bad93" transform="rotate(-16 764 531)"/>
+      <path d="M755 514V549" transform="rotate(-16 764 531)"/>
+      <circle cx="790" cy="573" r="10" fill="#f8f5e8"/>
+      <circle cx="790" cy="573" r="5" fill="#b8a283"/>
+      <rect x="873" y="442" width="102" height="201" rx="8" fill="#95a98d"/>
+      <rect x="876" y="453" width="74" height="89" rx="8" fill="#b7c8ad"/>
+      <rect x="876" y="543" width="74" height="89" rx="8" fill="#b7c8ad"/>
+      <rect x="949" y="453" width="22" height="179" rx="7" fill="#a9bb9e"/>
+      <use xlink:href="#fp-scat" transform="translate(905 475) rotate(-14)"/>
+      <use xlink:href="#fp-scat" transform="translate(916 578) rotate(14)"/>
+      <use xlink:href="#fp-plant" transform="translate(936 403) scale(.93)"/>
+      <!-- East bedroom -->
+      <use xlink:href="#fp-nightstand" x="996" y="378"/>
+      <use xlink:href="#fp-nightstand" x="996" y="606"/>
+      <rect x="995" y="427" width="213" height="175" rx="4" fill="#ccbca1"/>
+      <rect x="999" y="430" width="205" height="169" rx="6" fill="#fbfaf6"/>
+      <use xlink:href="#fp-pillow" x="1008" y="441"/>
+      <use xlink:href="#fp-pillow" x="1008" y="522"/>
+      <rect x="1059" y="430" width="146" height="169" rx="6" fill="#d3d8c6"/>
+      <path d="M1062 431H1087Q1083 521 1087 598H1062Q1054 525 1062 431Z" fill="#e4e6d9"/>
+      <path d="M1152 431H1185V598H1151Q1147 525 1152 431Z" fill="#9fae96" stroke="#839780"/>
+      <path d="M1173 431V598M1178 431V598" stroke="#c2cbb7"/>
+      <use xlink:href="#fp-plant" transform="translate(1310 600) rotate(-35) scale(1.08)"/>
+    </g>
+  </g>
+
+  <g id="labels" class="fp-type" pointer-events="none">
+    <g class="fp-room">
+      <text x="116" y="152" font-size="20" paint-order="stroke" stroke="#f2f1e8" stroke-width="4">
+        <tspan x="116">Cămară cu</tspan><tspan x="116" dy="23">congelator</tspan>
+      </text>
+      <text x="504" y="220">Kitchen</text>
+      <text x="739" y="119" font-size="19">Heater room</text>
+      <text x="762" y="258" fill="#633f27">Mass heater</text>
+      <text x="1045" y="137">Bathroom</text>
+      <text x="1226" y="126">WC</text>
+      <text x="1218" y="244" font-size="20">Wardrobe<tspan class="fp-area" dx="12">2.20 m²</tspan></text>
+      <text x="209" y="511">Bedroom 1</text>
+      <text x="532" y="565">Entry</text>
+      <text x="750" y="388">Living &amp; hall</text>
+      <text x="1195" y="349">Bedroom 2</text>
+    </g>
+    <g class="fp-area">
+      <text x="116" y="204" paint-order="stroke" stroke="#f2f1e8" stroke-width="4">4.88 m²</text>
+      <text x="504" y="247">≈ 9.98 m²</text>
+      <text x="739" y="146">≈ 3.76 m²</text>
+      <text x="762" y="285" fill="#815337">1.77 m²</text>
+      <text x="1045" y="164">≈ 5.63 m²</text>
+      <text x="1226" y="153">2.69 m²</text>
+      <text x="209" y="538">14.12 m²</text>
+      <text x="532" y="592">2.93 m²</text>
+      <text x="750" y="415">15.05 m²</text>
+      <text x="1195" y="376">14.81 m²</text>
+    </g>
+  </g>
+
+  <!-- Revised clear dimensions rounded to centimetres. The two equipment bays each transfer approximately 0.60 × 1.485 m to the utility. -->
+  <g id="dimensions" class="fp-type" pointer-events="none">
+    <g transform="translate(0 -112)">
+      <path d="M0 102V-10M348 102V-10M460 102V-10M493 102V-10M587 102V-10M693 102V-10M787 102V-10M1052 102V-10M1164 102V-10M1420 102V-10" class="fp-ext"/>
+      <path d="M-6 0H1426" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="0"/>
+      <use xlink:href="#fp-tick" x="348"/>
+      <use xlink:href="#fp-tick" x="460"/>
+      <use xlink:href="#fp-tick" x="493"/>
+      <use xlink:href="#fp-tick" x="587"/>
+      <use xlink:href="#fp-tick" x="693"/>
+      <use xlink:href="#fp-tick" x="787"/>
+      <use xlink:href="#fp-tick" x="1052"/>
+      <use xlink:href="#fp-tick" x="1164"/>
+      <use xlink:href="#fp-tick" x="1420"/>
+      <text x="174" y="-9" class="fp-dim ">3.48</text>
+      <text x="404" y="-9" class="fp-dim ">1.12</text>
+      <text x="476.5" y="-9" class="fp-dim ">0.33</text>
+      <text x="540" y="-9" class="fp-dim ">0.94</text>
+      <text x="640" y="-9" class="fp-dim ">1.06</text>
+      <text x="740" y="-9" class="fp-dim ">0.94</text>
+      <text x="919.5" y="-9" class="fp-dim ">2.65</text>
+      <text x="1108" y="-9" class="fp-dim ">1.12</text>
+      <text x="1292" y="-9" class="fp-dim ">2.56</text>
+    </g>
+    <g transform="translate(0 786)">
+      <path d="M0 -46V10M118 -46V10M368 -46V10M513 -46V10M600 -46V10M661 -46V10M911 -46V10M1053 -46V10M1303 -46V10M1420 -46V10" class="fp-ext"/>
+      <path d="M-6 0H1426" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="0"/>
+      <use xlink:href="#fp-tick" x="118"/>
+      <use xlink:href="#fp-tick" x="368"/>
+      <use xlink:href="#fp-tick" x="513"/>
+      <use xlink:href="#fp-tick" x="600"/>
+      <use xlink:href="#fp-tick" x="661"/>
+      <use xlink:href="#fp-tick" x="911"/>
+      <use xlink:href="#fp-tick" x="1053"/>
+      <use xlink:href="#fp-tick" x="1303"/>
+      <use xlink:href="#fp-tick" x="1420"/>
+      <text x="59" y="-9" class="fp-dim ">1.18</text>
+      <text x="243" y="-9" class="fp-dim ">2.50</text>
+      <text x="440.5" y="-9" class="fp-dim ">1.45</text>
+      <text x="556.5" y="-9" class="fp-dim ">0.87</text>
+      <text x="630.5" y="-9" class="fp-dim ">0.61</text>
+      <text x="786" y="-9" class="fp-dim ">2.50</text>
+      <text x="982" y="-9" class="fp-dim ">1.42</text>
+      <text x="1178" y="-9" class="fp-dim ">2.50</text>
+      <text x="1361.5" y="-9" class="fp-dim ">1.17</text>
+    </g>
+    <g transform="translate(0 844)">
+      <path d="M0 -42V10M1420 -42V10" class="fp-ext"/>
+      <path d="M-6 0H1426" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="0"/>
+      <use xlink:href="#fp-tick" x="1420"/>
+      <text x="710" y="-9" class="fp-dim fp-overall">14.20 m</text>
+    </g>
+    <g transform="translate(-104 0) rotate(-90)">
+      <path d="M-730 94V-10M-567 94V-10M-455 94V-10M0 94V-10" class="fp-ext"/>
+      <path d="M-736 0H6" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="-730"/>
+      <use xlink:href="#fp-tick" x="-567"/>
+      <use xlink:href="#fp-tick" x="-455"/>
+      <use xlink:href="#fp-tick" x="0"/>
+      <text x="-648.5" y="-9" class="fp-dim ">1.63</text>
+      <text x="-511" y="-9" class="fp-dim ">1.12</text>
+      <text x="-227.5" y="-9" class="fp-dim">4.55</text>
+    </g>
+    <g transform="translate(1531 0) rotate(-90)">
+      <path d="M-730 -36V10M0 -36V10" class="fp-ext"/>
+      <path d="M-736 0H6" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="-730"/>
+      <use xlink:href="#fp-tick" x="0"/>
+      <text x="-365" y="-9" class="fp-dim fp-overall">7.30 m</text>
+    </g>
+    <g transform="translate(1476 0) rotate(-90)">
+      <path d="M-730 -46V10M-567 -46V10M-455 -46V10M-148 -46V10M-88 -46V10M0 -46V10" class="fp-ext"/>
+      <path d="M-736 0H6" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="-730"/>
+      <use xlink:href="#fp-tick" x="-567"/>
+      <use xlink:href="#fp-tick" x="-455"/>
+      <use xlink:href="#fp-tick" x="0"/>
+      <text x="-648.5" y="-9" class="fp-dim ">1.63</text>
+      <text x="-511" y="-9" class="fp-dim ">1.12</text>
+      <use xlink:href="#fp-tick" x="-148"/>
+      <use xlink:href="#fp-tick" x="-88"/>
+      <text x="-301.5" y="-9" class="fp-dim ">3.07</text>
+      <text x="-118" y="-9" class="fp-dim ">0.60</text>
+      <text x="-44" y="-9" class="fp-dim ">0.88</text>
+    </g>
+    <g transform="translate(0 660)">
+      <path d="M44 0H459" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="50"/>
+      <use xlink:href="#fp-tick" x="453"/>
+      <text x="251.5" y="6" class="fp-dim fp-meas">4.03</text>
+    </g>
+    <g transform="translate(0 660)">
+      <path d="M461 0H614" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="467"/>
+      <use xlink:href="#fp-tick" x="608"/>
+      <text x="537.5" y="6" class="fp-dim fp-meas">1.40</text>
+    </g>
+    <g transform="translate(0 660)">
+      <path d="M616 0H983" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="622"/>
+      <use xlink:href="#fp-tick" x="977"/>
+      <text x="799.5" y="6" class="fp-dim fp-meas">3.55</text>
+    </g>
+    <g transform="translate(0 660)">
+      <path d="M985 0H1376" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="991"/>
+      <use xlink:href="#fp-tick" x="1370"/>
+      <text x="1180.5" y="6" class="fp-dim fp-meas">3.78</text>
+    </g>
+    <g transform="translate(72 0) rotate(-90)">
+      <path d="M-686 0H-323" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="-680"/>
+      <use xlink:href="#fp-tick" x="-329"/>
+      <text x="-504.5" y="6" class="fp-dim fp-meas">3.51</text>
+    </g>
+    <g transform="translate(1350 0) rotate(-90)">
+      <path d="M-686 0H-354" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="-680"/>
+      <use xlink:href="#fp-tick" x="-360"/>
+      <text x="-520" y="6" class="fp-dim fp-meas">3.20</text>
+    </g>
+    <g transform="translate(0 164)">
+      <path d="M242 0H606" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="248"/>
+      <use xlink:href="#fp-tick" x="600"/>
+      <text x="424" y="6" class="fp-dim fp-meas">3.52</text>
+    </g>
+    <g transform="translate(0 260)">
+      <path d="M44 0H240" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="50"/>
+      <use xlink:href="#fp-tick" x="234"/>
+      <text x="142" y="6" class="fp-dim fp-meas">1.84</text>
+    </g>
+    <g transform="translate(0 69)">
+      <path d="M606 0H872" class="fp-ticks"/>
+      <use xlink:href="#fp-tick" x="612"/>
+      <use xlink:href="#fp-tick" x="866"/>
+      <text x="739" y="6" class="fp-dim fp-meas">2.54</text>
+    </g>
+  </g>
+
+  <g id="fp-orientation" class="fp-type" pointer-events="none">
+    <g transform="translate(-84 -70)" fill="#334c3d">
+      <text class="fp-overall" y="-50">N</text>
+      <path d="M0-40L-16 20L0 9L16 20Z" fill="#fbfaf6" stroke="#334c3d" stroke-width="2"/>
+      <path d="M0-40L-16 20L0 9Z"/>
+    </g>
+    <g transform="translate(1040 877)" fill="#344b3d">
+      <path d="M0 0H300V8H0Z" fill="#fbfaf6" stroke="#344b3d" stroke-width="1.5"/>
+      <path d="M0 0H100V8H0ZM200 0H300V8H200Z"/>
+      <g font-size="17">
+        <text y="-8">0</text><text x="100" y="-8">1</text><text x="200" y="-8">2</text><text x="300" y="-8">3 m</text>
+      </g>
+    </g>
+    <text class="fp-note" x="170" y="-40">GARDEN</text>
+    <path d="M1010 -41H1070" stroke="#347957" stroke-width="5.5"/>
+    <text x="1084" y="-35" fill="#335b46" font-size="18" text-anchor="start">Insulated shutter</text>
+    <text class="fp-note" x="0" y="884" text-anchor="start">SOUTH FAÇADE</text>
+    <text x="190" y="884" text-anchor="start" fill="#4e6256" font-size="17">≈ Areas allow for two 0.60 × 1.485 m bays.   * PV inverter subject to approval.</text>
+  </g>
+</svg>

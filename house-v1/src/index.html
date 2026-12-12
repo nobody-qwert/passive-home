@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>Casa Mureș · Passive house design</title>
+  <style>{{css}}</style>
+</head>
+<body>
+{{icons}}
+<button class="backdrop" id="backdrop" aria-label="Close navigation" tabindex="-1"></button>
+<aside id="sidebar">
+  <div class="brand">
+    <svg viewBox="0 0 42 39" width="38" height="36" role="img" aria-label="Casa Mureș">
+      <g fill="none" stroke="#255240" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 35V16L17 4l14 12v19H3Z"/>
+        <path d="M13 35V16L27 4l12 11v20h-8M13 16l9-7"/>
+      </g>
+    </svg>
+    <span>Casa Mureș</span>
+    <button class="mobile icon-btn" id="closeNav" aria-label="Close navigation">[icon:close]</button>
+  </div>
+  <nav aria-label="Project">
+    <div class="nav-group">
+      <h2>Views</h2>
+      <a href="#model" title="3D model" aria-current="page">[icon:cube]<span>3D model</span></a>
+      <a href="#plan" title="Floor plan">[icon:plan]<span>Floor plan</span></a>
+      <a href="#electrics" title="Electrical plan">[icon:bulb]<span>Electrical plan</span></a>
+      <a href="#site" title="Site plan">[icon:map]<span>Site plan</span></a>
+      <a href="#solar" title="Solar study">[icon:sun]<span>Solar study</span></a>
+    </div>
+    <div class="nav-group">
+      <h2>Documentation</h2>
+      <a href="#brief" title="Design brief">[icon:file]<span>Design brief</span></a>
+      <a href="#measurements" title="Measurements">[icon:ruler]<span>Measurements</span></a>
+      <a href="#materials" title="Materials">[icon:layers]<span>Materials</span></a>
+      <a href="#installation" title="Installation">[icon:hammer]<span>Installation</span></a>
+      <a href="#systems" title="Energy systems">[icon:energy]<span>Energy systems</span></a>
+      <a href="#water" title="Water and drainage">[icon:drop]<span>Water &amp; drainage</span></a>
+      <a href="#maintenance" title="Maintenance">[icon:wrench]<span>Maintenance</span></a>
+      <a href="#sketches" title="Source sketches">[icon:image]<span>Source sketches</span></a>
+    </div>
+  </nav>
+  <div class="side-footer">
+    <a class="download" href="{{brief}}" download="REQUIREMENTS.md" title="Download requirements as Markdown">[icon:download]<span>Requirements</span><small>MD</small></a>
+    <button id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true">[icon:collapse]<span>Collapse sidebar</span></button>
+  </div>
+</aside>
+<main>
+  <header>
+    <button class="mobile icon-btn" id="openNav" aria-controls="sidebar" aria-label="Open navigation">[icon:menu]</button>
+    <div id="heading">
+      <h1 tabindex="-1" id="title">Passive House</h1>
+      <div id="subtitle">[icon:pin] Mureș, Romania <i></i> 46.54° N</div>
+    </div>
+    <div class="actions" data-for="model">
+      <div class="seg" id="modes" role="group" aria-label="Model view">
+        <button data-mode="outside" aria-pressed="true">[icon:home]Exterior</button>
+        <button data-mode="garden" aria-pressed="false">[icon:tree]Garden</button>
+        <button data-mode="inside" aria-pressed="false">[icon:plan]3D plan</button>
+        <button data-mode="cutaway" aria-pressed="false">[icon:layers]Cutaway</button>
+        <button data-mode="kitchen" aria-pressed="false">[icon:cook]Kitchen</button>
+      </div>
+    </div>
+    <div class="actions" data-for="plan" hidden>
+      <div class="seg" id="layers" role="group" aria-label="Visible plan layers">
+        <button data-layer="dimensions" aria-pressed="true">Dimensions</button>
+        <button data-layer="furniture" aria-pressed="true">Furniture</button>
+        <button data-layer="labels" aria-pressed="true">Labels</button>
+      </div>
+    </div>
+    <button id="full" class="icon-btn control" title="Expand view" aria-label="Expand view" aria-pressed="false">[icon:expand]</button>
+    <button id="print" class="btn" aria-label="Print current section" hidden>[icon:print]<span>Print</span></button>
+  </header>
+
+  <section class="view" id="model" aria-label="3D house viewer">
+    <div id="scene">
+      <div hidden>
+        <img id="meadow" src="{{view-meadow}}" alt="">
+        <img id="lawn" src="{{view-turf}}" alt="">
+      </div>
+      <div id="previews">
+        {{preview-images}}
+      </div>
+      <canvas tabindex="0" aria-label="House model. Use arrow keys to rotate, plus and minus to zoom, and zero to reset."></canvas>
+      <div id="pins"></div>
+      <button id="shutters" class="btn" aria-label="Close five insulated shutters" aria-pressed="false" title="Close all five shutters on the north, east and west windows">[icon:shutter] Shutters <span>Open</span></button>
+      <div id="annotation" role="region" aria-live="polite" hidden>
+        <button class="icon-btn dismiss" aria-label="Dismiss detail">[icon:close]</button>
+        <strong></strong><p></p><a href="#brief"></a>
+      </div>
+    </div>
+    <div class="viewer-foot">
+      <div class="compass" aria-label="Compass">
+        <svg viewBox="-35 -35 70 70" role="img" aria-label="North arrow">
+          <circle r="24" fill="none" stroke="#c7ccc7" stroke-width="1"/>
+          <g id="directions">
+            <path d="M-27 0h6M21 0h6M0 21v6" stroke="#929b94" stroke-width="1.25"/>
+            <text x="0" y="-25" text-anchor="middle" fill="#354039" stroke="#f8f9f6" stroke-width="5" paint-order="stroke" font-size="11" font-weight="650">N</text>
+            <path fill="#285845" d="M0 -18 6 6 0 2 -6 6Z"/><path fill="#bdc9c1" d="M0 18 5 8 0 5 -5 8Z"/>
+          </g>
+        </svg>
+      </div>
+      <div id="gestures"><span>[icon:orbit] Drag to rotate</span><i></i><span>[icon:mouse] Scroll to zoom</span></div>
+      <button class="btn" id="markers" aria-pressed="true">[icon:marker] Details</button>
+    </div>
+    <div class="metrics">
+      <a href="#measurements" title="Sum of the printed areas, including the heater zone">[icon:area]<div>Plan area<strong>77.82 <span>m²</span></strong></div></a>
+      <a href="#plan" title="Inferred external dimensions">[icon:ruler]<div>Footprint<strong>14.2 × 7.3 <span>m</span></strong></div></a>
+      <a href="#solar">[icon:roof]<div>Roof pitch<strong>30°</strong></div></a>
+      <a href="#systems">[icon:pv]<div>Solar array<strong>5.52 <span>kWp</span></strong></div></a>
+    </div>
+  </section>
+
+  <section class="view" id="plan" aria-label="Measured floor plan" hidden>
+    <div id="drawing">{{plan}}</div>
+    <div class="plan-footer">
+      <div id="readout" aria-live="polite">Select a room to inspect its area and use.</div>
+      <a href="#measurements">Measurements [icon:next]</a>
+    </div>
+  </section>
+  <div id="zoom" class="control">
+    <button class="icon-btn" id="plus" title="Zoom in" aria-label="Zoom in">[icon:plus]</button>
+    <button class="icon-btn" id="minus" title="Zoom out" aria-label="Zoom out">[icon:minus]</button>
+    <button class="icon-btn" id="reset" title="Reset view" aria-label="Reset view">[icon:reset]</button>
+  </div>
+
+  <section class="view article" id="electrics" hidden>
+    <div class="prose wide">
+      <div class="electrical-toolbar">
+        <div class="seg" role="group" aria-label="Electrical layers">
+          <button data-layer="el-outlets" aria-pressed="true">Outlets</button>
+          <button data-layer="el-lights" aria-pressed="true">Lighting</button>
+          <button data-layer="el-routes" aria-pressed="true">Cable routes</button>
+        </div>
+        <a class="jump" href="#plan">[icon:plan] Floor plan [icon:next]</a>
+      </div>
+      <div class="detail electrical-drawing">{{electrics}}</div>
+      <p class="note">Concept positions only. Routes indicate space for cables. Crossings do not indicate electrical connections.</p>
+      <h2>Wall and ceiling routes</h2>
+      <div class="detail">{{cable-section}}</div>
+      {{Electrical plan}}
+    </div>
+  </section>
+  <section class="view article" id="site" hidden>
+    <div class="prose wide">
+      <div class="detail site-diagram">{{site}}</div>
+      <div class="jump-links"><a class="jump" href="#water">[icon:drop] Water systems [icon:next]</a><a class="jump" href="#maintenance">[icon:wrench] Service routes [icon:next]</a></div>
+      <h2>Site assumptions</h2>{{Site layout}}
+    </div>
+  </section>
+  <section class="view article" id="water" hidden>
+    <div class="prose">
+      <div class="water-demo" data-state="rain">
+        <div class="water-head">
+          <h2>WC supply</h2>
+          <div class="seg" id="waterModes" role="group" aria-label="Simulate WC supply conditions">
+            <button data-supply="rain" aria-pressed="true">Rain available</button>
+            <button data-supply="low" aria-pressed="false">Low water</button>
+            <button data-supply="fault" aria-pressed="false">Pump off</button>
+          </div>
+        </div>
+        <div class="detail">{{supply}}</div>
+        <p id="supplyNote" aria-live="polite"></p>
+      </div>
+      <div class="rain">
+        <div>
+          <h2>Rainwater budget</h2>
+          <div class="range-label"><label for="rainfall">Rainfall per event</label><output id="rainDepth" for="rainfall"></output></div>
+          <input type="range" min="0" max="100" step="1" value="20" id="rainfall">
+          <div class="range-label"><label for="storage">Usable storage</label><output id="storageText" for="storage"></output></div>
+          <input type="range" min="250" max="10000" step="250" value="1000" id="storage">
+          <div class="range-label"><label for="occupants">People</label><output id="occupantsText" for="occupants"></output></div>
+          <input type="range" min="1" max="8" value="4" id="occupants">
+          <div class="range-label"><label for="flushVolume">Average flush</label><output id="flushText" for="flushVolume"></output></div>
+          <input type="range" min="2" max="9" value="4" step="0.5" id="flushVolume">
+        </div>
+        <div class="yield" aria-live="polite">
+          <span>Potential roof collection</span><output for="rainfall" id="rainYield"></output>
+          <span>Daily WC demand</span><output for="occupants flushVolume" id="wcDemand"></output>
+          <span>Flushing supplied by one storm</span><output for="rainfall storage occupants flushVolume" id="wcDays"></output>
+          <span id="retained"></span>
+        </div>
+      </div>
+      <p class="note">Assumes 135.56 m² of roof, 80% collection and five flushes per person per day. Storage starts at the pump cut-off. The estimate excludes garden use, further diversion and later rain.</p>
+      <div class="jump-links"><a class="jump" href="#site">[icon:map] Site plan [icon:next]</a><a class="jump" href="#maintenance">[icon:wrench] Maintenance [icon:next]</a></div>
+      {{Water and drainage}}
+    </div>
+  </section>
+  <section class="view article" id="maintenance" hidden>
+    <div class="prose">
+      <div class="detail service-diagram">{{services}}</div>
+      <p class="note">Access the inverter and pumps through the heater room’s garden door. The well may require a retrievable downhole pump. Verify equipment fit, frost protection and the overhead kitchen route in section.</p>
+      <div class="jump-links"><a class="jump" href="#site">[icon:map] Outdoor routes [icon:next]</a><a class="jump" href="#water">[icon:drop] Water and frost protection [icon:next]</a></div>
+      {{Service access}}
+    </div>
+  </section>
+  <section class="view article" id="solar" hidden>
+    <div class="prose wide">
+      <div id="sun-tool">
+        <div class="section-view">
+          <svg id="shadeStudy" viewBox="0 0 630 370" role="img" aria-label="Solar noon cross section of the south window, with the direct sunlight shown in gold">
+            <defs>
+              <pattern id="mineral" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#b3c4b4" stroke-width="1.5"/></pattern>
+            </defs>
+            <path fill="#f3f1e9" d="M302 89H630V333H302z"/>
+            <path stroke="#474f48" stroke-width="1.3" fill="url(#mineral)" d="M267 89h35v34h-35zm0 202h35v42h-35zM267 333h363v21H267z"/>
+            <path fill="#69726b" d="M301 333h329v7H301z"/>
+            <path d="M4 344h263M267 333h363" stroke="#59635d" stroke-width="1.5"/>
+            <path d="M268 122v169m6-169v169" stroke="#68919b" stroke-width="2"/>
+            <path id="roofLine" fill="#40514d" />
+            <g fill="#4a554f" font-size="13" font-weight="500">
+              <text x="18" y="328">South</text><text x="570" y="324">Inside</text>
+              <text x="310" y="128">+2.25 m</text><text x="310" y="295">+0.45 m</text>
+              <text x="310" y="106">+2.60 m</text>
+            </g>
+            <path d="M271 123V61" stroke="#5b655b" stroke-dasharray="3 4"/>
+            <path id="projectionLine" stroke="#5b655b" fill="none"/>
+            <text id="projectionText" y="55" font-size="14" font-weight="600" fill="#2b4436" text-anchor="middle"></text>
+            <path id="lightBeam" fill="#f6bf55" fill-opacity=".29"/>
+            <path id="sunRay" stroke="#d99425" stroke-width="2" fill="none"/>
+            <circle id="sunDisc" r="13" fill="#edb34d"/>
+            <path id="windowShade" stroke="#35695e" stroke-width="7" opacity=".77"/>
+          </svg>
+          <div class="legend"><span>Direct sun</span><span>Shaded opening</span></div>
+        </div>
+        <div class="study-controls">
+          <h2>South window</h2>
+          <div class="range-label"><label for="month">Solar noon</label><output id="dateText" for="month"></output></div>
+          <input type="range" min="0" max="11" step="1" value="5" id="month">
+          <div class="ticks"><span>Jan</span><span>Dec</span></div>
+          <div class="range-label"><label for="depth">Overhang from glass</label><output id="depthText" for="depth"></output></div>
+          <input type="range" min="0.3" max="1.5" step="0.05" value="0.95" id="depth">
+          <div class="ticks"><span>0.30 m</span><span>1.50 m</span></div>
+          <div class="study-output" aria-live="polite"><div>Sun altitude<strong id="altitude"></strong></div><div>Shaded<strong id="shaded"></strong></div><div>Sunlit<strong id="sunlit"></strong></div></div>
+          <button class="text-btn" id="restore">[icon:reset] Restore design values</button>
+        </div>
+      </div>
+      <p class="note">This study varies the south overhang independently of the 3D model. It uses approximate monthly declinations near the 21st and a flat horizon at <a href="https://www.geonames.org/665004/targu-mures.html" target="_blank" rel="noopener">Târgu Mureș</a>. It estimates the direct shadow at solar noon, without the window reveal, gutter or nearby obstructions. See the <a href="https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">NOAA solar equations</a>.</p>
+      {{Sun and shade}}
+    </div>
+  </section>
+  <section class="view article" id="brief" hidden>
+    <div class="prose">{{Design brief}}<h2>Verification and handover</h2>{{Verification and handover}}</div>
+  </section>
+  <section class="view article" id="measurements" hidden>
+    <div class="prose">{{Plan and dimensions}}<a class="jump" href="#plan">[icon:plan] Explore the floor plan [icon:next]</a></div>
+  </section>
+  <section class="view article" id="materials" hidden>
+    <div class="prose">
+      <p>These are options to compare with the architect and energy designer. Thicknesses exclude finishes unless stated. Confirm build-ups before ordering.</p>
+      <div class="table-wrap" tabindex="0"><table>
+        <thead><tr><th>Assembly</th><th>Proposed material</th><th>Dimension or check</th></tr></thead>
+        <tbody>
+          <tr><td>Ground slab</td><td>Dark matt tile bonded to screed over engineered concrete</td><td>103.66 m² gross footprint. The 330 mm sketch depth needs structural review.</td></tr>
+          <tr><td>Below slab</td><td>Trial 50 mm rigid, floor-rated XPS and a separate sealed ground membrane</td><td>Compare with perimeter insulation alone. Verify long-term compression. Support the walls and heavy stove independently.</td></tr>
+          <tr><td>Outer wall</td><td>Aerated concrete (BCA) with continuous exterior mineral wool and reinforced render</td><td>Compare 400 + 100 mm with 300 + 200 mm. Nominal 500 mm in plan.</td></tr>
+          <tr><td>Windows</td><td>Low-emissivity double or triple glazing, insulated frames and warm-edge spacers</td><td>8 openings, 19.21 m² nominal. Include an inward-tilting, obscure-glazed east WC window, 600 × 550 mm.</td></tr>
+          <tr><td>Insulated shutters</td><td>Exterior roller boxes, insulated slats, sealed guides and replaceable bottom seals</td><td>5 units covering 5.71 m² of nominal openings on the north, east and west. Check closed thermal resistance, air leakage and emergency release.</td></tr>
+          <tr><td>Kitchen</td><td>Induction hob, separate electric oven and front-loading electric clothes washer</td><td>2.32 × 0.65 m counter. Reserve 600 mm for cooking and 620 mm for the washer. Verify actual depth and clearances.</td></tr>
+          <tr><td>Door sills</td><td>Rated structural thermal break, sill tray, flexible interior tapes and insulated doors</td><td>3 external doors. Verify support, drainage and clear opening.</td></tr>
+          <tr><td>Air barrier</td><td>Internal plaster, sealed slab and continuous ceiling membrane with compatible tapes and collars</td><td>Specify joints, penetrations and a test sequence before procurement.</td></tr>
+          <tr><td>Ceiling</td><td>Mineral wool laid across the joists in staggered layers</td><td>Trial 400 mm. Keep full depth over the wall head.</td></tr>
+          <tr><td>Roof</td><td>Timber trusses, underlay, ventilated cavity and standing-seam metal</td><td>30° gable. Confirm snow, wind, array, ridge and flue details.</td></tr>
+          <tr><td>Heater room</td><td>Non-combustible protection and separate service panels for the inverter and pump bays</td><td>Trial 0.60 m per side. Check ventilation, fire separation, splash protection and clear access with selected equipment.</td></tr>
+          <tr><td>WC supply</td><td>Labelled non-potable pipe, tank filter and sensor, dedicated pump with a certified air-gap backup unit</td><td>Confirm sanitary approval, minimum water level, pump curve, safe overflow and frost-protected entry.</td></tr>
+        </tbody>
+      </table></div>
+      <a class="jump" href="#installation">[icon:layers] Inspect junctions and installation [icon:next]</a>
+    </div>
+  </section>
+  <section class="view article" id="installation" hidden>
+    <div class="prose">
+      <div class="seg" id="sections" role="group" aria-label="Construction detail">
+        <button data-detail="section" aria-pressed="true">Wall section</button>
+        <button data-detail="loads" aria-pressed="false">Loads</button>
+        <button data-detail="threshold" aria-pressed="false">Threshold</button>
+        <button data-detail="shutter" aria-pressed="false">Shutters</button>
+        <button data-detail="kitchen" aria-pressed="false">Kitchen</button>
+      </div>
+      <div class="detail" data-diagram="section">{{section}}</div>
+      <div class="detail" data-diagram="threshold" hidden>{{threshold}}</div>
+      <div class="detail" data-diagram="loads" hidden>{{loads}}</div>
+      <div class="detail" data-diagram="shutter" hidden>{{shutter}}</div>
+      <div class="detail" data-diagram="kitchen" hidden>{{kitchen}}</div>
+      {{ground-study}}
+      {{Materials and installation}}
+    </div>
+  </section>
+  <section class="view article" id="systems" hidden>
+    <div class="prose">
+      <h2>Heating and hot water</h2>
+      <p>The garden door opens into the heater room. The inverter occupies the west side and the pumps the east side. The path between them leads to the wood loading hatch. The living room sees a sealed radiant face.</p>
+      <div class="jump-links"><a class="jump" href="#plan">[icon:plan] Floor plan [icon:next]</a><a class="jump" href="#maintenance">[icon:wrench] Equipment and services [icon:next]</a></div>
+      <div class="heat-flow">
+        <div><b>[icon:energy]Wood heater</b><span>Approved indirect heat circuit</span></div>
+        <div><b>[icon:pv]Roof solar</b><span>Surplus electricity to immersion element</span></div>
+        <div><strong>Insulated hot water cylinder</strong><span>Domestic hot water to kitchen and bathroom</span></div>
+      </div>
+      {{Heating and hot water}}
+      <a class="jump" href="#electrics">[icon:bulb] View outlets and lighting [icon:next]</a>
+      <h2>Roof solar</h2>{{Roof solar}}
+    </div>
+  </section>
+  <section class="view article" id="sketches" hidden>
+    <div class="prose wide"><div id="gallery">{{sketches}}</div>{{Source drawings}}</div>
+  </section>
+</main>
+<dialog id="lightbox" aria-label="Source drawing">
+  <div class="dialog-title">
+    <strong></strong>
+    <button class="icon-btn" data-step="-1" aria-label="Previous sketch">[icon:next]</button>
+    <button class="icon-btn" data-step="1" aria-label="Next sketch">[icon:next]</button>
+    <button class="icon-btn" id="closeLightbox" aria-label="Close sketch">[icon:close]</button>
+  </div>
+  <div class="image-scroll"><img alt="" title="Click to toggle original scale"></div>
+</dialog>
+<script>{{js}}</script>
+<!-- Third-party notices
+{{licenses}}
+-->
+</body>
+</html>

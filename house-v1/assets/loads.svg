@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" width="1100" height="550" role="img" aria-labelledby="ld-title ld-desc">
+  <title id="ld-title">Separate supports for the wall, floor and masonry heater</title>
+  <desc id="ld-desc">Conceptual vertical load paths. The wall bears directly on a strip footing. The floor slab and its contents bear on the insulation. A separate heater support is shown for engineering review. Check heat flow and movement at the highlighted junctions.</desc>
+  <defs>
+    <pattern id="ld-ins" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#e2ebd5"/>
+      <path d="M0 0V10" stroke="#a5bb8b" stroke-width="3"/>
+    </pattern>
+    <pattern id="ld-block" width="44" height="24" patternUnits="userSpaceOnUse">
+      <rect width="44" height="24" fill="#eee7d7"/>
+      <path d="M0 0H44V24H0V0M14 5L18 9M6 17L9 14M25 14L27 17" stroke="#cabda8" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="ld-concrete" width="32" height="25" patternUnits="userSpaceOnUse">
+      <rect width="32" height="25" fill="#e3e3df"/>
+      <path d="M2 5l5 3-6 2zM13 14l5 4-6 1zM24 7l4 4-6 1zM6 17h1.5M14 4h1.5M23 15h1.5" stroke="#b3b3ab" fill="none"/>
+    </pattern>
+    <pattern id="ld-fill" width="27" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <rect width="27" height="16" fill="#f2eee5"/>
+      <path d="M2 3h10m3 7h7" stroke="#d3cbc0" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="ld-heater" width="54" height="34" patternUnits="userSpaceOnUse">
+      <rect width="54" height="34" fill="#c58665"/>
+      <path d="M0 0H54M0 17H54M0 0V17M27 17V34" stroke="#e8c7ae" stroke-width="2"/>
+    </pattern>
+    <g id="ld-load">
+      <path d="M0 0V292" stroke="#fffdf7" stroke-width="10"/>
+      <path d="M0 0V292" stroke="#25564a" stroke-width="6"/>
+      <path d="M-12 288H12L0 308Z" fill="#25564a" stroke="#fffdf7" stroke-width="1.5"/>
+    </g>
+    <g id="ld-floor-load">
+      <path d="M0 0V171" stroke="#fffdf7" stroke-width="9"/>
+      <path d="M0 0V171" stroke="#25668a" stroke-width="5"/>
+      <path d="M-10 168H10L0 185Z" fill="#25668a" stroke="#fffdf7" stroke-width="1.2"/>
+    </g>
+    <style>
+      .ld-tag { font-size:14px; font-weight:650; letter-spacing:1.35px; fill:#52665a }
+      .ld-edge { stroke:#48584d; stroke-width:1.65; stroke-linejoin:round }
+      .ld-check { fill:none; stroke:#b15f1c; stroke-width:2.6; stroke-dasharray:6 4 }
+    </style>
+  </defs>
+  <g font-family="Inter,Arial,sans-serif" fill="#263d33" font-size="17">
+    <text class="ld-tag" x="25" y="33">VERTICAL LOAD PATHS · ONE FOUNDATION OPTION</text>
+    <text class="ld-tag" x="1075" y="33" text-anchor="end">CONCEPT · NOT TO SCALE</text>
+    <path d="M25 49H1075M25 446H1075" stroke="#cdd4ca" stroke-width="1.2"/>
+    <g text-anchor="middle" font-weight="600" font-size="19">
+      <text x="192" y="83">Roof and wall</text>
+      <text x="490" y="83" fill="#25668a">Slab, people and furniture</text>
+      <text x="819" y="83">Masonry heater</text>
+    </g>
+    <g class="ld-edge">
+      <path d="M25 436V294L112 275H268V286H1075V436Z" fill="url(#ld-fill)" stroke="none"/>
+      <path d="M25 294L112 275" fill="none"/>
+      <path d="M145 104H239V232H145Z" fill="url(#ld-block)"/>
+      <path d="M108 104H145V349H108Z" fill="url(#ld-ins)"/>
+      <path d="M145 232H239V349H145Z" fill="url(#ld-concrete)"/>
+      <path d="M75 349H309V390H75Z" fill="url(#ld-concrete)"/>
+      <path d="M735 130H903V231H735Z" fill="url(#ld-heater)"/>
+      <path d="M730 123H908V130H730ZM730 224H908V232H730Z" fill="#9a6549"/>
+      <path d="M731 232H907V350H731ZM693 350H945V390H693Z" fill="url(#ld-concrete)"/>
+      <path d="M239 232H251V273H719V232H731V286H239ZM907 232H919V273H1075V286H907Z" fill="url(#ld-ins)"/>
+      <path d="M251 232H719V273H251ZM919 232H1075V273H919Z" fill="url(#ld-concrete)"/>
+      <path d="M251 232H719M919 232H1075" stroke-width="6"/>
+      <path d="M251 236V273H719V236M919 236V273H1075" fill="none" stroke="#307c9e" stroke-width="3"/>
+    </g>
+    <g xmlns:xlink="http://www.w3.org/1999/xlink">
+      <use xlink:href="#ld-load" x="192" y="104"/>
+      <use xlink:href="#ld-load" x="819" y="104"/>
+      <use xlink:href="#ld-floor-load" x="322" y="151"/>
+      <use xlink:href="#ld-floor-load" x="661" y="151"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="491" y="137" fill="#25668a">Floor loads pass through</text>
+      <text x="491" y="160" fill="#25668a">the insulation to the ground.</text>
+      <text x="491" y="256" font-weight="600">Ground-bearing slab</text>
+      <text x="491" y="313" fill="#255e75">Separate moisture membrane</text>
+      <path d="M369 307H354V273" fill="none" stroke="#307c9e" stroke-width="1.7"/>
+      <circle cx="354" cy="273" r="3" fill="#307c9e"/>
+      <text x="491" y="373" fill="#756c5b">Prepared ground</text>
+      <text x="192" y="428" font-weight="600">Strip footing</text>
+      <text x="819" y="428" font-weight="600">Separate support if feasible</text>
+    </g>
+    <rect class="ld-check" x="221" y="214" width="49" height="114" rx="14"/>
+    <rect class="ld-check" x="700" y="214" width="49" height="114" rx="14"/>
+    <rect class="ld-check" x="888" y="214" width="49" height="114" rx="14"/>
+    <g font-size="16.5">
+      <rect class="ld-check" x="27" y="467" width="24" height="24" rx="5"/>
+      <text x="66" y="485" font-weight="600" fill="#985316">Wall and heater junctions</text>
+      <text x="27" y="518">Check thermal bridges and differential settlement.</text>
+      <rect x="551" y="467" width="25" height="24" fill="url(#ld-ins)" stroke="#708262"/>
+      <text x="589" y="485" font-weight="600">50 mm rigid floor-grade XPS · trial</text>
+      <text x="551" y="518">Verify long-term compression under actual floor loads.</text>
+    </g>
+  </g>
+</svg>

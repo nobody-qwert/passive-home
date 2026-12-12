@@ -1,0 +1,277 @@
+// A perspective lens for the site, and a measured orthographic overview indoors.
+// The fallback images and their interactive markers use these same camera matrices.
+function houseView(T,mode) {
+  const inside=mode==='inside'||mode==='cutaway', rear=mode==='garden';
+  if(mode==='kitchen'){
+    const camera=new T.PerspectiveCamera(54,2,.028,260);
+    const position=(w,h,zoom,panX,panY,azimuth,elevation)=>{
+      camera.position.set(-2.87+panX,1.43+panY,-1.03+Math.max(0,1.35-w/h)*.65);
+      camera.rotation.set(-elevation,azimuth,0,'YXZ');
+      camera.aspect=w/h;
+      const span=Math.min(3.2,Math.max(1.86,3.8/camera.aspect))/zoom;
+      camera.fov=Math.atan(span/3)*360/Math.PI;
+      camera.updateProjectionMatrix();camera.updateMatrixWorld();
+      return h/span;
+    };
+    return {camera,position,azimuth:.315,elevation:.297};
+  }
+  const camera=inside?new T.OrthographicCamera(-12,12,8,-8,.1,180):new T.PerspectiveCamera(32,2,.15,300);
+  const position=(w,h,zoom,panX,panY,azimuth,elevation)=>{
+    const ratio=w/h, distance=inside?44:25;
+    const c=Math.cos(elevation);
+    const target=new T.Vector3(0,inside?1.1:2.20,0);
+    camera.position.set(c*Math.sin(azimuth),Math.sin(elevation),c*Math.cos(azimuth)).multiplyScalar(distance).add(target);
+    camera.lookAt(target);
+    const shift = new T.Vector3(-panX,panY,0).applyQuaternion(camera.quaternion);
+    if(!inside)shift.y=Math.max(.4-camera.position.y,shift.y);
+    camera.position.add(shift);
+    camera.updateMatrixWorld();
+    const span=mode==='inside'?Math.max(15.6,8.35*ratio):inside?Math.max(16.6,10.7*ratio):Math.max(23.4,10.0*ratio);
+    const density=w*zoom/span;
+    if(inside){
+      camera.left=-w/2/density;camera.right=-camera.left;
+      camera.top=h/2/density;camera.bottom=-camera.top;
+    }else{
+      camera.aspect=ratio;
+      camera.fov=Math.atan(h/(2*density*distance))*360/Math.PI;
+    }
+    camera.updateProjectionMatrix();
+    return density;
+  };
+  if(mode==='inside')return {camera,position,azimuth:0,elevation:Math.PI/2};
+  return {camera,position,azimuth:inside?.15:rear?Math.PI+.43:.53,elevation:inside?1.14:rear?.081:.084};
+}
+
+function modelViewer(canvas,onCamera,mode='outside') {
+  const T=THREE;
+  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+  if(!gl)return null;
+  const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true,preserveDrawingBuffer:true});
+  renderer.setClearColor(0,0);
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate=false;
+  const scene=new T.Scene();
+  const house=createHouse(T,invalidate);
+  const ceiling=new T.Mesh(new T.BoxGeometry(14.20,.10,7.3),new T.MeshLambertMaterial({color:0xfff9ec}));
+  ceiling.position.y=2.65;
+  scene.add(ceiling);
+  const shaded=contactPass(T,renderer);
+  const sky=new T.HemisphereLight(0xe4eeff,0xdaceb7,1.44);
+  const taskLight=new T.PointLight(0xffdfae,.65,1.1,1.65);
+  taskLight.position.set(-4.12,1.61,-2.8);
+  const daylight=new T.PointLight(0xdcecff,1.6,3.8,1.2);
+  daylight.position.set(-3.06,1.7,-2.94);
+  scene.add(taskLight,daylight);
+  const sun=new T.DirectionalLight(0xffefd5,3.04);
+  sun.castShadow=true;
+  Object.assign(sun.shadow.camera,{left:-14,right:14,top:11,bottom:-11,near:.2,far:48});
+  sun.shadow.mapSize.set(2048,2048);
+  sun.shadow.bias=-.00015; sun.shadow.normalBias=.012;
+  scene.add(sky,sun,house.site);
+
+  // The sky and ground are projected on a single dome. Its flattened base blends
+  // into the modelled grass outside the immediate garden, even when orbiting.
+  let landscapeReady=false;
+  const domeGeo=new T.SphereGeometry(114,160,100);
+  domeGeo.scale(1,1,-1);
+  const points=domeGeo.getAttribute('position'), point=new T.Vector3(), horizon=5;
+  for(let i=0;i<points.count;i++){
+    point.fromBufferAttribute(points,i);
+    if(point.y>=0){points.setY(i,point.y*.71);continue;}
+    const y=point.y,limit=-1.5*horizon;
+    point.multiplyScalar(y<limit?-horizon/y:1-y*y/(3*limit*limit));
+    point.toArray(points.array,3*i);
+  }
+  const heading=.175;
+  const panorama=new T.TextureLoader().load(document.querySelector('#meadow').src,image=>{
+    // A lower resolution environment keeps the prefiltered reflections light.
+    const light=document.createElement('canvas');
+    light.width=1024;light.height=512;
+    light.getContext('2d').drawImage(image.image,0,0,1024,512);
+    const env=new T.CanvasTexture(light);
+    env.mapping=T.EquirectangularReflectionMapping;
+    env.colorSpace=T.SRGBColorSpace;
+    scene.environment=env;
+    scene.environmentRotation.y=heading;
+    scene.environmentIntensity=.68;
+    landscapeReady=true;
+    invalidate();
+  });
+  panorama.colorSpace=T.SRGBColorSpace;
+  house.glass.uniforms.outdoors.value=panorama;
+  house.glass.uniforms.yaw.value=heading;
+  const dome=new T.Mesh(domeGeo,new T.MeshBasicMaterial({map:panorama,depthWrite:false, toneMapped:false}));
+  dome.frustumCulled=false;dome.renderOrder=-15;dome.position.y=horizon-.177;dome.rotation.y=heading;
+  house.yard.add(dome);
+
+  let view,azimuth,elevation,zoom,panX,panY,width,height,density,frame;
+  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+  const project=(x,y,z)=>{
+    const p=new T.Vector3(x,y,z).project(view.camera);
+    return [(1+p.x)*width/2,(1-p.y)*height/2];
+  };
+  function render(){
+    frame=0;
+    if(!canvas.clientWidth||!landscapeReady)return;
+    density=view.position(width,height,zoom,panX,panY,azimuth,elevation);
+    shaded(scene,view.camera,density);
+    onCamera({azimuth,elevation,zoom,project,mode});
+  }
+  function invalidate(){if(!frame)frame=requestAnimationFrame(render)}
+  function setShutters(closed){
+    for(const leaf of house.shutters)leaf.visible=closed;
+    daylight.visible=mode==='kitchen'&&!closed;
+    renderer.shadowMap.needsUpdate=true;
+    invalidate();
+  }
+  function reset(newMode=mode){
+    mode=newMode;
+    const kitchen=mode==='kitchen', inside=mode==='inside'||mode==='cutaway'||kitchen;
+    house.roof.visible=!inside;
+    house.interior.visible=inside;
+    house.headers.visible=mode!=='inside';
+    house.overhead.visible=kitchen||mode==='cutaway';
+    house.curtains.visible=!kitchen;
+    ceiling.visible=kitchen;
+    taskLight.visible=kitchen;
+    daylight.visible=kitchen&&!house.shutters[0].visible;
+    house.yard.visible=!inside||kitchen;
+    renderer.shadowMap.needsUpdate=true;
+    sky.intensity=kitchen?1.84:inside?1.92:1.42;
+    sun.intensity=kitchen?1.52:inside?1.55:3.23;
+    sun.position.set(...(kitchen?[5,12,3]:inside?[-4,29,6]:[-14.5,12,10.7]));
+    view=houseView(T,mode);
+    azimuth=view.azimuth;
+    elevation=view.elevation;
+    zoom=1;panX=panY=0;
+    invalidate();
+  }
+  function resize(){
+    width=canvas.clientWidth;height=canvas.clientHeight;
+    if (!width || !height)return;
+    renderer.setPixelRatio(Math.min(2,Math.max(1.5,devicePixelRatio),2700/width,Math.sqrt(2400000/(width*height))));
+    renderer.setSize(width,height,false);
+    invalidate();
+  }
+  function magnify(ratio){
+    zoom=clamp(zoom*ratio,mode==='kitchen'?.82:.6,3.8);
+    invalidate();
+  }
+  function orbit(dx,dy){
+    if(mode==='kitchen'){
+      azimuth=clamp(azimuth+dx*.004,-1.04,1.33);
+      elevation=clamp(elevation-dy*.004,-.55,1.12);
+    }else{
+      azimuth-=dx*.007;
+      elevation=clamp(elevation+dy*.006,['inside','cutaway'].includes(mode)?.035:-.062,Math.PI/2);
+    }
+    invalidate();
+  }
+  function pan(dx,dy){
+    if(!density)return;
+    if(mode==='kitchen'){
+      panX=clamp(panX-dx/density,-1.23,1.32);panY=clamp(panY+dy/density,-.48,.63);
+    }else{
+      panX=clamp(panX+dx/density,-10,10); panY=clamp(panY+dy/density,-6,6);
+    }
+    invalidate();
+  }
+  const fingers=new Map();
+  canvas.oncontextmenu=e=>e.preventDefault();
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId,e);
+  };
+  canvas.onpointermove=e=>{
+    const old=fingers.get(e.pointerId);
+    if(!old)return;
+    const dx=e.clientX-old.clientX,dy=e.clientY-old.clientY;
+    if(fingers.size>1) {
+      const other=[...fingers.values()].find(v=>v.pointerId!==e.pointerId);
+      const dist=ev=>Math.hypot(ev.clientX-other.clientX,ev.clientY-other.clientY);
+      if(dist(old)>1)magnify(dist(e)/dist(old));
+      pan(dx/2,dy/2);
+    }else if(e.buttons===2||e.shiftKey)pan(dx,dy);
+    else orbit(dx,dy);
+    fingers.set(e.pointerId,e);
+  };
+  canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>fingers.delete(e.pointerId);
+  canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-clamp(e.deltaY,-150,150)*.0019))};
+  canvas.ondblclick=()=>reset();
+  canvas.onkeydown=e=>{
+    const commands={ArrowLeft:()=>orbit(30,0),ArrowRight:()=>orbit(-30,0),ArrowUp:()=>orbit(0,22),ArrowDown:()=>orbit(0,-22),
+      '=':()=>magnify(1.2),'+':()=>magnify(1.2),'-':()=>magnify(1/1.2),'0':()=>reset()};
+    if(commands[e.key]){e.preventDefault();commands[e.key]()}
+  };
+  new ResizeObserver(resize).observe(canvas);
+  reset();resize();
+  return {reset,magnify,resize,render,orbit,setShutters};
+}
+// Contact shading from the visible surface depth. A small screen-space kernel
+// keeps the ribs of the roof, window reveals and furniture grounded on orbit.
+function contactPass(T,renderer){
+  const scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  const target=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1),samples:4});
+  const uniforms={
+    surface:{value:target.texture},depth:{value:target.depthTexture},
+    inverseProjection:{value:null},pixel:{value:new T.Vector2()},radius:{value:0}
+  };
+  const filter=new T.ShaderMaterial({
+    uniforms,depthTest:false,depthWrite:false,blending:T.NoBlending,
+    vertexShader:`
+      varying vec2 coord;
+      void main(){coord=uv; gl_Position=vec4(position.xy,0.,1.);}
+    `,
+    fragmentShader:`
+      varying vec2 coord;
+      uniform sampler2D surface,depth;
+      uniform mat4 inverseProjection;
+      uniform vec2 pixel;
+      uniform float radius;
+      vec3 viewPoint(vec2 position){
+        vec4 p=inverseProjection*vec4(position*2.-1.,texture2D(depth,position).r*2.-1.,1.);
+        return p.xyz/p.w;
+      }
+      void main(){
+        vec4 base=texture2D(surface,coord);
+        vec3 p=viewPoint(coord);
+        float sum=0.;
+        if(p.z > -90. && base.a>.9){
+          vec3 a=viewPoint(coord+vec2(pixel.x,0.))-p;
+          vec3 b=p-viewPoint(coord-vec2(pixel.x,0.));
+          vec3 c=viewPoint(coord+vec2(0.,pixel.y))-p;
+          vec3 d=p-viewPoint(coord-vec2(0.,pixel.y));
+          vec3 norm=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(d.z)?c:d));
+          float offset=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.283;
+          vec2 dir=vec2(cos(offset),sin(offset));
+          for(int i=0;i<16;i++){
+            float r=(float(i)+1.)*.0625;
+            vec3 delta=viewPoint(coord+dir*pixel*(1.2+radius*r*r))-p;
+            float dist=length(delta);
+            float contact=max(0.,dot(norm,delta)-.003)/max(.001,dist);
+            sum+=contact*(1.-smoothstep(.06,.64,dist));
+            dir=mat2(-.73737,.67549,-.67549,-.73737)*dir;
+          }
+        }
+        base.rgb*=max(.36,1.-sum*.099);
+        gl_FragColor=base;
+        #include <colorspace_fragment>
+        gl_FragColor.rgb*=gl_FragColor.a;
+      }
+    `
+  });
+  scene.add(new T.Mesh(new T.PlaneGeometry(2,2),filter));
+  const size=new T.Vector2();
+  return (model,view,density)=>{
+    renderer.getDrawingBufferSize(size);
+    target.setSize(size.x,size.y);
+    uniforms.pixel.value.set(1/size.x,1/size.y);
+    uniforms.radius.value=Math.min(75,density*renderer.getPixelRatio()*.47);
+    uniforms.inverseProjection.value=view.projectionMatrixInverse;
+    renderer.setRenderTarget(target);
+    renderer.render(model,view);
+    renderer.setRenderTarget(null);
+    renderer.render(scene,camera);
+  };
+}

@@ -1,0 +1,36 @@
+# Original drawings and camera files stay local. The site uses assets/sketches/.
+/house-v1/originals/
+
+# Local credentials and tool settings
+.env
+.env.*
+!.env.example
+.aws/
+.agents/
+.codex/
+*.pem
+*.key
+
+# Python builds and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local preview and browser test output
+node_modules/
+_site/
+.jekyll-cache/
+playwright-report/
+test-results/
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
