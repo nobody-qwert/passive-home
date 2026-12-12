@@ -50,6 +50,17 @@ The sky, distant scenery and lawn use [Meadow 2 by Sergej Majboroda](https://pol
 
 The normal build embeds the existing MP4 and poster. To change the film, edit [the timed script](house-v1/tour/script.json) and [camera positions and labels](house-v1/tour/shots.js). The renderer uses the same WebGL scene as the interactive model. Timings are in frames at 24 fps. Off-grid operation is a design goal. Confirm the winter energy balance, usable battery capacity and starting loads before sizing equipment.
 
+After changing room geometry, rebuild the lighting and fallback views before rendering the film. The light map stores soft shadows and diffuse daylight for the illustrated layout with open shutters. It is an illustration, separate from the solar calculations. This step uses Playwright, Chromium, and Python with NumPy, Pillow, SciPy and `embreex`. Run from the repository root with a working folder outside the repository.
+
+```sh
+cd house-v1
+work=/tmp/casa-mures
+node tour/render.cjs "$work" --geometry
+python tour/bake.py "$work"
+node tour/render.cjs "$work" --stills
+python tour/stills.py "$work"
+```
+
 For a new render, use Node with Playwright and Chromium, FFmpeg with libx264 and libwebp, and Python with `kokoro-onnx==0.6.1`, NumPy and SoundFile. The English narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) with the `af_heart` voice. Put [the two model files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) named `kokoro-v1.0.onnx` and `voices-v1.0.bin` in a working directory outside the repository. Set `BROWSER` to a Chromium executable if using a system installation. Run these commands from the repository root with the Python environment active.
 
 ```sh
@@ -59,8 +70,11 @@ python tour/narrate.py "$work"
 node tour/render.cjs "$work" --preview
 node tour/render.cjs "$work"
 sh tour/encode.sh "$work"
+python tour/check.py
 python build.py
 ```
+
+The renderer checks the 3D image before adding labels. The final check decodes all 720 frames and flags missing images, repeated frames and abrupt brightness changes.
 
 ## Future GitHub Pages setup
 
