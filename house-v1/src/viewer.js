@@ -60,7 +60,12 @@ function modelViewer(canvas,onCamera,mode='outside') {
   ceiling.position.y=2.65;
   scene.add(ceiling);
   const bounce=roomLighting(T,house,ceiling,invalidate);
-  const shaded=contactPass(T,renderer);
+  const shade=contactPass(T,renderer);
+  const reflect=interiorReflections(T,scene,renderer);
+  function shaded(model,camera,scale){
+    reflect(camera,mode==='walk');
+    shade(model,camera,scale);
+  }
   const sky=new T.HemisphereLight(0xe4eeff,0xdaceb7,1.44);
   const taskLight=new T.PointLight(0xffdeb0,.48,1.38,1.7);
   taskLight.position.set(-4.12,1.61,-2.8);
@@ -358,7 +363,7 @@ function roomLighting(T,house,ceiling,invalidate){
     texture.image.addEventListener('load',()=>{texture.needsUpdate=true;invalidate()},{once:true});
   }
   function collect(mesh){
-    if(!mesh.isMesh||mesh.material.transparent||mesh.material.isMeshBasicMaterial)return;
+    if(!mesh.isMesh||mesh.material.transparent||mesh.material.isMeshBasicMaterial||mesh.material.isShaderMaterial)return;
     const geometry=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry;
     const world=geometry.getAttribute('position').clone().applyMatrix4(mesh.matrixWorld);
     if(baking)triangles.push(world.array);
@@ -412,4 +417,60 @@ function roomLighting(T,house,ceiling,invalidate){
       [x,y,nx,ny,...a.toArray(),...u.toArray(),...v.toArray(),...normal.toArray()])};
   }
   return intensity=>{for(const m of materials)m.lightMapIntensity=intensity};
+}
+
+// Render a small off-axis view through each visible reflective surface. The
+// mirrored eye and the four physical edges define the frustum, with its near
+// plane at the glass so geometry behind the wall cannot enter the reflection.
+function interiorReflections(T,scene,renderer){
+  const virtual=new T.PerspectiveCamera();
+  const panes=new T.Group();
+  scene.add(panes);
+  function add(x,y,z,w,h,angle,light,res){
+    const target=new T.WebGLRenderTarget(res,Math.round(res*h/w));
+    const surface=new T.MeshBasicMaterial({map:target.texture,color:light});
+    const mesh=new T.Mesh(new T.PlaneGeometry(w,h),surface);
+    mesh.position.set(x,y,z);mesh.rotation.y=angle;
+    const normal=new T.Vector3(Math.sin(angle),0,Math.cos(angle));
+    const along=new T.Vector3(normal.z,0,-normal.x);
+    panes.add(mesh);
+    return camera=>{
+      const eye=camera.position;
+      const offset=eye.clone().sub(mesh.position);
+      const near=offset.dot(normal);
+      // Test all corners, so a partially visible pane keeps reflecting even
+      // when its centre has moved past the edge of the frame.
+      const corners=[];
+      for(const sign of [-1,1])for(const side of [-1,1]){
+        const corner=mesh.position.clone().addScaledVector(along,sign*w/2);
+        corner.y+=side*h/2;
+        corners.push(corner.project(camera));
+      }
+      mesh.visible=near>.04&&offset.length()<5&&
+        !['x','y','z'].some(axis=>corners.every(c=>c[axis]>1)||corners.every(c=>c[axis]<-1));
+      if(!mesh.visible)return;
+      const middle=offset.dot(along),top=-offset.y+h/2;
+      virtual.position.copy(eye).addScaledVector(normal,-2*near);
+      virtual.lookAt(virtual.position.clone().add(normal));
+      virtual.near=near+.003;virtual.far=45;
+      virtual.projectionMatrix.makePerspective(middle-w/2,middle+w/2,top,top-h,virtual.near,virtual.far);
+      virtual.projectionMatrixInverse.copy(virtual.projectionMatrix).invert();
+      virtual.updateMatrixWorld();
+      renderer.setRenderTarget(target);
+      renderer.render(scene,virtual);
+    };
+  }
+  const mirror=add(2.99,1.5,-3.102,.555,.724,0,0xeeeef1,384);
+  const television=add(-.641,.96,1.82,1.153,.647,Math.PI/2,0x44484c,320);
+  for(const mesh of panes.children){
+    const map=mesh.material.map;
+    map.repeat.x=-1;map.offset.x=1;
+  }
+  return (camera,active)=>{
+    panes.visible=false;
+    if(!active)return;
+    mirror(camera);television(camera);
+    panes.visible=true;
+    renderer.setRenderTarget(null);
+  };
 }

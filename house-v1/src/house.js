@@ -603,7 +603,7 @@ function createHouse(T, onTextureLoad) {
     glaze.map=texture(256,256,(c,w,h)=>{
       c.fillStyle='#fefbf5';c.fillRect(0,0,w,h);
       const pool=c.createRadialGradient(113,131,105,128,128,172);
-      pool.addColorStop(0,'#80594400');pool.addColorStop(1,'#752f1f3a');
+      pool.addColorStop(0,'#80594400');pool.addColorStop(1,'#752f1f20');
       c.fillStyle=pool;c.fillRect(0,0,w,h);
       for(let i=0;i<1400;i++){
         c.fillStyle=i%3?'#5e381b22':'#fff4d666';
@@ -622,54 +622,77 @@ function createHouse(T, onTextureLoad) {
   piece(trim,761,76.5,329,76,71.8,3.5,.75);
   piece(bronze,761,76.5,331,72.8,68.2,2,.9);
   piece(zinc,761,76.5,332.2,66.1,59.6,.7,.5);
-  function drawFire(c,w,h,time=0){
-    c.globalCompositeOperation='source-over';
-    const bg=c.createRadialGradient(253,340,18,253,340,387);
-    bg.addColorStop(0,'#ff912a');bg.addColorStop(.4,'#913815');bg.addColorStop(1,'#180f0d');
-    c.fillStyle=bg;c.fillRect(0,0,w,h);
-    c.fillStyle='#380f0755';
-    for(let i=0;i<7;i++)c.fillRect(0,11+i*57,w,3);
-    const flame=(a,y,width,height,lean)=>{
-      if(time){
-        const phase=a*.17;
-        height*=.86+.13*sin(time*12+phase)+.1*sin(time*19-phase);
-        lean+=.31*sin(time*9+phase)+.13*sin(time*14-phase);
+  // Luminous, turbulent plumes rise behind a static bed of split logs.
+  // Continuous noise keeps the fire coherent while the camera moves.
+  const hearth=new T.ShaderMaterial({
+    uniforms:{seconds:{value:1.75}},
+    vertexShader:`
+      varying vec2 coord;
+      void main(){
+        coord=uv;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`
+      varying vec2 coord;
+      uniform float seconds;
+      float hash(vec2 p){
+        vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
+        q+=dot(q,q.yzx+33.33);
+        return fract((q.x+q.y)*q.z);
       }
-      c.save();c.translate(a,y);c.scale(width,-height);
-      const colour=c.createLinearGradient(0,0,0,1);
-      colour.addColorStop(0,'#fffdb5');colour.addColorStop(.32,'#ffbc32');
-      colour.addColorStop(.65,'#fe6d09');colour.addColorStop(1,'#ed4d0000');
-      c.fillStyle=colour;c.beginPath();c.moveTo(-.5,0);
-      c.bezierCurveTo(-.77,.51,lean+.05,.39,lean,1);
-      c.bezierCurveTo(lean+.55,.56,.73,.32,.5,0);c.fill();c.restore();
-    };
-    c.globalCompositeOperation='screen';
-    for(let i=0;i<23;i++)flame(73+(i*59)%374,385,29+(i*31)%89,95+(i*91)%275,Math.sin(i)*.83);
-    c.globalCompositeOperation='source-over';
-    for(const [a,y,angle] of [[43,380,-.18],[135,337,.23],[111,420,-.08]]){
-      c.save();c.translate(a,y);c.rotate(angle);
-      const bark=c.createLinearGradient(0,-29,0,28);
-      bark.addColorStop(0,'#fb9145');bark.addColorStop(.14,'#713117');bark.addColorStop(.6,'#281813');bark.addColorStop(1,'#a4350c');
-      c.fillStyle=bark;c.fillRect(0,-28,312,55);
-      for(let i=0;i<60;i++){
-        c.fillStyle=i%6?'#100d0b77':'#f2702a85';
-        c.fillRect((39*i)%271,Math.sin(i*9.2)*24,14+23*Math.cos(i),3);
+      float noise(vec2 p){
+        vec2 i=floor(p),f=fract(p);
+        f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),
+                   mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);
       }
-      c.restore();
-    }
-    c.globalCompositeOperation='screen';
-    for(let i=0;i<9;i++)flame(89+(i*61)%316,403,13+i*3,45+i*9,Math.sin(i));
-    for(let i=0;i<54;i++){
-      c.fillStyle='#ffae3c9c';c.fillRect(60+(i*131)%390,270+Math.sin(i*3)*132,2,4);
-    }
-    c.fillStyle='#e7e5df10';c.beginPath();c.moveTo(0,0);c.lineTo(193,0);c.lineTo(58,h);c.lineTo(0,h);c.fill();
-  }
-  const ember=texture(512,454,drawFire);
-  function animateFire(time){
-    drawFire(ember.image.getContext('2d'),512,454,time);
-    ember.needsUpdate=true;
-  }
-  put(interior,plane,basic({map:ember}),.51,.765,-.317,.636,.57,1);
+      float turbulence(vec2 p){
+        float n=0.,scale=.55;
+        for(int i=0;i<5;i++){
+          n+=scale*noise(p);
+          p=mat2(1.77,-1.06,1.06,1.77)*p+4.71;
+          scale*=.52;
+        }
+        return n;
+      }
+      vec3 plume(vec2 p,float t){
+        vec2 q=vec2(p.x*6.,p.y*2.7-t*1.12);
+        float bend=(noise(q*.76)-.5)*(.4+p.y);
+        float flame=turbulence(q+vec2(bend*1.47,0.));
+        float fuel=.47+.12*sin(p.x*26.+bend*5.)+.18*sin(p.x*13.+bend*3.);
+        float v=flame+fuel*.39-.27-p.y*.52-1.11*abs(p.x-.51)*(.37+p.y);
+        vec3 hot=vec3(1.,.092,.003)*smoothstep(-.075,.07,v);
+        hot+=vec3(.34,.61,.038)*smoothstep(.055,.185,v);
+        hot+=vec3(.22,.38,.48)*smoothstep(.16,.33,v);
+        return hot*(1.-smoothstep(.76,1.,p.y));
+      }
+      vec3 logWood(vec3 base,vec2 p,vec2 centre,float slope,float length,float width){
+        p-=centre;
+        p.y-=slope*p.x;
+        vec2 bark=vec2(p.x*17.,p.y*80.);
+        float n=turbulence(bark);
+        float edge=min(length-abs(p.x),width-abs(p.y))+.016*(n-.5);
+        float coal=max(0.,.75-n)*.4+smoothstep(.61,.74,n)*.76;
+        vec3 wood=vec3(.022,.008,.003)+coal*vec3(.85,.055,.002);
+        wood+=vec3(.91,.18,.011)*exp(-abs(edge)*172.)*smoothstep(.21,.76,n);
+        return mix(base,wood,smoothstep(-.003,.003,edge));
+      }
+      void main(){
+        vec2 p=coord;
+        vec3 fire=vec3(.017,.006,.003)+vec3(.5,.058,.004)*exp(-length((p-vec2(.5,.23))*3.6));
+        fire+=plume(p,seconds);
+        fire=logWood(fire,p,vec2(.44,.185),-.132,.336,.064);
+        fire=logWood(fire,p,vec2(.55,.135),.21,.343,.06);
+        fire=logWood(fire,p,vec2(.46,.057),-.04,.392,.057);
+        fire+=plume(vec2(p.x+.04,p.y*2.1+.13),seconds*.82+5.)*.85;
+        vec2 edge=min(p,1.-p);
+        float shade=smoothstep(.0,.11,edge.x)*smoothstep(0.,.085,edge.y);
+        gl_FragColor=vec4(fire*(.38+.62*shade),1.);
+        #include <colorspace_fragment>
+      }`
+  });
+  const animateFire=time=>{hearth.uniforms.seconds.value=time};
+  put(interior,plane,hearth,.51,.765,-.317,.636,.57,1);
   piece(new T.MeshPhongMaterial({color:'#937663',transparent:true,opacity:.16,shininess:85}),761,76.5,333.4,64,57.4,.4);
   for(const yy of [54,99])cylinder(trim,725.7,yy,332.4,1.35,8);
   piece(zinc,795.6,76.5,332.2,2.1,2.1,.9,.24);
@@ -781,7 +804,7 @@ function createHouse(T, onTextureLoad) {
   piece(matteBorder,388,77,82.5,46,2,41,1);
   cylinder(darkStone,393,78.2,83,3.1,.4);
   faucet(388,93.5,56);
-  // Stainless drainer, a soap dispenser, and a pair of fluted glass oil bottles.
+  // Soap dispenser and a pair of capped oil bottles.
   cylinder(forest,421,100.2,62,3.4,13.4,3.4,28);
   cylinder(steel,421,107.8,62,1.5,2);
   link(steel,421,109,62,417.3,109,62,.42);
@@ -1050,7 +1073,7 @@ function createHouse(T, onTextureLoad) {
   for(let i=0;i<3;i++)piece(i===1?walnut:oak,668.4,38,494+53*i,2,34,52,.8);
   for(let i=0;i<12;i++)piece(oak,670,38,524+i*4.2,1.7,33,1.65);
   piece(bronze,643,96,547,4,69,120,1.4);
-  piece(metal('#111719',.15,.42),645.3,96,547,.7,65,116);
+  piece(metal('#171b21',.34,.1),645.3,96,547,.7,65,116);
   for(const z of [513,581])piece(bronze,645,59,z,24,6,3);
   plant(650,56,477,.43,clay);
   book(646,56,616,forest,.05,25,14);
