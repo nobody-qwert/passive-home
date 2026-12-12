@@ -21,41 +21,7 @@ function makeFilm(source,viewer,script){
   const layer=()=>Object.assign(document.createElement('canvas'),{width:W,height:H});
   const film=layer(),g=film.getContext('2d',{alpha:false,willReadFrequently:true});
   const previous=layer().getContext('2d',{willReadFrequently:true});
-  // Read the resolved framebuffer before compositing labels. An asynchronous
-  // drawImage of a WebGL canvas can return an empty layer on GPU switches.
-  const gl=source.getContext('webgl2');
-  const pixels=new Uint8Array(W*H*4),image=new ImageData(W,H);
-  function photograph(scale,time){
-    if(gl.drawingBufferWidth!==W||gl.drawingBufferHeight!==H)throw Error('Incorrect capture size');
-    for(let attempt=0;attempt<3;attempt++){
-      viewer.capture(camera,scale,time);
-      gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
-      let covered=0,low=255,high=0;
-      for(let y=24;y<H;y+=48)for(let x=24;x<W;x+=48){
-        const p=4*(y*W+x);
-        if(pixels[p+3]<240)continue;
-        covered++;
-        low=Math.min(low,pixels[p+1]);high=Math.max(high,pixels[p+1]);
-      }
-      if(covered<250||high-low<32||gl.getError()!==gl.NO_ERROR)continue;
-      // Flip WebGL's bottom-up rows. Blend premultiplied edge pixels against
-      // the pale plot backdrop before writing opaque pixels to the 2D layer.
-      for(let y=0;y<H;y++){
-        const row=pixels.subarray(y*4*W,(y+1)*4*W);
-        for(let x=0;x<row.length;x+=4)if(row[x+3]!==255){
-          const a=1-row[x+3]/255;
-          row[x]=Math.min(255,row[x]+226*a);
-          row[x+1]=Math.min(255,row[x+1]+232*a);
-          row[x+2]=Math.min(255,row[x+2]+222*a);
-          row[x+3]=255;
-        }
-        image.data.set(row,(H-1-y)*4*W);
-      }
-      g.putImageData(image,0,0);
-      return;
-    }
-    throw Error('Invalid 3D frame at '+time+' seconds');
-  }
+  const photograph=frameReader(source,g,false);
   const starts=[...script.map(cue=>cue.frame),653,720];
   const clamp=x=>Math.max(0,Math.min(1,x));
   const ease=x=>clamp(x)**2*(3-2*clamp(x));
@@ -114,7 +80,8 @@ function makeFilm(source,viewer,script){
       :new THREE.PerspectiveCamera(lens,16/9,.025,260);
     camera.position.set(x,y,z);camera.lookAt(tx,ty,tz);
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
-    photograph(ortho?1280/lens:360/(Math.tan(lens*Math.PI/360)*Math.hypot(tx-x,ty-y,tz-z)),frame/24);
+    const scale=ortho?1280/lens:360/(Math.tan(lens*Math.PI/360)*Math.hypot(tx-x,ty-y,tz-z));
+    photograph(()=>viewer.capture(camera,scale,frame/24),frame);
     if(i===4)garden(t);
     const shade=g.createLinearGradient(0,580,0,H);
     shade.addColorStop(0,'#0c201c00');shade.addColorStop(.79,'#071c18c7');shade.addColorStop(1,'#051511dd');
@@ -133,5 +100,48 @@ function makeFilm(source,viewer,script){
       g.drawImage(previous.canvas,0,0);g.globalAlpha=1;
     }
     return film.toDataURL('image/jpeg',.965).split(',')[1];
+  };
+}
+
+// Copy each fully resolved WebGL frame to a CPU-backed canvas. Direct canvas
+// copies can occasionally yield a transparent frame under the overlay labels.
+function frameReader(source,context,transparent){
+  const gl=source.getContext('webgl2');
+  const {width:w,height:h}=context.canvas;
+  const pixels=new Uint8Array(w*h*4),image=new ImageData(w,h);
+  return (render,id)=>{
+    if(gl.drawingBufferWidth!==w||gl.drawingBufferHeight!==h)throw Error('Incorrect capture size');
+    for(let attempt=0;attempt<3;attempt++){
+      render();
+      gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+      const error=gl.getError();
+      let covered=0,low=255,high=0;
+      for(let y=24;y<h;y+=48)for(let x=24;x<w;x+=48){
+        const p=4*(y*w+x);
+        if(pixels[p+3]<240)continue;
+        covered++;
+        low=Math.min(low,pixels[p+1]);high=Math.max(high,pixels[p+1]);
+      }
+      if(covered<w*h/24000||high-low<32||error!==gl.NO_ERROR)continue;
+      // Flip bottom-up rows. Restore straight alpha on transparent previews.
+      for(let y=0;y<h;y++){
+        const row=pixels.subarray(y*4*w,(y+1)*4*w);
+        for(let x=0;x<row.length;x+=4)if(row[x+3]!==255){
+          const a=row[x+3]/255;
+          if(transparent){
+            if(a>0)for(let c=0;c<3;c++)row[x+c]=Math.min(255,row[x+c]/a);
+          }else{
+            row[x]=Math.min(255,row[x]+226*(1-a));
+            row[x+1]=Math.min(255,row[x+1]+232*(1-a));
+            row[x+2]=Math.min(255,row[x+2]+222*(1-a));
+            row[x+3]=255;
+          }
+        }
+        image.data.set(row,(h-1-y)*4*w);
+      }
+      context.putImageData(image,0,0);
+      return;
+    }
+    throw Error('Invalid 3D frame '+id);
   };
 }

@@ -3,7 +3,8 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const preview=process.argv.includes('--preview'),bake=process.argv.includes('--geometry');
-const out=path.join(process.argv[2],preview?'preview':'frames');
+const stills=process.argv.includes('--stills');
+const out=path.join(process.argv[2],stills?'stills':preview?'preview':'frames');
 fs.mkdirSync(out,{recursive:true});
 const cues=require('./script.json');
 const read64=name=>fs.readFileSync(name).toString('base64');
@@ -57,11 +58,36 @@ const read64=name=>fs.readFileSync(name).toString('base64');
     }
     await page.evaluate(script=>{
       const canvas=document.querySelector('canvas');
-      const viewer=modelViewer(canvas,()=>{window.camReady=true});
+      const viewer=window.viewer=modelViewer(canvas,()=>{window.camReady=true});
       if(!viewer)throw Error('WebGL 2 required');
       window.capture=makeFilm(canvas,viewer,script);
     },cues);
     await page.waitForFunction(()=>window.camReady);
+    if(stills){
+      for(const [width,height,modes] of [
+        [1440,725,['plot','inside','cutaway','kitchen','kitchen-closed']],
+        [800,1250,['plot-tall']],
+        [1440,725,['walk-living','walk-kitchen','walk-entry','walk-west','walk-east',
+                   'walk-bath','walk-wc','walk-pantry','walk-utility']]
+      ]){
+        await page.setViewportSize({width,height});
+        for(const name of modes){
+          const png=await page.evaluate(name=>{
+            const [mode,room]=name.split('-');
+            const canvas=document.querySelector('canvas');
+            viewer.resize();
+            viewer.setShutters(room==='closed');
+            viewer.reset(mode,mode==='walk'?room:'living');
+            const copy=Object.assign(document.createElement('canvas'),{width:canvas.width,height:canvas.height});
+            const render=frameReader(canvas,copy.getContext('2d',{willReadFrequently:true}),true);
+            render(()=>viewer.render(),name);
+            return copy.toDataURL('image/png').split(',')[1];
+          },name);
+          fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(png,'base64'));
+        }
+      }
+      return;
+    }
     const frames=preview?cues.flatMap(({frame},i)=>[.13,.53,.96].map(t=>frame+Math.floor(((cues[i+1]?.frame??720)-frame)*t)))
       :Array.from({length:720},(_,i)=>i);
     for(const frame of frames){
