@@ -86,10 +86,12 @@ function makeFilm(source,viewer,script){
     const shade=g.createLinearGradient(0,580,0,H);
     shade.addColorStop(0,'#0c201c00');shade.addColorStop(.79,'#071c18c7');shade.addColorStop(1,'#051511dd');
     g.fillStyle=shade;g.fillRect(0,580,W,500);
-    if(label.length)pin(...label,ease((local-6)/9)*ease((duration-local)/10));
+    if(label.length)pin(...label,ease((local-7)/9)*ease((duration-1-local)/10));
     g.save();
-    const enter=i===0?1:ease(local/9);
-    g.globalAlpha=enter;
+    // Clear the outgoing title before saving the frame for the dissolve.
+    const enter=i===0?1:ease((local-3)/9);
+    const leave=i===shots.length-1?1:ease((duration-1-local)/7);
+    g.globalAlpha=enter*leave;
     g.translate(99,18*(1-enter));
     g.fillStyle=gold;g.font='650 30px Inter';g.letterSpacing='4px';
     g.fillText(section,3,871);
