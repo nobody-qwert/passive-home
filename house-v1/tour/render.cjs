@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
-const preview=process.argv.includes('--preview');
+const preview=process.argv.includes('--preview'),bake=process.argv.includes('--geometry');
 const out=path.join(process.argv[2],preview?'preview':'frames');
 fs.mkdirSync(out,{recursive:true});
 const cues=require('./script.json');
@@ -30,11 +30,30 @@ const read64=name=>fs.readFileSync(name).toString('base64');
       }
     },{
       fonts:['latin','ext'].map(id=>[id,read64('assets/vendor/inter-latin'+(id==='ext'?'-ext':'')+'-wght-normal.woff2')]),
-      images:[['meadow','meadow'],['lawn','turf']].map(([id,f])=>[id,read64('assets/'+f+'.webp')])
+      images:[['meadow','meadow'],['lawn','turf'],...(bake?[]:[['bounce','bounce']])].map(([id,f])=>[id,read64('assets/'+f+'.webp')])
     });
     for(const file of ['assets/vendor/three.min.js','src/plants.js','src/plot.js','src/finish.js',
       'src/house.js','src/walk.js','src/viewer.js','tour/shots.js']){
       await page.addScriptTag({content:fs.readFileSync(file,'utf-8').replace('export function','function')});
+    }
+    if(bake){
+      const layout=await page.evaluate(()=>{
+        const house=createHouse(THREE,()=>{});
+        const ceiling=new THREE.Mesh(new THREE.BoxGeometry(14.20,.10,7.3),new THREE.MeshLambertMaterial());
+        ceiling.position.y=2.65;
+        const {triangles,...layout}=roomLighting(THREE,house,ceiling);
+        const parts=[];
+        for(const buffer of triangles){
+          const bytes=new Uint8Array(buffer.buffer);
+          for(let offset=0;offset<bytes.length;offset+=32768)
+            parts.push(String.fromCharCode(...bytes.subarray(offset,offset+32768)));
+        }
+        return {...layout,bytes:btoa(parts.join(''))};
+      });
+      const {bytes,...atlas}=layout;
+      fs.writeFileSync(path.join(process.argv[2],'rooms.f32'),Buffer.from(bytes,'base64'));
+      fs.writeFileSync(path.join(process.argv[2],'atlas.json'),JSON.stringify(atlas));
+      return;
     }
     await page.evaluate(script=>{
       const canvas=document.querySelector('canvas');

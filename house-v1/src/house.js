@@ -1048,5 +1048,5 @@ function createHouse(T, onTextureLoad) {
     }
   }
   plantGarden(T,yard);
-  return {site,roof,interior,animateFire,yard,plot,grassMesh,approach,glass,headers,curtains,shutters,overhead,walkTrim,lowWall,south};
+  return {site,shell,roof,interior,animateFire,yard,plot,grassMesh,approach,glass,headers,curtains,shutters,overhead,walkTrim,lowWall,south};
 }

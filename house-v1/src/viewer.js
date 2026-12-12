@@ -336,3 +336,75 @@ function contactPass(T,renderer){
     renderer.render(scene,camera);
   };
 }
+// The same rectangle packing runs in the offline baker and the WebGL viewer.
+// Centred UVs and a two-pixel border keep neighbouring surfaces from bleeding.
+function roomLighting(T,house,ceiling){
+  const patches=[],materials=[],triangles=[];
+  const width=2048,height=1024,margin=2;
+  const baking=!document.getElementById('bounce');
+  const texture=baking?null:new T.Texture(document.getElementById('bounce'));
+  if(texture){
+    texture.flipY=false;
+    texture.channel=1;
+    texture.generateMipmaps=false;
+    texture.minFilter=T.LinearFilter;
+    texture.needsUpdate=true;
+    texture.image.addEventListener('load',()=>{texture.needsUpdate=true});
+  }
+  function collect(mesh){
+    if(!mesh.isMesh||mesh.material.transparent||mesh.material.isMeshBasicMaterial)return;
+    const geometry=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry;
+    const world=geometry.getAttribute('position').clone().applyMatrix4(mesh.matrixWorld);
+    if(baking)triangles.push(world.array);
+    if(!texture&&!baking)return;
+    const uv=new T.BufferAttribute(new Float32Array(world.count*2),2);
+    for(let i=0;i<world.count;i++)uv.setXY(i,2/width,2/height);
+    let used=false;
+    for(let i=0;i+5<world.count;i+=3){
+      // Three's plane, box and rounded-box grids all use a,b,c / b,d,c.
+      const point=k=>new T.Vector3().fromBufferAttribute(world,i+k);
+      const a=point(0),b=point(1),c=point(2),d=point(4);
+      const u=c.clone().sub(a),v=b.clone().sub(a);
+      const w=u.length(),h=v.length();
+      if(w<.075||h<.075||w*h<.024||b.distanceToSquared(point(3))>1e-8||
+          c.distanceToSquared(point(5))>1e-8||d.distanceToSquared(b.clone().add(u))>1e-8)continue;
+      const normal=new T.Vector3().crossVectors(v,u).normalize();
+      const center=a.clone().lerp(d,.5);
+      // Skip the exterior faces, wall tops and slab edges.
+      if(center.y<.03||center.y>2.601||Math.abs(center.x)>6.82||Math.abs(center.z)>3.40||
+          (center.y>2.59&&normal.y>0))continue;
+      const nx=Math.max(3,Math.ceil(w*30)),ny=Math.max(3,Math.ceil(h*30));
+      patches.push({nx,ny,a,u,v,normal,uv,i});
+      used=true;
+      i+=3;
+    }
+    if(used&&!baking){
+      mesh.geometry=geometry;
+      geometry.setAttribute('uv1',uv);
+      mesh.material=mesh.material.clone();
+      mesh.material.lightMap=texture;
+      materials.push(mesh.material);
+    }
+  }
+  house.site.updateMatrixWorld(true);ceiling.updateMatrixWorld();
+  for(const root of [house.shell,house.interior,house.headers,house.overhead,ceiling]){
+    root.traverseVisible(mesh=>{if(mesh!==house.lowWall&&mesh.parent!==house.lowWall)collect(mesh)});
+  }
+  patches.sort((a,b)=>b.ny-a.ny);
+  let x=0,y=5,row=0;
+  for(const p of patches){
+    const {nx,ny,uv,i}=p;
+    if(x+nx+2*margin>width){y+=row;x=0;row=0}
+    p.x=x+margin;p.y=y+margin;
+    if(p.y+ny+margin>height)throw Error('Interior light map is full');
+    for(const [k,s,t] of [[0,0,0],[1,0,1],[2,1,0],[3,0,1],[4,1,1],[5,1,0]]){
+      uv.setXY(i+k,(p.x+s*nx)/width,(p.y+t*ny)/height);
+    }
+    x+=nx+2*margin;row=Math.max(row,ny+2*margin);
+  }
+  if(baking){
+    return {width,height,margin,triangles,patches:patches.map(({x,y,nx,ny,a,u,v,normal})=>
+      [x,y,nx,ny,...a.toArray(),...u.toArray(),...v.toArray(),...normal.toArray()])};
+  }
+  return intensity=>{for(const m of materials)m.lightMapIntensity=intensity};
+}
