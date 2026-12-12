@@ -14,9 +14,10 @@ Visit [the local site](http://127.0.0.1:8000/). The root page forwards to `house
 
 ## Explore the design
 
+- **[House tour](house-v1/index.html#tour)** opens automatically. The [30-second film](house-v1/assets/tour.mp4) has English narration and the page shows synchronized captions. If your browser blocks audio, choose **Play with sound** to hear it from the start. Select a chapter to jump to a system. **Explore 3D** opens the model. A direct link to another view skips the film.
 - In **3D model**, choose **3D plan** for a north-up overview or **Cutaway** to see the furnishings past the south wall. Drag to orbit and scroll or pinch to zoom. **Details** hides or shows the markers.
 - Select **[Plot](house-v1/index.html#plot)** to see the assumed 25 × 40 m site. The garden shed stores the cooled generator. Its operating pad is outdoors.
-- In **[Plumbing plan](house-v1/index.html#plumbing)**, select House or Garden and toggle individual pipe layers. The [connection diagram](house-v1/index.html#connections) traces the electric hot water cylinder, WC backup, irrigation and drains.
+- In **[Plumbing plan](house-v1/index.html#plumbing)**, select House or Garden and toggle individual pipe layers. The [connection diagram](house-v1/index.html#connections) traces the kitchen sink and washer to the bathroom greywater line through an outdoor inspection chamber. The WC has a dedicated drain. Both wastewater routes need approved disposal. The garden uses rainwater.
 - In **[Masonry heater](house-v1/index.html#heater)**, toggle combustion air, flue gases and stored heat. Look at the living and heater rooms in the walkthrough to see the locked glass and service doors.
 - Use **[Backup power](house-v1/index.html#backup)** to compare solar, battery, generator charging, independent generator bypass and a complete outage. The heater and transfer system need specialist design and commissioning.
 - Use **Shutters** in the exterior, garden or kitchen view to compare the five insulated shutters open and closed. The three south windows stay clear.
@@ -44,6 +45,22 @@ Update supplier records in `house-v1/prices/*.csv`. Run the build to refresh `BO
 Include the rebuilt `house-v1/index.html` with source changes. The five original files in `house-v1/originals/` are ignored by Git. Back them up separately. The build uses the WebP copies in `house-v1/assets/sketches/`.
 
 The sky, distant scenery and lawn use [Meadow 2 by Sergej Majboroda](https://polyhaven.com/a/meadow_2), published under CC0 by Poly Haven. The landscape illustrates the design and does not represent a survey of the plot. WebP views in `house-v1/assets/` provide offline previews on devices without WebGL. Each exterior has landscape and portrait versions.
+
+### Regenerate the tour
+
+The normal build embeds the existing MP4 and poster. To change the film, edit [the timed script](house-v1/tour/script.json) and [camera positions and labels](house-v1/tour/shots.js). The renderer uses the same WebGL scene as the interactive model. Timings are in frames at 24 fps. Off-grid operation is a design goal. Confirm the winter energy balance, usable battery capacity and starting loads before sizing equipment.
+
+For a new render, use Node with Playwright and Chromium, FFmpeg with libx264 and libwebp, and Python with `kokoro-onnx==0.6.1`, NumPy and SoundFile. The English narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) with the `af_heart` voice. Put [the two model files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) named `kokoro-v1.0.onnx` and `voices-v1.0.bin` in a working directory outside the repository. Set `BROWSER` to a Chromium executable if using a system installation. Run these commands from the repository root with the Python environment active.
+
+```sh
+cd house-v1
+work=/tmp/casa-mures
+python tour/narrate.py "$work"
+node tour/render.cjs "$work" --preview
+node tour/render.cjs "$work"
+sh tour/encode.sh "$work"
+python build.py
+```
 
 ## Future GitHub Pages setup
 
