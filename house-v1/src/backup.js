@@ -31,7 +31,7 @@
       note: 'With no available source, powered circulation, lights and pumps stop. The wood heater must remain safe even if the generator never starts.'
     }
   };
-  const idle = {pv: 'No sun', battery: 'Unavailable', gen: 'Off', inverter: 'Off', transfer: 'Isolated', essential: 'Off', water: 'Shed'};
+  const idle = {pv: 'No sun', battery: 'Unavailable', gen: 'Off', inverter: 'Off', transfer: 'Isolated', essential: 'Off', water: 'Off'};
   buttons.forEach(button => button.addEventListener('click', () => {
     const key = button.dataset.backup;
     const mode = scenarios[key];

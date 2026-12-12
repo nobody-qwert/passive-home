@@ -130,8 +130,7 @@
 
   // Attach details to model coordinates rather than fixed screen pixels.
   const info={
-    generator:[[4,.86,-11.35], '6 kW generator','Outdoor operation only. Use a compatible charger or an independent transfer to essential loads. Check clearances to homes, vents and openings.','backup'],
-    store:[[-4.3,2,-7], 'Garden store','Store the cooled, disconnected generator here only after verifying water protection and fire clearances. Never run it in the shed.','backup'],
+    generator:[[4.6,.86,-11.35], '6 kW generator','Run dry and uncovered on the open pad. Remove the storage cover before starting. Use a compatible charger or an independent transfer to essential loads. Check clearances to homes, vents and openings.','backup'],
     well:[[-10,1,-27.35], 'Well','Test and treat the water before feeding the kitchen, bathroom and hot water cylinder. Confirm groundwater direction and sanitary setbacks.','garden-pipes'],
     cistern:[[-9.8,.22,-6.85], 'Buried cistern','Filtered roof water supplies the WC and garden through separate pumps. Keep the cover accessible for service.','garden-pipes'],
     pond:[[7.5,.1,-23.85], 'Rain-fed pond','Keep the pond isolated from both wastewater systems. Check safe edges, overflow and winter conditions.','water'],
@@ -203,7 +202,7 @@
       if($('#walkPosition').textContent!==where)$('#walkPosition').textContent=where;
       return;
     }
-    const show=mode==='plot'?['generator','store','well','cistern','pond','wastewater','tapA','tapB','pv']:
+    const show=mode==='plot'?['generator','well','cistern','pond','wastewater','tapA','tapB','pv']:
       mode==='kitchen'?['cooking','washer','sink']:['inside','cutaway'].includes(mode)?
       ['pantry','electric','pumps','stove','mass','cylinder','bedroom','bedroomWest','cooking','wcWindow']:[
       ...(front>.18?['pv']:[]),

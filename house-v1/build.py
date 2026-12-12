@@ -59,7 +59,7 @@ def previews():
     views = {
         'outside': 'South entrance and east wall with high WC window',
         'garden': 'Kitchen and bathroom windows with separate garden doors',
-        'plot': 'Whole 25 × 40 m plot with garden beds, well, tanks, pond, shed and outdoor generator',
+        'plot': 'Whole 25 × 40 m plot with garden beds, well, tanks, pond and outdoor generator',
         'inside': 'Furnished 3D floor plan viewed from above, north at the top',
         'cutaway': 'Angled cutaway of the furnished rooms with the masonry heater in the centre',
         'kitchen': 'Induction hob, electric oven, sink and front-loading clothes washer',

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 850" width="1000" height="850" role="img" aria-labelledby="site-title site-desc">
   <title id="site-title">Illustrative site plan for a 1,000 m² plot in Mureș</title>
-  <desc id="site-desc">North up. A 25 by 40 metre plot with a street to the south. The house sits 6.5 metres north of the street. The northwest well supplies potable fixtures through the heater room wet bay. Four downpipes feed a buried western cistern with overflow to the rain garden. Separate frost-protected sleeves bring rainwater and well water through the north wall into the heater room. Well backup to the WC rainwater station crosses an air gap. Two seasonal garden taps use rainwater only. Their branch is shown on the garden plumbing plan. The open generator pad is northeast of the house centre. The western shed stores the cooled generator only. An independent pond takes rain only. The northeast tank locations are conditional on sewer availability and approvals. An open lane along the east boundary allows maintenance access. The kitchen sink and clothes washer join the shower and basin greywater at an outdoor inspection chamber. The toilet has an independent foul pipe. The diagram does not show a permitted discharge.</desc>
+  <desc id="site-desc">North up. A 25 by 40 metre plot with a street to the south. The house sits 6.5 metres north of the street. The northwest well supplies potable fixtures through the heater room wet bay. Four downpipes feed a buried western cistern with overflow to the rain garden. Separate frost-protected sleeves bring rainwater and well water through the north wall into the heater room. Well backup to the WC rainwater station crosses an air gap. Two seasonal garden taps use rainwater only. Their branch is shown on the garden plumbing plan. One portable petrol generator stands on an open pad northeast of the house centre. An independent pond takes rain only. The northeast tank locations are conditional on sewer availability and approvals. An open lane along the east boundary allows maintenance access. The kitchen sink and clothes washer join the shower and basin greywater at an outdoor inspection chamber. The toilet has an independent foul pipe. The diagram does not show a permitted discharge.</desc>
   <defs>
     <linearGradient id="site-lawn" x1="0" x2="1" y1="0" y2="1">
       <stop stop-color="#e4ebd0"/><stop offset=".55" stop-color="#eef0d9"/><stop offset="1" stop-color="#dfe6c8"/>
@@ -31,12 +31,6 @@
       <rect x="-9" y="-7" width="18" height="14" rx="2.5" fill="#e97d2c" stroke="#403e34" stroke-width="2.2"/>
       <path d="M-6 7V9H-2V7M-9-3H9" stroke="#403e34" stroke-width="1.7" fill="none"/>
       <circle cx="4" cy="1" r="2" fill="#403e34"/>
-    </g>
-    <g id="site-store">
-      <rect x="-22.05" y="-18.9" width="44.1" height="37.8" fill="url(#site-slate)" stroke="#33453b" stroke-width="1.6"/>
-      <path d="M-22 0H22V-19H-22Z" fill="#303d39" opacity=".28"/>
-      <path d="M-22 0H22" stroke="#33453b" stroke-width="2.5"/>
-      <path d="M20 6V-6" stroke="#f9d595" stroke-width="2.5"/>
     </g>
     <pattern id="site-slate" width="8" height="8" patternUnits="userSpaceOnUse" x="198">
       <rect width="8" height="8" fill="#6a746e"/>
@@ -245,12 +239,8 @@
     <use xlink:href="#site-tap" x="372.5" y="285"/>
   </g>
   <g>
-    <title>Open-air generator pad at 16.5 m east and 21.5 m north. Verify clearances before use.</title>
-    <use xlink:href="#site-pad" x="398.75" y="398.75"/>
-  </g>
-  <g>
-    <title>Storage shed at 8.2 m east and 17.15 m north. Never operate the generator inside.</title>
-    <use xlink:href="#site-store" transform="translate(253.5 474.875) scale(.81 .74)"/>
+    <title>Proposed open-air generator pad at 17.10 m east and 21.50 m north. The nearest corner is about 20.29 m from the proposed well centre. Verify all clearances on site.</title>
+    <use xlink:href="#site-pad" x="409.25" y="398.75"/>
   </g>
   <g class="site-text" text-anchor="middle">
     <text x="328.75" y="566" fill="white" class="site-heading">14.20 × 7.30 m</text>
@@ -268,8 +258,7 @@
       <text x="197" y="413" text-anchor="start">Tap A</text>
       <text x="356" y="290" text-anchor="end">Tap B</text>
     </g>
-    <text class="site-name" x="423" y="403" text-anchor="start">Pad</text>
-    <text class="site-name" x="252" y="452">Shed</text>
+    <text class="site-name" x="409.25" y="431">Pad</text>
     <text transform="translate(527 594) rotate(-90)" text-anchor="middle" font-weight="600" font-size="15" fill="#5b6558">Maintenance access</text>
     <path d="M521 765V717M515 724L521 716L527 724" fill="none" stroke="#62715f" stroke-width="2"/>
     <text class="site-name" x="328" y="741" text-anchor="start">Entry</text>
@@ -351,8 +340,8 @@
     <text x="683" y="574" class="site-heading">Taps A and B · rain only</text>
     <use xlink:href="#site-pad" transform="translate(649 606) scale(.85)"/>
     <text x="683" y="612" class="site-heading">Open-air generator pad</text>
-    <use xlink:href="#site-store" transform="translate(649 644) scale(.72)"/>
-    <text x="683" y="650" class="site-heading">Shed · storage only</text>
+    <text x="683" y="635" class="site-small">6 kW petrol · 2.10 × 1.80 m pad.</text>
+    <text x="683" y="655" class="site-small">Nearest corner ≈ 20.29 m to well.</text>
     <path class="site-rule" d="M627 672H976"/>
     <rect x="628" y="687" width="30" height="21" rx="5" fill="#f4e3cc" stroke="#b18961" stroke-width="1.5" stroke-dasharray="4 3"/>
     <text x="670" y="704" class="site-heading">Wastewater study area</text>

@@ -36,9 +36,8 @@ function plotModel({T,site,box,put,round,shade,matte,wood,walnut,trim,zinc,stone
   };
   path(11.8,23,11.8,34.4,1.16);
   path(11.8,34.4,16.9,34.4,1.15);
-  path(11.8,24,16.5,24,.9);
-  path(16.5,24,16.5,21.5,.9);
-  path(11.8,17.15,9.1,17.15,1.15);
+  path(11.8,24,17.1,24,.9);
+  path(17.1,24,17.1,21.5,.9);
   path(15,29,4.7,29,.92);
   path(5,29,5,21,.78);
   path(4.7,29,2.5,34.9,.76);
@@ -111,30 +110,27 @@ function plotModel({T,site,box,put,round,shade,matte,wood,walnut,trim,zinc,stone
     post(zinc,e+.115,n-.23,.89,.036,.13);
     land(stone,e,n-.108,.72,.16,.03,.15);
   }
-  // Enclosed store for the cooled, disconnected machine. Its pad is separate.
-  const storeE=8.2, storeN=17.15;
-  shadow(storeE,storeN,2,1.56);
-  land(wood,storeE,storeN,1.05,1.8,1.30,2.1);
-  for(let i=0;i<12;i++)land(walnut,storeE-.88+i*.16,storeN-.66,1,.028,.05,2);
-  land(trim,storeE+.91,storeN,.99,.05,1.18,1.98);
-  land(walnut,storeE+.94,storeN,.99,.035,1.10,1.90);
-  land(zinc,storeE+.97,storeN,.99,.035,.04,1.9);
+  // Portable generator shown in use on the open pad. A cover is only for storage.
+  const e=17.1,n=21.5,orange=matte('#d96d21');
+  land(stone,e,n,.075,2.1,1.8,.146);
+  shadow(e,n,.94,.87);
+  land(trim,e,n,.25,.87,.62,.08);
+  land(zinc,e-.21,n,.49,.33,.41,.37);
+  land(trim,e+.15,n,.46,.37,.45,.32);
+  land(orange,e,n,.77,.77,.52,.18);
+  post(trim,e+.15,n,.886,.09,.07);
+  land(zinc,e-.08,n-.32,.51,.4,.092,.29);
   for(const s of [-1,1]){
-    box(plot,zinc,x(storeE),2.09,z(storeN)+s*.39,2.04,.12,.87,.37*s);
-    for(let i=0;i<7;i++)box(plot,trim,x(storeE-.99+i*.33),2.15,z(storeN)+s*.39,.027,.039,.87,.37*s);
+    land(trim,e,n+s*.31,.88,.92,.039,.044);
+    for(const side of [-1,1])land(trim,e+side*.43,n+s*.31,.51,.045,.045,.74);
+    round(plot,trim,x(e+.3),.13,z(n)+s*.32,.15,.096,.15,Math.PI/2);
+    round(plot,zinc,x(e+.3),.13,z(n)+s*.38,.065,.028,.065,Math.PI/2);
+    round(plot,trim,x(e-.18),.34,z(n)+s*.225,.149,.095,.149,Math.PI/2);
+    round(plot,orange,x(e-.18),.34,z(n)+s*.279,.114,.019,.114,Math.PI/2);
+    for(let i=0;i<5;i++)land(zinc,e+.15,n+s*.23,.38+i*.04,.29,.03,.013);
   }
-  const orange=matte('#de7528');
-  land(stone,16.5,21.5,.075,2.1,1.8,.146);
-  shadow(16.5,21.5,.94,.87);
-  land(trim,16.5,21.5,.47,.77,.57,.49);
-  land(orange,16.5,21.5,.77,.77,.52,.18);
-  post(trim,16.65,21.5,.886,.09,.07);
-  land(zinc,16.42,21.18,.51,.4,.092,.29);
-  for(const s of [-1,1]){
-    land(trim,16.5,21.5+s*.31,.88,.92,.039,.044);
-    for(const side of [-1,1])land(trim,16.5+side*.43,21.5+s*.31,.51,.045,.045,.74);
-    round(plot,trim,x(16.8),.13,z(21.5)+s*.32,.15,.096,.15,Math.PI/2);
-  }
+  land(trim,e-.43,n,.88,.044,.66,.044);
+  land(trim,e+.43,n,.88,.044,.66,.044);
   plot.visible=false;
   return plot;
 }

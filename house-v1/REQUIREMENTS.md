@@ -318,7 +318,9 @@ The [backup diagram](#backup) assumes a manual start during a grid outage. Prior
 
 Have a qualified electrical designer specify a protected inlet, isolation, break-before-make transfer, earthing, neutral switching, fault protection and commissioning in every mode. Prevent any backfeed into the utility, generator or failed inverter. Never feed an outlet from the generator. See [ESFI generator precautions](https://www.esfi.org/portable-generators/) and [inverter compatibility considerations](https://www.victronenergy.com/live/multiplus_faq). The BOM products establish price references only.
 
-**Outdoor operation only.** Check at least [6.1 m (20 ft) from doors, windows and vents](https://www.cdc.gov/natural-disasters/psa-toolkit/use-a-generator-safely.html) and from homes, including neighbours. Direct exhaust away from buildings, air intakes and paths. Verify local rules, manufacturer clearances, dry outdoor operating conditions and battery-backed carbon monoxide alarms. Never run a portable generator in a shed, garage or dwelling, even with doors open. Stop and cool before refuelling. Keep fuel, spills and runoff away from the well, cistern, drains and pond.
+**Outdoor operation only.** Check at least [6.1 m (20 ft) from doors, windows and vents](https://www.cdc.gov/natural-disasters/psa-toolkit/use-a-generator-safely.html) and from homes, including neighbours. Direct exhaust away from buildings, air intakes and paths. Verify local rules, manufacturer clearances, dry outdoor operating conditions and battery-backed carbon monoxide alarms. Run the portable unit on the open pad. Never operate it in a box, enclosure or building, even with doors open. Stop and cool before refuelling. Keep fuel, spills and runoff away from the well, cistern, drains and pond.
+
+**Storage between outages.** The garden plan includes one generator and no separate building. Shut down and disconnect the generator, then [let it cool completely before fitting a compatible removable storage cover](https://support.generac.com/s/article/How-Do-I-Prepare-My-Portable-Generator-for-Storage). Remove the cover before starting. The [Panzer RD8910EX manual, sections 1 and 8](https://cdn.dedeman.ro/media/catalog/product/fise-tehnice/manual_de_utilizare_generator_panzer_rd4190_rd8910ex_rd10910ex.pdf#page=2) requires dry conditions and good ventilation for storage. Confirm winter storage before purchase. If the pad cannot meet the selected unit’s requirements, move the cooled machine to a suitable dry, secure and ventilated location between uses.
 
 ## Site layout
 
@@ -330,8 +332,7 @@ Only the **1,000 m²** area is known. The site drawing assumes a 25 × 40 m rect
 | Domestic well | 2.50 east, 37.50 north. Check neighbouring land beyond the north and west boundaries. |
 | Buried rainwater cistern | 2.70 east, 17.00 north. Provide surface access to the filter, intake and level sensor. |
 | Seasonal garden taps | A at 4.00 east, 21.00 north. B at 15.00 east, 28.00 north. |
-| Outdoor generator pad | Centre 16.50 east, 21.50 north. Trial 2.10 × 1.80 m pad, open to the sky. |
-| Garden shed | Centre 8.20 east, 17.15 north. Trial 1.80 × 1.30 m shed. Storage for the cooled, disconnected machine only, subject to fire and water protection review. |
+| Outdoor generator pad | Centre 17.10 east, 21.50 north. Trial 2.10 × 1.80 m pad, open to the sky. |
 | Rainwater entry | 13.70 east, 13.80 north. Dedicated sleeve to the east pump bay in the heater room. |
 | Well entry | 13.92 east, 13.80 north. Separate sleeve to the same bay. Confirm real pipe spacing, frost protection and foundation clearances. |
 | Mixed greywater collection | 20.50 east, 25.20 north only if authorised and downgradient |
@@ -340,7 +341,9 @@ Only the **1,000 m²** area is known. The site drawing assumes a 25 × 40 m rect
 
 Points locate indicative centres. Check setbacks to the nearest edges and all neighbouring receptors. Keep the east service route and covers available for inspection and pump-out. Check vehicle loading, turning and hose reach before fixing the garden. Retain the option to connect to a public sewer.
 
-The [3D plot](#plot) shows the generator at its operating position. The pad centre is 7.70 m north of the house wall and about 6.87 m from the nominal eave. Verify the actual machine, exhaust, gutters, all air openings and neighbouring buildings on site. Keep a safe handling route between store and pad. Check noise, fire separation and spill containment. The proposed shed centre is about 21.13 m from the well. Check the nearest edge and all groundwater protection zones. Allow no fuel storage there. Relocate the store if its use cannot be approved.
+The [3D plot](#plot) shows the generator at its operating position. **Preliminary setbacks** place the pad centre 7.70 m north of the house wall and about 6.87 m beyond the nominal eave. The proposed well centre is 21.66 m from the pad centre and 20.29 m from the nearest pad corner (16.05 east, 22.40 north). This leaves only 0.29 m beyond the conditional 20 m line. Survey the well, pad and spill containment and verify the applicable protection zone before choosing the final position.
+
+Check the actual generator and exhaust against gutters, all air openings and neighbouring buildings on site. Keep access clear and spare fuel away from the pad. Verify noise limits and fire separation.
 
 **Groundwater is a deciding factor.** For independent supplies, [Romanian I9-2022, sections 9.1–9.6](https://legislatie.juridice.ro/act/abe6f157e9eb) gives a 20 m separation to a potential pollution source downstream of the well and 50 m upstream. The drawing tests only the 20 m case. The WC and greywater tank centres are approximately 21.69 m and 21.80 m from the proposed well. Tank edges, other sources of pollution, neighbouring lots and sanitary protection zones still need checking. North on the page tells us nothing about groundwater flow. If the 50 m case applies, even the plot diagonal is too short. Resolve the water source and sewer solution with a hydrogeologist and DSP Mureș before drilling or excavation.
 
@@ -460,7 +463,7 @@ Feed the washer from the tested potable cold well line with a dedicated shutoff 
 | Roof and rainwater tank | Clear gutter access, downpipe cleanouts, serviceable filter, retrievable intake and sensor, visible overflow | Inspect after storms and before freezing weather. Protect or drain exposed legs. |
 | Heater room, east pump bay | Pull-out access, isolation, removable unions, air gap and clear overflow | Test low-level backup and recovery. Inspect filters and warning labels. Verify separation after any plumbing changes. |
 | Garden taps A and B | Retrievable pump, screen, separate isolation and drain points | Verify WC reserve lockout. Drain completely before frost. Check for leaks when restarting. |
-| Generator and transfer | Clear outdoor pad, labelled inlet, isolation, protected storage and service records | Check oil, fuel, cables and alarms per manual. Arrange periodic tests of charging, independent bypass, pump starts and mains restoration. |
+| Generator and transfer | Clear outdoor pad, labelled inlet, isolation, removable cover and dry storage | Remove the cover before use. Check oil, fuel, cables and alarms per manual. Log tests of charging, independent bypass, pump starts and mains restoration. |
 | Masonry heater | Utility-side ash drawer, channel cleanouts and sweep access. Locked cold-cleaning glass in living room | Have the heater and chimney inspected and swept to the required schedule. Check seals, latch, combustion air, refractory lining, draught and CO alarms before winter. |
 | Well and wastewater | Separate secure lids, sampling point, pump retrieval space and unobstructed pump-out route | Test water and service equipment on the approved schedules. Keep a log of sampling and sludge removal. |
 | Heat and ventilation | Cylinder removal path, chimney sweep access, replaceable filters, accessible condensate trap | Follow manufacturer intervals. Check ventilation and combustion safety after work. |
