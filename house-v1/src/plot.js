@@ -79,14 +79,19 @@ function plotModel({T,site,box,put,round,shade,matte,wood,walnut,trim,zinc,stone
       post(leaf[i%3],e+.47*w*Math.cos(a),n+.51*d*Math.sin(a),.189,.048+pick()*.074,.015);
     }
   }
-  pond(20,34,2.96,1.56,'#53908c');
+  // Illustrative lined basin for treated greywater in the former tank area.
+  // Keep the 1.80 × 2.60 m outline clear of the separate WC line to the east.
+  const basin=new T.CylinderGeometry(1,1,1,64);
+  put(plot,basin,trim,x(20.1),-.096,z(24.8),.90,.13,1.30);
+  put(plot,basin,matte('#4c8885'),x(20.1),-.029,z(24.8),.83,.008,1.23);
+  // Separate roof-water overflow garden on the west side.
   pond(2.22,20.36,1.19,.81,'#7f9e84');
   for(let i=0;i<33;i++)bush(.59+pick()*.35,2+i*.92,.39+pick()*.33,.56+pick()*.72,i);
   for(let i=0;i<32;i++)bush(6.7+i*.53,39.2,.49+pick()*.34,.68+pick()*.72,i);
   for(let i=0;i<23;i++)bush(24.35,30+i*.41,.37+pick()*.28,.69+pick()*.37,i);
   // Surface fittings only for the buried systems.
   const rain=matte('#196658'),fresh=matte('#457999');
-  for(const [e,n,m] of [[2.7,17,rain],[20.5,25.2,trim],[22,28,trim]]){
+  for(const [e,n,m] of [[2.7,17,rain],[22,28,trim]]){
     post(stone,e,n,.022,.73,.11);
     post(m,e,n,.089,.51,.08);
     for(let i=-3;i<=3;i++)land(zinc,e,n+i*.1,.13,.61,.03,.025);

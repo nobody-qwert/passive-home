@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 648" role="img" aria-labelledby="svc-title svc-desc">
   <title id="svc-title">Water and drain routes through the northern rooms</title>
-  <desc id="svc-desc">The northwest pantry opens only into the kitchen. The centre room has a garden entrance, dry inverter bay west of the heater loading aisle and wet pump bay east. Two frost-protected north entries bring the well and rainwater supplies to this wet bay. Potable well water serves the kitchen sink and clothes washer through a separate warm header in front of the dry bay. It also supplies the shower, bathroom basin and hot water cylinder. Automatic well backup drops across an air gap into the non-potable rainwater station for toilet flushing only. The washer has a cold shutoff under the sink and a trapped connection to the kitchen greywater drain. Kitchen and bathroom greywater join outside. Only the toilet uses the foul pipe. Pipe crossings do not connect.</desc>
+  <desc id="svc-desc">The northwest pantry opens only into the kitchen. The centre room has a garden entrance, dry inverter bay west of the heater loading aisle and wet pump bay east. Two frost-protected north entries bring the well and rainwater supplies to this wet bay. Potable well water serves the kitchen sink and dishwasher through a separate cold water header in front of the dry bay. It also supplies the shower, bathroom basin and hot water cylinder. Automatic well backup drops across an air gap into the non-potable rainwater station for toilet flushing only. The dishwasher has a cold shutoff under the sink and a trapped connection to the kitchen greywater drain. Kitchen and bathroom greywater join outside. Only the toilet uses the foul pipe. Pipe crossings do not connect.</desc>
   <defs>
     <g id="svc-cover" stroke="#304839" stroke-width="2.5" fill="#fff">
       <circle r="10"/><path d="M-5 0H5M0-5V5"/>
@@ -93,8 +93,8 @@
     <use href="#svc-basin" x="274" y="256"/>
     <g stroke="#607367" stroke-width="1.6" fill="#fff">
       <rect x="341" y="236" width="36" height="37" rx="3"/>
-      <path d="M341 244H377M345 240H356"/>
-      <circle cx="359" cy="258" r="10" fill="#eaf3f4"/>
+      <path d="M341 244H377M345 240H356M341 268H377"/>
+      <path d="M351 249H367" stroke-width="3" stroke-linecap="round"/>
       <circle cx="371" cy="240" r="1.3" fill="#607367"/>
     </g>
     <use href="#svc-basin" x="775" y="252"/>
@@ -111,7 +111,7 @@
       <text x="138" y="255" font-weight="600">congelator</text>
       <text x="138" y="281" font-size="15">Pantry</text>
       <text x="274" y="295" font-size="16">Sink</text>
-      <text x="359" y="295" font-size="16">Washer</text>
+      <text x="359" y="295" font-size="16">Dishwasher</text>
       <text x="325" y="326" font-weight="600">Kitchen</text>
       <text x="325" y="351" font-size="16">Both shutoffs under sink</text>
       <text x="325" y="375" font-size="16">Trapped drain above slab</text>
@@ -123,8 +123,8 @@
       <text x="751" y="311" font-weight="600">Bath</text>
       <text x="910" y="311" font-weight="600">WC</text>
     </g>
-    <text x="658" y="365" font-size="16">Well water supplies the sink, clothes washer,</text>
-    <text x="658" y="389" font-size="16">shower, basin and hot water cylinder.</text>
+    <text x="658" y="365" font-size="16">Well water supplies the sink, dishwasher,</text>
+    <text x="658" y="389" font-size="16">shower, basin and cylinder (100 L max).</text>
 
     <path d="M40 436H1008" stroke="#bcc8bc"/>
     <g font-size="16">

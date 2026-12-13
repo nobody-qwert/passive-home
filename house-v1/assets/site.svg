@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 850" width="1000" height="850" role="img" aria-labelledby="site-title site-desc">
   <title id="site-title">Illustrative site plan for a 1,000 m² plot in Mureș</title>
-  <desc id="site-desc">North up. A 25 by 40 metre plot with a street to the south. The house sits 6.5 metres north of the street. The northwest well supplies potable fixtures through the heater room wet bay. Four downpipes feed a buried western cistern with overflow to the rain garden. Separate frost-protected sleeves bring rainwater and well water through the north wall into the heater room. Well backup to the WC rainwater station crosses an air gap. Two seasonal garden taps use rainwater only. Their branch is shown on the garden plumbing plan. One portable petrol generator stands on an open pad northeast of the house centre. An independent pond takes rain only. The northeast tank locations are conditional on sewer availability and approvals. An open lane along the east boundary allows maintenance access. The kitchen sink and clothes washer join the shower and basin greywater at an outdoor inspection chamber. The toilet has an independent foul pipe. The diagram does not show a permitted discharge.</desc>
+  <desc id="site-desc">North up. A 25 by 40 metre plot with a street to the south. The house sits 6.5 metres north of the street. The northwest well supplies potable fixtures through the heater room wet bay. Four downpipes feed a buried western cistern with overflow to the rain garden. Separate frost-protected sleeves bring rainwater and well water through the north wall into the heater room. Well backup to the WC rainwater station crosses an air gap. Two seasonal garden taps use rainwater only. Their branch is shown on the garden plumbing plan. One portable petrol generator stands on an open pad northeast of the house centre. An open lane along the east boundary allows maintenance access. The kitchen sink and dishwasher join the shower and basin greywater at an outdoor inspection chamber. The WC has a separate foul pipe and sealed tank. Check public sewer service first. The northeast study shows a lined pond for treated greywater only, subject to DSP and local approval. The sealed greywater collection alternative would occupy the same site in place of the pond. No discharge is shown.</desc>
   <defs>
     <linearGradient id="site-lawn" x1="0" x2="1" y1="0" y2="1">
       <stop stop-color="#e4ebd0"/><stop offset=".55" stop-color="#eef0d9"/><stop offset="1" stop-color="#dfe6c8"/>
@@ -90,7 +90,7 @@
       <path d="M-3.8 2.6H3.8M0-3V0" fill="none" stroke="#075b55" stroke-width="1.6"/>
     </g>
     <path id="site-kitchen" d="M288.5 533.5V505A8 8 0 0 1 288.5 489V477H361A8 8 0 0 1 377 477H387.4"/>
-    <path id="site-grey" d="M387.4 533.5V477L468.75 395.65V334"/>
+    <path id="site-grey" d="M387.4 533.5V477L461.75 402.65V383"/>
     <path id="site-wc" d="M426.75 533.5V482L495 413.75V285"/>
     <style>
       .site-text{font-family:Inter,Arial,sans-serif;font-size:17px;fill:#253d32}
@@ -148,7 +148,7 @@
     <path d="M110 75H547.5V775H110Z" fill="none" stroke="#6b7953" stroke-width="2"/>
   </g>
 
-  <rect x="387" y="226" width="149" height="149" rx="18" fill="#f4e3cc" fill-opacity=".8" stroke="#b18961" stroke-width="1.55" stroke-dasharray="6 5"/>
+  <rect x="387" y="226" width="149" height="170" rx="18" fill="#f4e3cc" fill-opacity=".8" stroke="#b18961" stroke-width="1.55" stroke-dasharray="6 5"/>
   <!-- Conditional 20 m review distance. Groundwater direction is unknown. -->
   <g clip-path="url(#site-lot)">
     <circle cx="153.75" cy="118.75" r="350" fill="#b0d0e1" fill-opacity=".08" stroke="#397798" stroke-width="1.8" stroke-dasharray="7 6"/>
@@ -157,12 +157,7 @@
   </g>
 
 
-  <!-- Isolated rain-only pond and the separate rain garden. -->
-  <path d="M411 179C406 160 442 153 458 160C477 166 496 149 510 171C522 185 498 214 477 205C449 195 438 218 421 205Q410 195 411 179Z" fill="#d2d8b8" stroke="#8c9a76" stroke-width="1.4"/>
-  <path d="M417 180C416 168 440 160 456 167C474 174 490 157 504 175C513 189 492 206 473 198C454 188 437 213 425 199Q417 193 417 180Z" fill="url(#site-water)" stroke="#497b74" stroke-width="1.5"/>
-  <path d="M425 178Q432 170 440 173M477 191Q487 195 492 190M432 189L440 188M478 176Q490 171 494 176" fill="none" stroke="#e8f4e8" stroke-width="1.7" stroke-linecap="round"/>
-  <use xlink:href="#site-shrub" transform="translate(495 202) scale(.65)"/>
-  <use xlink:href="#site-shrub" transform="translate(424 163) scale(.7)"/>
+  <!-- The western rain garden receives cistern overflow only. -->
   <g transform="translate(149 419) scale(.52 .60) translate(-181 -420)">
     <path d="M150 407C161 395 181 409 198 399S232 415 213 434Q192 453 160 440Q136 432 150 407Z" fill="#9eb791" stroke="#71885c" stroke-width="1.3"/>
     <path d="M153 414Q163 403 179 412C192 419 201 398 211 409C227 427 186 444 169 435Q152 433 153 414Z" fill="url(#site-water)" stroke="#689787" stroke-width="1.1"/>
@@ -174,7 +169,14 @@
   <rect x="145" y="459" width="24" height="37" rx="7" fill="none" stroke="#e9f4e5" stroke-width="1.5"/>
   <circle cx="153.75" cy="118.75" r="21" fill="#f0ebda" stroke="#6e877e" stroke-width="1.5"/>
   <circle cx="153.75" cy="118.75" r="16.5" fill="#b4cfe0" stroke="#6c8fa1"/>
-  <circle cx="468.75" cy="334" r="18" fill="#ebe1d8" stroke="#8b5791" stroke-width="1.3"/>
+  <!-- Lined polishing pond study at E20.10 N24.80. The treatment symbol is schematic. -->
+  <g>
+    <title>1.80 × 2.60 m ellipse for treated greywater only. The well is 20.22 m from the nearest corner of its bounding rectangle. This distance does not establish approval.</title>
+    <ellipse cx="461.75" cy="341" rx="15.75" ry="22.75" fill="url(#site-water)" stroke="#345e59" stroke-width="1.7"/>
+    <path d="M453 326Q457 323 461 326T470 326M454 356Q458 353 462 356T470 356" fill="none" stroke="#edf9f7" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M461.75 380V369" stroke="#137970" stroke-width="3"/>
+    <path d="M456.75 371L461.75 363L466.75 371Z" fill="#137970"/>
+  </g>
   <circle cx="495" cy="285" r="19" fill="#efdbce" stroke="#ab522f" stroke-width="1.4"/>
 
   <!-- Routes stop at the concept systems. No outfall is indicated. -->
@@ -195,7 +197,7 @@
   <path d="M326 471L339 477L326 483Z" fill="#8b5791"/>
   <path d="M363 433L369 444L375 433Z" fill="#296999"/>
   <path d="M137 623L144 611L151 623ZM182 509L171 501L174 515ZM149 451L152 438L161 448Z" fill="#148176"/>
-  <path d="M462.75 382L468.75 371L474.75 382Z" fill="#8b5791"/>
+  <path d="M441.75 416L451.75 412.65L448.4 422.65Z" fill="#8b5791"/>
   <path d="M489 391L495 379L501 391Z" fill="#ab522f"/>
 
   <!-- The roof overhangs the 14.2 × 7.3 m walls. The two garden exits remain separate. -->
@@ -226,7 +228,7 @@
     <use xlink:href="#site-access" x="267.5" y="326"/>
     <use xlink:href="#site-access" x="387.4" y="477"/>
     <use xlink:href="#site-access" x="426.75" y="482"/>
-    <use xlink:href="#site-access" x="468.75" y="395.65"/>
+    <use xlink:href="#site-access" x="461.75" y="402.65"/>
     <use xlink:href="#site-access" x="495" y="413.75"/>
     <use xlink:href="#site-access" x="144" y="675.8"/>
     <use xlink:href="#site-access" x="181" y="519"/>
@@ -249,8 +251,8 @@
     <text class="site-name" x="205" y="162">Well</text>
     <text class="site-name" x="310" y="325" transform="rotate(54 310 325)" style="fill:#315f7d">20 m</text>
     <g class="site-name" text-anchor="end" style="stroke:#fbfaf6">
-      <text x="81" y="414">Rain</text>
-      <text x="81" y="437">garden</text>
+      <text x="81" y="412">Rain</text>
+      <text x="81" y="439">garden</text>
       <text x="81" y="483">Cistern</text>
     </g>
     <path d="M88 420H136M88 477.5H139" fill="none" stroke="#466353" stroke-width="1.5"/>
@@ -263,17 +265,17 @@
     <path d="M521 765V717M515 724L521 716L527 724" fill="none" stroke="#62715f" stroke-width="2"/>
     <text class="site-name" x="328" y="741" text-anchor="start">Entry</text>
     <text x="461.5" y="248" font-size="14" font-weight="600" letter-spacing="1.1" fill="#835b3d" paint-order="stroke" stroke="#f4e3cc" stroke-width="4">STUDY AREA</text>
-    <text x="432" y="141" font-size="15.5" font-weight="600" fill="#345e59">Rain-only pond</text>
     <text x="423" y="279" font-size="15.5" fill="#654f3f">WC only</text>
-    <text x="395" y="309" font-size="15.5" text-anchor="start" fill="#654f3f" paint-order="stroke" stroke="#f4e3cc" stroke-width="4">Greywater</text>
+    <text x="435" y="346" font-size="15.5" text-anchor="end" fill="#345e59" paint-order="stroke" stroke="#f4e3cc" stroke-width="4">Pond</text>
+    <text x="437" y="386" font-size="15.5" text-anchor="end" fill="#734079" paint-order="stroke" stroke="#f4e3cc" stroke-width="4">Treat</text>
   </g>
   <g class="site-text">
     <g class="site-code">
       <circle cx="153.75" cy="118.75" r="12" fill="#296999"/><text x="153.75" y="124.25">1</text>
       <circle cx="157.25" cy="477.5" r="12.5" fill="#137970"/><text x="157.25" y="483">2</text>
-      <circle cx="468.75" cy="334" r="13" fill="#8b5791"/><text x="468.75" y="339.5">3</text>
+      <circle cx="461.75" cy="383" r="11" fill="#8b5791"/><text x="461.75" y="388.5">3</text>
       <circle cx="495" cy="285" r="13" fill="#ab522f"/><text x="495" y="290.5">4</text>
-      <circle cx="460" cy="180" r="13" fill="#137970"/><text x="460" y="185.5">5</text>
+      <circle cx="461.75" cy="341" r="11" fill="#137970"/><text x="461.75" y="346.5">5</text>
     </g>
     <rect x="110" y="75" width="437.5" height="700" fill="none" stroke="#465b47" stroke-width="1.9"/>
     <g transform="translate(33 69)">
@@ -317,9 +319,9 @@
     <g class="site-heading">
       <text x="683" y="147">Well via heater room</text>
       <text x="683" y="226">Rainwater for WC</text>
-      <text x="683" y="342">Sealed greywater tank</text>
+      <text x="683" y="342">Greywater treatment</text>
       <text x="683" y="420">Sealed WC tank</text>
-      <text x="683" y="498">Optional rain pond</text>
+      <text x="683" y="498">Lined pond · study only</text>
     </g>
     <g class="site-small">
       <text x="683" y="170">20 m only if waste downgradient.</text>
@@ -329,26 +331,27 @@
       <use xlink:href="#site-cupboard" transform="translate(649 284) scale(1.35)"/>
       <text x="683" y="289">Station in heater room wet bay</text>
       <text x="683" y="309">with air-gapped well backup.</text>
-      <text x="683" y="365">Kitchen sink and washer join the</text>
-      <text x="683" y="385">shower and basin drain outdoors.</text>
-      <text x="683" y="443">Toilet waste only. Keep east access</text>
-      <text x="683" y="463">clear for emptying both tanks.</text>
-      <text x="683" y="521">Rain only. No pipe from either</text>
-      <text x="683" y="541">tank or from the well.</text>
+      <text x="683" y="365">Kitchen sink and dishwasher join</text>
+      <text x="683" y="385">the shower and basin drain outside.</text>
+      <text x="683" y="443">Keep the east lane clear. Check the</text>
+      <text x="683" y="463">1 m gap to the WC pipe centreline.</text>
+      <text x="683" y="521">Treated greywater only. No outfall.</text>
+      <text x="683" y="541">1.80 × 2.60 m bounding box. Nearest</text>
+      <text x="683" y="561">corner ≈ 20.22 m to well.</text>
     </g>
-    <use xlink:href="#site-tap" x="649" y="568"/>
-    <text x="683" y="574" class="site-heading">Taps A and B · rain only</text>
-    <use xlink:href="#site-pad" transform="translate(649 606) scale(.85)"/>
-    <text x="683" y="612" class="site-heading">Open-air generator pad</text>
-    <text x="683" y="635" class="site-small">6 kW petrol · 2.10 × 1.80 m pad.</text>
-    <text x="683" y="655" class="site-small">Nearest corner ≈ 20.29 m to well.</text>
-    <path class="site-rule" d="M627 672H976"/>
-    <rect x="628" y="687" width="30" height="21" rx="5" fill="#f4e3cc" stroke="#b18961" stroke-width="1.5" stroke-dasharray="4 3"/>
-    <text x="670" y="704" class="site-heading">Wastewater study area</text>
-    <text x="627" y="728" class="site-small">Check public sewer first. Survey setbacks,</text>
-    <text x="627" y="748" class="site-small">slope, groundwater level and flow.</text>
-    <use xlink:href="#site-access" transform="translate(637 773) scale(1.2)"/>
-    <text x="656" y="779" class="site-small">External inspection or access point</text>
+    <use xlink:href="#site-tap" x="649" y="585"/>
+    <text x="683" y="591" class="site-heading">Taps A and B · rain only</text>
+    <use xlink:href="#site-pad" transform="translate(649 619) scale(.85)"/>
+    <text x="683" y="625" class="site-heading">Open-air generator pad</text>
+    <text x="683" y="648" class="site-small">6 kW petrol · 2.10 × 1.80 m pad.</text>
+    <text x="683" y="668" class="site-small">Nearest corner ≈ 20.29 m to well.</text>
+    <path class="site-rule" d="M627 681H976"/>
+    <rect x="628" y="693" width="30" height="21" rx="5" fill="#f4e3cc" stroke="#b18961" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="670" y="710" class="site-heading">DSP and local review</text>
+    <text x="627" y="734" class="site-small">Check the public sewer first. A sealed</text>
+    <text x="627" y="754" class="site-small">greywater tank would replace the pond.</text>
+    <use xlink:href="#site-access" transform="translate(637 777) scale(1.2)"/>
+    <text x="656" y="783" class="site-small">External inspection or access point</text>
     <path d="M859 805V831" stroke="#296999" stroke-width="2.6"/>
     <path d="M844 818H852A7 7 0 0 1 866 818H874" fill="none" stroke="#fbfaf6" stroke-width="7"/>
     <path d="M844 818H852A7 7 0 0 1 866 818H874" fill="none" stroke="#8b5791" stroke-width="2.6"/>

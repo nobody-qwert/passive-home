@@ -21,8 +21,8 @@
     <path id="pl-kitchen-run" d="M388 101V118H480V-79M448 103V118"/>
     <path id="pl-wc-run" d="M1325 123H1270V-79"/>
     <path id="pl-grey-run" d="M925 104V115H1045V-79M1009 101V115"/>
-    <path id="pl-well-run" d="M852-67V132M376 101V55H1075V204H1067M416 55V92H450V103M913 55V101M992 55V101"/>
-    <path id="pl-hot-run" d="M1057 192V69H398V101M937 69V101M1015 69V101"/>
+    <path id="pl-well-run" d="M852-67V132M376 101V55H1075V204H1063M416 55V92H450V103M913 55V101M992 55V101"/>
+    <path id="pl-hot-run" d="M1057 197V69H398V101M937 69V101M1015 69V101"/>
     <path id="pl-flush-run" d="M830-67V172H895V158H1358V124M852 154V161H830"/>
   </defs>
 
@@ -51,7 +51,7 @@
     <text x="1293" y="-39" font-size="20" font-weight="600" fill="#8d481e">WC foul</text>
   </g>
   <g id="pl-grey">
-    <title>Kitchen sink and clothes washer join the shower and basin greywater at an outdoor inspection chamber.</title>
+    <title>Kitchen sink and dishwasher join the shower and basin greywater at an outdoor inspection chamber.</title>
     <use xlink:href="#pl-kitchen-run" class="pl-edge"/>
     <use xlink:href="#pl-kitchen-run" class="pl-pipe pl-g"/>
     <use xlink:href="#pl-grey-run" class="pl-edge"/>
@@ -79,7 +79,7 @@
     <use xlink:href="#pl-port" x="398" y="101"/><use xlink:href="#pl-port" x="937" y="101"/><use xlink:href="#pl-port" x="1015" y="101"/>
   </g>
   <g id="pl-cold" color="#2268a0">
-    <title>Tested well water to sink, washer, shower, basin and cylinder. The backup spout ends above an air gap.</title>
+    <title>Tested well water to sink, dishwasher, shower, basin and cylinder. The backup spout ends above an air gap.</title>
     <use xlink:href="#pl-well-run" class="pl-edge"/>
     <use xlink:href="#pl-well-run" class="pl-pipe pl-c"/>
     <g fill="#2268a0">
@@ -112,7 +112,7 @@
 
   <g class="pl-small">
     <text x="386" y="148">Sink</text>
-    <text x="463" y="148">Washer</text>
+    <text x="465" y="148">Dishwasher</text>
     <text x="641" y="135" transform="rotate(-90 641 135)">Dry bay</text>
     <text x="920" y="142">Shower</text>
     <text x="1008" y="142">Basin</text>
@@ -126,9 +126,9 @@
     <text x="234" y="568">Bedroom 1</text><text x="537" y="582">Entry</text>
     <text x="796" y="565">Living room</text><text x="1192" y="569">Bedroom 2</text>
   </g>
-  <circle cx="1044" cy="219" r="32" fill="#fffbf6" stroke="#a9574c" stroke-width="2.8"/>
-  <text x="1044" y="223" font-size="17" font-weight="700" text-anchor="middle" fill="#9c302a">DHW</text>
-  <path d="M1045 229L1040 235H1046L1042 241" stroke="#9c302a" stroke-width="2" fill="none"/>
+  <circle cx="1044" cy="219" r="25" fill="#fffbf6" stroke="#a9574c" stroke-width="2.8"/>
+  <text x="1044" y="221" font-size="14" font-weight="700" text-anchor="middle" fill="#9c302a">DHW</text>
+  <path d="M1045 226L1040 232H1046L1042 238" stroke="#9c302a" stroke-width="2" fill="none"/>
   <g class="pl-text" transform="translate(0 792)">
     <use xlink:href="#pl-valve" x="10" color="#304839"/><text x="34" y="7">Shutoff</text>
     <use xlink:href="#pl-station" x="218" color="#007b68"/><text x="242" y="7">WC pump</text>
@@ -137,7 +137,7 @@
     <text x="712" y="7">Junction</text>
     <path d="M875-12V12" stroke="#304839" stroke-width="4"/><path d="M855 0H895" stroke="#fbfaf6" stroke-width="11"/><path d="M855 0H895" stroke="#304839" stroke-width="4"/>
     <text x="907" y="7">Crossing only</text>
-    <text x="1148" y="7" fill="#9c302a" font-weight="650">DHW</text><text x="1212" y="7">144 L · 2 kW</text>
+    <text x="1148" y="7" fill="#9c302a" font-weight="650">DHW</text><text x="1212" y="7">100 L max · 2 kW</text>
     <text x="710" y="52" text-anchor="middle" fill="#536859">Pressure pipes stay above the slab. Kitchen and bathroom greywater join outdoors.</text>
   </g>
 </g>

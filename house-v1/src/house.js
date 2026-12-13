@@ -758,8 +758,8 @@ function createHouse(T, onTextureLoad) {
   for(let i=0;i<2;i++)round(interior,i?zinc:matteSage,1.20+i*.22,1.05,-3.09,.028,1.96);
 
   // Under-counter appliance bays. Coordinates match the measured kitchen elevation.
-  // West to east: buffer 20, cooking 60, prep 30, sink 60, washer 62 cm.
-  const enamel=metal('#edebe6',.32,.08), obsidian=metal('#171c21',.145,.43);
+  // West to east: buffer 20, cooking 60, prep 30, sink 60, dishwasher 62 cm.
+  const stainless=metal('#c9cdca',.33,.49), obsidian=metal('#171c21',.145,.43);
   const applianceGlass=metal('#263641',.115,.52);
   const dialText=basic({color:'#e4eeea'});
   function dial(m,x,y,z,r,d){
@@ -838,31 +838,21 @@ function createHouse(T, onTextureLoad) {
   piece(applianceGlass,298,47.5,113.8,47,30,.5,.24);
   for(let j=0;j<3;j++)piece(zinc,298,40+j*6,114.09,43,.34,.1);
   piece(zinc,298,28,114,59,1.5,1);
-  // Front loading washing machine with filter hatch, controls and inset drum.
-  piece(steel,449,7,85,56,7,52);
-  piece(enamel,449,47,85,59.4,81,56,1.1);
-  piece(enamel,449,81.3,113.2,59.2,11.8,1.2,.5);
-  piece(steel,449,75.2,113,58.65,.35,.3);
-  piece(pale,430,81.5,114,17,9,.6,.3);
-  piece(zinc,430,79.7,114.45,12,.9,.3);
-  display(467,82,114,'0:45','#ace7ff');
-  for(let n=0;n<6;n++)dial(zinc,460+2.7*n,78.2,114.1,.52,.33);
-  dial(trim,448,81.2,114,4.35,1.3);
-  dial(enamel,448,81.2,115,3.74,2.1);
-  piece(steel,448,83.5,116.2,.4,2.25,.25);
-  for(let n=0;n<12;n++){
-    const a=PI*n/6;
-    dial(zinc,448+5.25*sin(a),81.2+5.2*cos(a),114,.25,.35);
+  // 60 cm under-counter dishwasher with a recessed pull and drop-down door.
+  piece(trim,449,9,84,57,11.2,51);
+  piece(stainless,449,51,85,59.8,73,56.5,.65);
+  piece(steel,449,81,113.25,59.7,13,1.3,.42);
+  piece(zinc,449,74.5,113.52,59.4,.32,.6);
+  piece(zinc,449,69,113.25,30,5.6,.6,.28);
+  piece(steel,449,71,113.75,29.3,.96,1.26,.42);
+  dial(trim,425.5,81,114,2.1,.46);
+  dial(stainless,425.5,81,114.3,1.76,.31);
+  piece(obsidian,449,81,114,17,6.6,.54,.24);
+  display(449,81,114.3,'1:45','#f0c98e');
+  for(const x of [466,473]){
+    piece(trim,x,81,114.2,4.2,1.35,.76,.35);
+    dial(x===466?dialText:zinc,x,83,114,.33,.32);
   }
-  dial(steel,449,47,113,23.2,2);
-  dial(bronze,449,47,114,21.8,3);
-  dial(zinc,449,47,115.5,18.3,2);
-  dial(applianceGlass,449,47,116.6,16.75,1);
-  furnish(new T.TorusGeometry(21.85,.56,8,56),steel,449,47,116);
-  furnish(new T.TorusGeometry(15.7,.66,8,56),obsidian,449,47,117.4);
-  furnish(new T.SphereGeometry(1,36,24).scale(15,15,2.6),applianceGlass,449,47,116.8);
-  dial(steel,469,14,113,4.7,.5);
-  dial(enamel,469,14,113.4,4.45,.52);
   // Glazed backsplash, wall-mounted hood and lit work area.
   const backsplash=['#a2bbad','#bac6b3','#9eafa2'].map(colour=>metal(colour,.26,.04));
   for(let i=0;i<23;i++)for(let j=0;j<(i<9?7:2);j++)
@@ -956,9 +946,10 @@ function createHouse(T, onTextureLoad) {
   piece(striped,1128,79,188,34,45,3.5,1.4);
   // Tentative hot water cylinder reservation. Service and removal are from the bathroom.
   part(1004,179,1084,259,zinc,.085);
-  round(interior,offwhite,3.34,.942,-1.46,.32,1.72);
-  round(interior,matteSage,3.34,1.816,-1.46,.30,.029);
-  cylinder(steel,1044,184,219,7,3);
+  // 100 L maximum. Indicative 50 cm jacket and 95 cm height including cap.
+  round(interior,offwhite,3.34,.545,-1.46,.25,.92);
+  round(interior,matteSage,3.34,1.02,-1.46,.24,.03);
+  cylinder(steel,1044,105,219,5,3);
   piece(porcelain,1359,43,117,20,80,47,4);
   piece(porcelain,1358,84,117,22,3,48,1.3);
   cylinder(steel,1358,85.8,117,3.5,.9);

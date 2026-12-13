@@ -72,7 +72,7 @@
       <text class="el-note" x="140" y="89" style="fill:#215a7e">Freezer</text>
       <text class="el-note" x="140" y="289" style="fill:#215a7e">Fridge</text>
     </g>
-    <g><title>Kitchen · Counter return, dining and east wall. Separate equipment locations for hob, oven and front-loading washer</title>
+    <g><title>Kitchen · Counter return, dining and east wall. Separate equipment locations for hob, oven and dishwasher</title>
       <use xlink:href="#el-outlet" x="265" y="269"/>
       <use xlink:href="#el-outlet" x="265" y="134"/>
       <use xlink:href="#el-outlet" x="581" y="213"/>
@@ -80,7 +80,7 @@
       <use xlink:href="#el-equipment" x="322" y="62"/>
       <use xlink:href="#el-equipment" x="449" y="62"/>
       <text class="el-note" x="300" y="103" style="fill:#215a7e">Hob / oven</text>
-      <text class="el-note" x="449" y="103" style="fill:#215a7e">Washer</text>
+      <text class="el-note" x="427" y="103" style="fill:#215a7e;letter-spacing:0;font-size:16px">Dishwasher</text>
     </g>
     <g><title>Heater room · Dry inverter bay and fixed pump equipment only</title>
       <text class="el-note" transform="translate(639 162) rotate(-90)" style="fill:#215a7e">PV</text>
@@ -88,7 +88,7 @@
       <use xlink:href="#el-equipment" x="639" y="110"/>
       <use xlink:href="#el-equipment" x="831" y="110"/>
     </g>
-    <g><title>Bathroom · Cylinder connection reserved for specialist design</title>
+    <g><title>Bathroom · Cylinder (100 L maximum, 2 kW) connection reserved for specialist design</title>
       <text class="el-note" x="1044" y="191" style="fill:#215a7e">DHW</text>
       <use xlink:href="#el-equipment" x="1044" y="219"/>
     </g>

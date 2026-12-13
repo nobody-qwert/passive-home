@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="gp-title gp-desc" viewBox="0 0 1060 850">
   <title id="gp-title">Garden plumbing on the provisional 25 × 40 m site</title>
-  <desc id="gp-desc">Four downpipes collect rain in a buried western tank. Separate screened intakes serve the indoor WC station and the garden pump. The seasonal branch serves two taps with no drinking water connection. The northwest well has its own frost-protected entry. Kitchen and bathroom greywater meet at an outside inspection chamber. The WC has its own foul drain.</desc>
+  <desc id="gp-desc">Four downpipes collect rain in a buried western tank. Separate screened intakes serve the indoor WC station and the garden pump. The seasonal branch serves two taps with no drinking water connection. The northwest well has its own frost-protected entry. The kitchen sink and dishwasher join the shower and basin drains at an outside inspection chamber. The WC has a separate foul drain and sealed tank. The greywater drain stops at treatment. A study shows treated water entering a lined pond on the proposed greywater tank site. Sewer or sealed collection remains the base plan pending review. No discharge is shown.</desc>
   <defs>
     <style>
       .gp-flow{fill:none;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
@@ -36,7 +36,7 @@
     <path id="gp-taps" d="M169 469L180 458V267.5H372.5V285"/>
     <path id="gp-kitchen" d="M288.5 533.5V477H387.4"/>
     <path id="gp-sewer" d="M426.75 533.5V482L495 413.75V285"/>
-    <path id="gp-bath" d="M387.4 533.5V477L468.75 395.65V334"/>
+    <path id="gp-bath" d="M387.4 533.5V477L461.75 402.65V383"/>
   </defs>
   <g font-family="Inter,Arial,sans-serif" fill="#2f4438" font-size="17">
     <g class="gp-sub">
@@ -65,8 +65,6 @@
     <path d="M506 254H545V773H506Z" fill="#dfdecf"/>
     <text transform="translate(531 581) rotate(-90)" text-anchor="middle" class="gp-sub">SERVICE ACCESS</text>
     <path d="M288 676H316V774H288Z" fill="#dedacc"/>
-    <path d="M403 183Q405 151 450 163C474 171 504 147 514 179C520 205 485 212 456 205C437 199 405 213 403 183Z" fill="#c6dfd7" stroke="#739990" stroke-width="1.5"/>
-    <text x="459" y="147" class="gp-label" text-anchor="middle">Rain-only pond</text>
     <g stroke="#889686" stroke-width="1.5" fill="#e3e5db">
       <rect x="196" y="519" width="265" height="157" fill="#e9e9de"/>
       <rect x="204.5" y="533.5" width="248.5" height="127.75" fill="#fcfbf4"/>
@@ -109,20 +107,29 @@
       <use xlink:href="#gp-isolate" x="323" y="497" color="#007b68"/>
     </g>
     <g id="gp-drains">
-      <title>Kitchen sink and clothes washer join shower and basin greywater at the outdoor inspection chamber. The WC drain remains separate.</title>
+      <title>Kitchen sink and dishwasher join shower and basin greywater at the outdoor inspection chamber. The WC drain remains separate.</title>
       <use xlink:href="#gp-bath" class="gp-border"/><use xlink:href="#gp-bath" class="gp-flow gp-grey"/>
       <use xlink:href="#gp-sewer" class="gp-border"/><use xlink:href="#gp-sewer" class="gp-flow gp-foul"/>
       <use xlink:href="#gp-kitchen" class="gp-border"/><use xlink:href="#gp-kitchen" class="gp-flow gp-grey"/>
-      <path d="M462.75 382L468.75 369L474.75 382ZM326 471L339 477L326 483Z" fill="#8c5296"/>
+      <path d="M441.75 416L451.75 412.65L448.4 422.65ZM326 471L339 477L326 483Z" fill="#8c5296"/>
       <path d="M489 372L495 359L501 372Z" fill="#a45820"/>
       <use xlink:href="#gp-clean" x="288.5" y="477"/><use xlink:href="#gp-clean" x="426.75" y="482"/>
-      <use xlink:href="#gp-clean" x="387.4" y="477"/><use xlink:href="#gp-clean" x="468.75" y="395.65"/>
+      <use xlink:href="#gp-clean" x="387.4" y="477"/><use xlink:href="#gp-clean" x="461.75" y="402.65"/>
       <use xlink:href="#gp-clean" x="495" y="413.75"/>
-      <circle cx="468.75" cy="334" r="15" fill="#efe0f1" stroke="#8c5296" stroke-width="2"/>
       <circle cx="495" cy="285" r="15" fill="#fae2cf" stroke="#a45820" stroke-width="2"/>
-      <use xlink:href="#gp-clean" x="468.75" y="334"/><use xlink:href="#gp-clean" x="495" y="285"/>
-      <text x="472" y="291" text-anchor="end" class="gp-label" fill="#8d481e">Foul</text>
-      <text x="445" y="340" text-anchor="end" class="gp-label" fill="#774380">Greywater</text>
+      <use xlink:href="#gp-clean" x="495" y="285"/>
+      <text x="472" y="291" text-anchor="end" class="gp-label" fill="#8d481e">WC tank</text>
+      <g>
+        <title>Study only. The treatment symbol indicates the process, with sizing and location to be determined. Only treated greywater could enter the lined polishing pond at E20.10 N24.80.</title>
+        <ellipse cx="461.75" cy="341" rx="15.75" ry="22.75" fill="#c6dfd7" stroke="#345e59" stroke-width="1.8"/>
+        <path d="M451 337Q456 333 462 337T473 337M451 345Q456 341 462 345T473 345" fill="none" stroke="#51827c" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M461.75 374V368" stroke="#345e59" stroke-width="3"/>
+        <path d="M456.75 371L461.75 363L466.75 371Z" fill="#345e59"/>
+        <rect x="447.75" y="374" width="28" height="18" rx="4" fill="#efe0f1" stroke="#8c5296" stroke-width="2"/>
+        <path d="M454 383H469.5M457 379V387M462 379V387M467 379V387" stroke="#8c5296" stroke-width="1.6"/>
+        <text x="436" y="346" text-anchor="end" class="gp-label" fill="#345e59">Pond study</text>
+        <text x="436" y="389" text-anchor="end" class="gp-label" fill="#774380">Treatment</text>
+      </g>
       <text x="290" y="554" text-anchor="middle" font-size="15" fill="#774380">K</text>
       <text x="387" y="554" text-anchor="middle" font-size="15" fill="#774380">B</text>
       <text x="427" y="554" text-anchor="middle" font-size="15" fill="#8d481e">WC</text>
@@ -150,7 +157,7 @@
       <path d="M0 68H52" class="gp-flow gp-toilet"/><text x="68" y="74">Rain to indoor WC pump</text>
       <path d="M0 102H52" class="gp-flow gp-irrigation"/><text x="68" y="108">Seasonal rainwater for garden</text>
       <path d="M0 136H52" class="gp-flow gp-foul"/><text x="68" y="142">Foul waste · WC only</text>
-      <path d="M0 170H52" class="gp-flow gp-grey"/><text x="68" y="176">Kitchen (K) and bath (B) greywater</text>
+      <path d="M0 170H52" class="gp-flow gp-grey"/><text x="68" y="176">Greywater · K sink + dishwasher · B bath</text>
       <use xlink:href="#gp-downpipe" x="8" y="210"/><text x="26" y="216">Downpipe</text>
       <use xlink:href="#gp-clean" x="202" y="210"/><text x="220" y="216">Cleanout</text>
       <use xlink:href="#gp-isolate" x="8" y="243" color="#335546"/><text x="26" y="249">Isolation valve</text>
@@ -159,18 +166,21 @@
       <text y="306" class="gp-heading" fill="#47671c">Garden taps · rain only</text>
       <text y="339">A</text><text x="35" y="339">4 m east</text><text x="198" y="339">21 m north</text>
       <text y="367">B</text><text x="35" y="367">15 m east</text><text x="198" y="367">28 m north</text>
-      <text y="403">Use a separate screened pump that can</text>
-      <text y="429">be lifted out of the cistern. Fit a low-level</text>
-      <text y="455">cut-off and drain the branch before frost.</text>
-      <text y="484" font-weight="650" fill="#47671c">No potable connection.</text>
-      <path d="M0 507H419" class="gp-rule"/>
-      <text y="541" class="gp-heading">Buried services</text>
-      <text y="575">Use separate protected wall sleeves.</text>
-      <text y="601">Keep the tank filter and overflow accessible.</text>
-      <text y="627">Pipe crossings have no shared connection.</text>
-      <text y="665">The two waste tanks are conditional on</text>
-      <text y="691">approvals. Check public sewer service first.</text>
-      <text y="717">The pond takes rain only.</text>
+      <text y="398">Use a removable screened pump with a</text>
+      <text y="422">low-level cut-off. Drain taps before frost.</text>
+      <text y="446" font-weight="650" fill="#47671c">No potable connection.</text>
+      <path d="M0 464H419" class="gp-rule"/>
+      <text y="492" class="gp-heading">Buried services</text>
+      <text y="518">Use separate protected wall sleeves.</text>
+      <text y="542">Keep the tank filter and overflow accessible.</text>
+      <text y="566">Check 1 m from pond to WC pipe centreline.</text>
+      <path d="M0 584H419" class="gp-rule"/>
+      <text y="612" class="gp-heading" fill="#345e59">Lined polishing pond · study only</text>
+      <text y="638">Treated greywater only. No outfall shown.</text>
+      <text y="662">1.80 × 2.60 m · 20.22 m from well to the</text>
+      <text y="686">nearest corner of the pond’s bounding box.</text>
+      <text y="710">Pending DSP and local review, use sewer</text>
+      <text y="734">or sealed collection in place of the pond.</text>
     </g>
   </g>
 </svg>

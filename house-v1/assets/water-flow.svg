@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 834" role="img" aria-labelledby="wf-title wf-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" role="img" aria-labelledby="wf-title wf-desc">
   <title id="wf-title">Water supply, hot water, toilet backup, irrigation and drainage</title>
-  <desc id="wf-desc">Tested well water supplies the clothes washer, sink, basin, shower and hot water cylinder. The 144 litre cylinder has a 2 kW electric element and an optional isolated heating coil. The WC pump normally draws filtered roof water and can switch to a small backup tank filled across an air gap. A separate garden pump serves two seasonal rainwater taps. Kitchen and bathroom greywater join outdoors. Only the WC uses the foul pipe.</desc>
+  <desc id="wf-desc">Tested well water supplies the dishwasher, sink, basin, shower and hot water cylinder. The cylinder holds at most 100 litres and has a 2 kW electric element and an optional isolated heating coil. The WC pump normally draws filtered roof water and can switch to a small backup tank filled across an air gap. A separate garden pump serves two seasonal rainwater taps. Kitchen and bathroom greywater join outdoors. Only the WC uses the foul pipe. A separate proposal would route treated greywater to a lined pond if approved.</desc>
   <defs>
     <style>
       .wf-heading{font-size:15px;font-weight:650;letter-spacing:1.55px}
@@ -47,7 +47,7 @@
     <text x="134" y="116" class="wf-small">Tested and treated</text>
     <text x="134" y="139" class="wf-small">Pressure vessel</text>
     <text x="134" y="162" class="wf-small" fill="#2268a0">Heater room · wet bay</text>
-    <text x="959" y="92" class="wf-name">Clothes washer</text>
+    <text x="959" y="92" class="wf-name">Dishwasher</text>
     <text x="959" y="115" class="wf-small" fill="#2268a0">Cold only</text>
     <text x="959" y="179" class="wf-name">Kitchen sink</text>
     <text x="959" y="204" class="wf-name">Basin and shower</text>
@@ -74,7 +74,7 @@
     <text x="409" y="217" class="wf-small" fill="#80511d">Optional isolated</text>
     <text x="409" y="238" class="wf-small" fill="#80511d">heating circuit</text>
     <rect x="528" y="153" width="137" height="121" rx="20" fill="#fff5ed" stroke="#bd7466" stroke-width="1.6"/>
-    <text x="596" y="179" class="wf-name">144 L</text>
+    <text x="596" y="179" class="wf-name">100 L max</text>
     <text x="596" y="203" class="wf-small">Cylinder</text>
     <text x="596" y="256" class="wf-small" fill="#983431">2 kW electric</text>
     <g color="#a26722">
@@ -152,14 +152,14 @@
       <text x="976" y="609" class="wf-small" fill="#466123">No well backup</text>
     </g>
 
-    <!-- Separate waste routes. No connection to rainwater or the pond. -->
+    <!-- Separate waste routes. The optional treatment path branches at the outdoor inspection chamber. -->
     <g class="wf-panel">
       <rect x="30" y="706" width="319" height="46" rx="8"/><rect x="30" y="764" width="319" height="52" rx="8"/>
       <rect x="676" y="706" width="414" height="46" rx="8" fill="#faf0e4"/>
       <rect x="676" y="767" width="414" height="46" rx="8" fill="#f3edf6"/>
     </g>
     <text x="190" y="735">WC only</text>
-    <text x="190" y="785">Kitchen sink and clothes washer</text>
+    <text x="190" y="785">Kitchen sink and dishwasher</text>
     <text x="190" y="807">Basin and shower</text>
     <path d="M349 729H666" class="wf-pipe" stroke="#a45820" stroke-dasharray="9 7"/>
     <path d="M349 779H375L386 790H666M349 801H375L386 790" class="wf-pipe" stroke="#8c5296" stroke-dasharray="9 7"/>
@@ -173,6 +173,21 @@
       <text x="512" y="795" fill="#774380">Join outdoors</text>
     </g>
     <text x="883" y="735" fill="#85441c" font-weight="600">Foul sewer or approved collection</text>
-    <text x="883" y="796" fill="#774380" font-weight="600">Greywater to approved system</text>
+    <text x="883" y="796" fill="#774380" font-weight="600">Sewer or permitted sealed collection</text>
+    <g class="wf-panel">
+      <rect x="30" y="846" width="319" height="70" rx="8" fill="#fbfaf6" stroke-dasharray="6 5"/>
+      <rect x="452" y="846" width="279" height="70" rx="8" fill="#f3edf6"/>
+      <rect x="811" y="846" width="279" height="70" rx="8" fill="#e1f1ea"/>
+    </g>
+    <path d="M386 790V881H442" class="wf-pipe" stroke="#8c5296" stroke-dasharray="9 7"/>
+    <use href="#wf-arrow" x="451" y="881" color="#8c5296"/>
+    <path d="M731 881H801" class="wf-pipe" stroke="#345e59"/>
+    <use href="#wf-arrow" x="810" y="881" color="#345e59"/>
+    <text x="190" y="874" font-weight="650">Alternative study</text>
+    <text x="190" y="899" class="wf-small">Needs approval and a winter route</text>
+    <text x="591" y="874" font-weight="650" fill="#774380">Greywater treatment</text>
+    <text x="591" y="899" class="wf-small">Confirm process and sampling</text>
+    <text x="951" y="874" font-weight="650" fill="#345e59">Lined pond</text>
+    <text x="951" y="899" class="wf-small">Treated greywater only</text>
   </g>
 </svg>

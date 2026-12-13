@@ -335,6 +335,7 @@ function contactPass(T,renderer){
   });
   scene.add(new T.Mesh(new T.PlaneGeometry(2,2),filter));
   const size=new T.Vector2();
+  let firstFrame=true;
   return (model,view,density)=>{
     renderer.getDrawingBufferSize(size);
     target.setSize(size.x,size.y);
@@ -345,6 +346,12 @@ function contactPass(T,renderer){
     renderer.render(model,view);
     renderer.setRenderTarget(null);
     renderer.render(scene,camera);
+    // Some WebGL drivers present a transparent first composite. Repeat only
+    // the screen pass before the preview disappears, leaving the model cached.
+    if(firstFrame){
+      firstFrame=false;
+      renderer.render(scene,camera);
+    }
   };
 }
 // The same rectangle packing runs in the offline baker and the WebGL viewer.

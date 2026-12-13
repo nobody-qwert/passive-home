@@ -16,7 +16,7 @@
     brief: ['Design brief', 'Project requirements and verification'],
     measurements: ['Measurements', 'Room areas and proposed openings'],
     materials: ['Materials', 'Proposed build-ups and selection criteria'],
-    bom: ['Bill of materials', 'Casa Mureș · House v1 · 12 December 2026'],
+    bom: ['Bill of materials', 'Earlier estimate · Appliance and pond changes pending'],
     installation: ['Installation', 'Envelope details and inspection sequence'],
     systems: ['Energy systems', 'Heating, solar power and generator backup'],
     sketches: ['Source sketches', 'Five studies from the original design']
@@ -133,8 +133,8 @@
     generator:[[4.6,.86,-11.35], '6 kW generator','Run dry and uncovered on the open pad. Remove the storage cover before starting. Use a compatible charger or an independent transfer to essential loads. Check clearances to homes, vents and openings.','backup'],
     well:[[-10,1,-27.35], 'Well','Test and treat the water before feeding the kitchen, bathroom and hot water cylinder. Confirm groundwater direction and sanitary setbacks.','garden-pipes'],
     cistern:[[-9.8,.22,-6.85], 'Buried cistern','Filtered roof water supplies the WC and garden through separate pumps. Keep the cover accessible for service.','garden-pipes'],
-    pond:[[7.5,.1,-23.85], 'Rain-fed pond','Keep the pond isolated from both wastewater systems. Check safe edges, overflow and winter conditions.','water'],
-    wastewater:[[9,.12,-16.5], 'Wastewater access','The kitchen sink and clothes washer join bathroom greywater outdoors. The WC drains separately. Connect both to the sewer where served. Use sealed tanks only where permitted.','garden-pipes'],
+    pond:[[7.6,.08,-14.65], 'Greywater pond · study only','A lined 1.80 × 2.60 m basin could receive treated kitchen and bathroom water if approved. Check well protection, winter disposal and access to the adjacent WC pipe.','garden-pipes'],
+    wastewater:[[9.5,.12,-17.85], 'WC collection','Only the toilet drains here. Keep this line separate from greywater and leave the east lane clear for pump-out. Check sewer availability first.','garden-pipes'],
     tapA:[[-8.5,1,-10.85], 'Garden tap A','Seasonal rainwater for the west beds. Isolate and drain the line before frost.','garden-pipes'],
     tapB:[[2.5,1,-17.85], 'Garden tap B','Non-potable rainwater for the east beds. Irrigation stops before the WC reserve is reached.','garden-pipes'],
     pv: [[.97,4.04,2.75], 'South roof array','Twelve 460 W modules give 5.52 kWp DC. Surplus electricity can heat the water cylinder.','systems'],
@@ -146,14 +146,14 @@
     north: [[3.98,1.68,-3.65], 'Insulated shutters','The kitchen, bathroom, east WC and both bedroom side windows have insulated exterior shutters. Lower them on cold nights and reopen for daylight.','installation','shutter'],
     wcWindow:[[7.12,1.98,-2.47], 'East WC window','A high 600 × 550 mm tilting window with privacy glass and an insulated shutter. Keep the WC extract running with the window shut.','measurements'],
     cooking:[[-4.12,.76,-2.48], 'Electric cooking','A 600 mm induction hob sits above a separate electric oven. Check hob ventilation and hood clearance with the selected appliances.','installation','kitchen'],
-    washer:[[-2.61,.64,-2.47], 'Electric clothes washer','A 620 mm bay next to the sink gives access to the shutoff and drain. Verify washer depth including hoses and door.','installation','kitchen'],
-    sink:[[-3.22,.97,-2.85], 'Kitchen services','Use tested well water for the sink and washer. Keep valves in the sink cupboard and traps accessible above the floor.','maintenance'],
+    dishwasher:[[-2.61,.64,-2.51], 'Dishwasher','A 600 mm dishwasher sits in the 620 mm bay. Allow space for hoses and the open door. The drain joins the kitchen greywater branch.','installation','kitchen'],
+    sink:[[-3.22,.97,-2.85], 'Kitchen services','Use tested well water for the sink and dishwasher. Keep valves in the sink cupboard and traps accessible above the floor.','maintenance'],
     pantry: [[-5.68,.96,-2.76], 'Cămară cu congelator','The 4.88 m² pantry opens directly into the kitchen. Keep the freezer lid, socket and ventilation clear.','plan'],
     electric: [[-.74,1.77,-2.51], 'PV inverter','The west bay in the heater room keeps the inverter away from the pumps. Check heat, dust and service clearances. Battery siting needs separate review.','systems'],
     pumps: [[1.27,1.14,-2.57], 'Water pumps','The east bay holds the rainwater station and well pressure equipment. Keep service panels and valves accessible from the garden door.','water'],
     stove: [[.52,2.22,-1.03], 'Masonry heater','A locked ceramic pane faces the living room. Open it for cleaning only when fully cold. Load wood, remove ash and sweep from the utility room.','heater'],
     mass: [[1.14,.05,.80], 'Heat-storing floor','Dark matt tiles absorb winter sun and transfer heat to the screed or concrete below.','materials'],
-    cylinder: [[3.34,1.84,-1.46], 'Electric hot water cylinder','The proposed 144 L cylinder uses a 2 kW element to supply the sink, basin and shower. Check the cupboard, replacement route and wet-room electrical zones.','connections'],
+    cylinder: [[3.34,1.08,-1.46], 'Electric hot water cylinder','Allow up to 100 L with a 2 kW element for the sink, basin and shower. Check the cupboard, replacement route and wet-room electrical zones.','connections'],
     bedroom: [[4,.78,1.36], 'Bedroom 2','14.81 m² on the original drawing. A high transfer duct and low door grille form a proposed fan-free loop with the hall.','systems'],
     bedroomWest: [[-2.50,2.43,.22], 'Bedroom 1 air transfer','Warm hall air can enter above the door while cooler air returns through the low door grille. Check capacity with both bedroom doors closed.','systems']
   };
@@ -203,7 +203,7 @@
       return;
     }
     const show=mode==='plot'?['generator','well','cistern','pond','wastewater','tapA','tapB','pv']:
-      mode==='kitchen'?['cooking','washer','sink']:['inside','cutaway'].includes(mode)?
+      mode==='kitchen'?['cooking','dishwasher','sink']:['inside','cutaway'].includes(mode)?
       ['pantry','electric','pumps','stove','mass','cylinder','bedroom','bedroomWest','cooking','wcWindow']:[
       ...(front>.18?['pv']:[]),
       ...(front>.44 && elevation<.83?['sun']:[]),
@@ -278,8 +278,8 @@
   function stillViewer(){
     canvas.hidden=true;preview.hidden=false;
     main.classList.add('still-only');
-    $('#walkTip').textContent='Use Jump to for rendered room views. Free movement requires WebGL.';
-    $('#gestures').textContent='Rendered views · WebGL unavailable';
+    $('#walkTip').textContent='Earlier room views · See the floor plan for current details.';
+    $('#gestures').textContent='Earlier views · See updated plans';
     $('#gestures').classList.add('still');
     const views=all('#previews img[data-tall]').map(img=>({img,wide:img.src,tall:img.dataset.tall}));
     const plotImage=$('#previews img[data-view="plot"]'),widePlot=plotImage.src;
@@ -435,10 +435,10 @@
   });
   const roomNotes={
     pantry:'Pantry with a chest freezer, shelves and a direct door to the kitchen.',
-    kitchen:'2.32 m counter with induction hob, electric oven, sink and washer. North window with insulated shutter.',
-    utility:'Inverter west, pumps east. Keep the wood loading aisle clear. Verify fit and fire separation.',
+    kitchen:'2.32 m counter with induction hob, electric oven, sink and dishwasher. North window with insulated shutter.',
+    utility:'Inverter west, pumps east. Keep the loading aisle clear. The washing machine still needs a location.',
     heater:'Load and service from the utility room. The locked viewing pane opens only for cleaning when cold.',
-    bath:'Tested well water for basin and shower. Insulated shutter on the north window.',
+    bath:'Tested well water for basin and shower. The 80 × 80 cm cupboard is for a cylinder up to 100 L. Insulated north shutter.',
     wc:'High east window, 0.60 × 0.55 m, for occasional airing. Privacy glass, insulated shutter and continuous extract.',
     wardrobe:'Storage along the north wall of Bedroom 2.',
     west:'South glazing and a shuttered west window. Trial high duct from the hall with a low door return.',

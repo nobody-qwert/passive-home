@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 313" role="img" aria-labelledby="sup-title sup-desc">
   <title id="sup-title">Separate well and rainwater systems</title>
-  <desc id="sup-desc">Tested potable well water supplies the kitchen sink, cold feed to the clothes washer, basin, shower and hot water cylinder. The WC pump normally draws rainwater. When the cistern runs low it draws from a small tank filled through an open air gap. All water leaving the WC pump is non-potable.</desc>
+  <desc id="sup-desc">Tested potable well water supplies the kitchen sink, cold feed to the dishwasher, basin, shower and hot water cylinder. The WC pump normally draws rainwater. When the cistern runs low it draws from a small tank filled through an open air gap. All water leaving the WC pump is non-potable.</desc>
   <rect x="228" y="21" width="403" height="270" rx="14" fill="#ecf1ea" stroke="#bcc8bc" stroke-dasharray="6 5"/>
   <g font-family="Inter,Arial,sans-serif" fill="#263e35" font-size="17" font-weight="570" text-anchor="middle">
     <g fill="#fff" stroke="#ccd6d0">
@@ -12,8 +12,8 @@
     <text x="108" y="62">Well water</text>
     <text x="108" y="86" fill="#296999" font-size="15">Tested and treated</text>
     <text x="771" y="50">Sink, basin and shower</text>
-    <text x="771" y="71" fill="#296999" font-size="15">Clothes washer · cold</text>
-    <text x="771" y="91" fill="#296999" font-size="15">Hot water cylinder</text>
+    <text x="771" y="71" fill="#296999" font-size="15">Dishwasher · cold</text>
+    <text x="771" y="91" fill="#296999" font-size="15">DHW cylinder · 100 L max</text>
     <text x="108" y="239">Roof cistern</text>
     <text x="108" y="263" fill="#147268" font-size="15">Filtered rainwater</text>
     <text x="771" y="239">WC flush tank</text>

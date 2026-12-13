@@ -208,7 +208,7 @@
       <use xlink:href="#fp-plant" transform="translate(449 78) scale(.42)"/>
       <g class="fp-type" font-size="16" stroke="none" fill="#305046" font-weight="600">
         <text x="298" y="134">Hob + oven</text>
-        <text x="449" y="134">Washer</text>
+        <text x="449" y="134">Dishwasher</text>
       </g>
       <use xlink:href="#fp-seat" x="293" y="243"/>
       <use xlink:href="#fp-seat" transform="translate(438 289) rotate(180)"/>
@@ -229,10 +229,10 @@
       <path d="M1008 54H1011V68H1008Z" fill="#f2f5ef"/>
       <circle cx="1009.5" cy="79" r="2" fill="#fff"/>
       <g>
-        <title>Trial 0.80 × 0.80 m hot water cylinder cupboard</title>
+        <title>Hot water cylinder, 100 L maximum, 2 kW. Indicative Ø50 cm in an 80 × 80 cm cupboard.</title>
         <rect x="1004" y="179" width="80" height="80" fill="#e1e9e9"/>
-        <circle cx="1044" cy="219" r="32" fill="#f3f8f6" stroke="#638079"/>
-        <text x="1044" y="225" class="fp-type" font-size="16" stroke="none" fill="#315b53">DHW</text>
+        <circle cx="1044" cy="219" r="25" fill="#f3f8f6" stroke="#638079"/>
+        <text x="1044" y="224" class="fp-type" font-size="14" stroke="none" fill="#315b53">DHW</text>
       </g>
       <path d="M1349 102H1322C1294 102 1294 143 1322 143H1349Z" fill="#fafbf8"/>
       <ellipse cx="1326" cy="122.5" rx="17" ry="14" fill="#e5eee9"/>
