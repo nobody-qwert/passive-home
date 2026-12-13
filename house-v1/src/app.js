@@ -16,7 +16,7 @@
     brief: ['Design brief', 'Project requirements and verification'],
     measurements: ['Measurements', 'Room areas and proposed openings'],
     materials: ['Materials', 'Proposed build-ups and selection criteria'],
-    bom: ['Bill of materials', 'Earlier estimate · Appliance and pond changes pending'],
+    bom: ['Bill of materials', 'Earlier estimate · Design changes pending'],
     installation: ['Installation', 'Envelope details and inspection sequence'],
     systems: ['Energy systems', 'Heating, solar power and generator backup'],
     sketches: ['Source sketches', 'Five studies from the original design']
@@ -44,10 +44,20 @@
     $('#full use').setAttribute('href',show?'#i-shrink':'#i-expand');
   }
   const showTour=createTour();
+  const detailViews={installation:'section',roof:'roof',loads:'loads',threshold:'threshold',
+    'shutter-detail':'shutter','kitchen-detail':'kitchen',review:'review'};
+  const detailHash=id=>Object.keys(detailViews).find(key=>detailViews[key]===id);
+  function showDetail(id){
+    select('#sections','detail',id);
+    all('[data-diagram]').forEach(el=>el.hidden=el.dataset.diagram!==id);
+    $('#installation-notes').hidden=id==='roof'||id==='review';
+  }
   function route(){
     const hash=location.hash.slice(1);
     const subviews={plot:'model',backup:'systems','garden-pipes':'plumbing',connections:'plumbing'};
-    const next=Object.hasOwn(subviews,hash)?subviews[hash]:Object.hasOwn(pages,hash)?hash:'tour';
+    const detail=Object.hasOwn(detailViews,hash)?detailViews[hash]:null;
+    if(detail)showDetail(detail);
+    const next=detail?'installation':Object.hasOwn(subviews,hash)?subviews[hash]:Object.hasOwn(pages,hash)?hash:'tour';
     if(hash==='plot')lastMode='plot';
     if(next==='plumbing'&&hash!=='connections')$(hash==='garden-pipes'?'#pl-outdoor':'#pl-indoor').checked=true;
     const model=next==='model'||next==='walk', isViewer=model||next==='plan';
@@ -105,8 +115,8 @@
   $('#print').onclick=()=>window.print();
   all('[data-detail]').forEach(button=>button.onclick=()=>{
     const id=button.dataset.detail;
-    select('#sections','detail',id);
-    all('[data-diagram]').forEach(el=>el.hidden=el.dataset.diagram!==id);
+    showDetail(id);
+    history.replaceState(null,'','#'+detailHash(id));
   });
 
   all('.detail').forEach(figure=>{
@@ -130,16 +140,17 @@
 
   // Attach details to model coordinates rather than fixed screen pixels.
   const info={
-    generator:[[4.6,.86,-11.35], '6 kW generator','Run dry and uncovered on the open pad. Remove the storage cover before starting. Use a compatible charger or an independent transfer to essential loads. Check clearances to homes, vents and openings.','backup'],
-    well:[[-10,1,-27.35], 'Well','Test and treat the water before feeding the kitchen, bathroom and hot water cylinder. Confirm groundwater direction and sanitary setbacks.','garden-pipes'],
-    cistern:[[-9.8,.22,-6.85], 'Buried cistern','Filtered roof water supplies the WC and garden through separate pumps. Keep the cover accessible for service.','garden-pipes'],
-    pond:[[7.6,.08,-14.65], 'Greywater pond · study only','A lined 1.80 × 2.60 m basin could receive treated kitchen and bathroom water if approved. Check well protection, winter disposal and access to the adjacent WC pipe.','garden-pipes'],
-    wastewater:[[9.5,.12,-17.85], 'WC collection','Only the toilet drains here. Keep this line separate from greywater and leave the east lane clear for pump-out. Check sewer availability first.','garden-pipes'],
-    tapA:[[-8.5,1,-10.85], 'Garden tap A','Seasonal rainwater for the west beds. Isolate and drain the line before frost.','garden-pipes'],
-    tapB:[[2.5,1,-17.85], 'Garden tap B','Non-potable rainwater for the east beds. Irrigation stops before the WC reserve is reached.','garden-pipes'],
-    pv: [[.97,4.04,2.75], 'South roof array','Twelve 460 W modules give 5.52 kWp DC. Surplus electricity can heat the water cylinder.','systems'],
+    generator:[[4.6,.72,-11.35], '6 kW generator','Run dry and uncovered on the open pad. Remove the storage cover before starting. Use a compatible charger or an independent transfer to essential loads. Check clearances to homes, vents and openings.','backup'],
+    well:[[-10,.86,-27.35], 'Well','Test and treat the water before feeding the kitchen, bathroom and hot water cylinder. Confirm groundwater direction and sanitary setbacks.','garden-pipes'],
+    cistern:[[-9.8,.08,-6.85], 'Buried cistern','Filtered roof water supplies the WC and garden through separate pumps. Keep the cover accessible for service.','garden-pipes'],
+    pond:[[7.6,-.06,-14.65], 'Greywater pond · study only','A lined 1.80 × 2.60 m basin could receive treated kitchen and bathroom water if approved. Check well protection, winter disposal and access to the adjacent WC pipe.','garden-pipes'],
+    wastewater:[[9.5,-.02,-17.85], 'WC collection','Only the toilet drains here. Keep this line separate from greywater and leave the east lane clear for pump-out. Check sewer availability first.','garden-pipes'],
+    tapA:[[-8.5,.86,-10.85], 'Garden tap A','Seasonal rainwater for the west beds. Isolate and drain the line before frost.','garden-pipes'],
+    tapB:[[2.5,.86,-17.85], 'Garden tap B','Non-potable rainwater for the east beds. Irrigation stops before the WC reserve is reached.','garden-pipes'],
+    roof: [[-3.5,5.08,-1.02], 'Timber roof','The raised heels leave room for ceiling insulation and ventilation. Trusses span between the long walls. Check the chimney opening, bracing and solar fixings.','roof'],
+    pv: [[.97,4.20,2.75], 'South roof array','Twelve 460 W modules give 5.52 kWp DC. Surplus electricity can heat the water cylinder.','systems'],
     sun: [[-4.67,1.31,3.54], 'South glazing','A 0.95 m overhang shades this opening at midsummer noon. Compare double and triple glazing for winter comfort.','solar'],
-    wall: [[7.11,1.48,-.64], 'Insulated wall','Keep the outer insulation continuous over ring beams and the slab edge. Seal the inside with continuous plaster.','installation'],
+    wall: [[7.11,1.48,-.64], 'Insulated wall','The plinth rises 300 mm above finished ground. Continue insulation over the ring beam and slab edge. Seal inside with plaster.','installation'],
     gutter: [[-6.92,1.56,-3.76], 'Roof drainage','Both roof slopes feed the buried cistern. Filtered rainwater can supply the toilet through its own pump.','water'],
     kitchen: [[-1.70,1.16,-3.65], 'Kitchen garden door','The kitchen exit shifts 0.67 m west to make space for the inverter bay. Keep the sill insulated and drained.','installation'],
     service: [[.30,1.16,-3.65], 'Heater room entrance','The garden door serves the pumps and inverter. Keep the path to the wood loading hatch clear.','maintenance'],
@@ -150,10 +161,11 @@
     sink:[[-3.22,.97,-2.85], 'Kitchen services','Use tested well water for the sink and dishwasher. Keep valves in the sink cupboard and traps accessible above the floor.','maintenance'],
     pantry: [[-5.68,.96,-2.76], 'Cămară cu congelator','The 4.88 m² pantry opens directly into the kitchen. Keep the freezer lid, socket and ventilation clear.','plan'],
     electric: [[-.74,1.77,-2.51], 'PV inverter','The west bay in the heater room keeps the inverter away from the pumps. Check heat, dust and service clearances. Battery siting needs separate review.','systems'],
-    pumps: [[1.27,1.14,-2.57], 'Water pumps','The east bay holds the rainwater station and well pressure equipment. Keep service panels and valves accessible from the garden door.','water'],
+    cylinder: [[1.26,2.4,-2.68], 'Wall-mounted hot water cylinder','Up to 100 L, 2 kW, above the well unit on the east wall of the heater room. Verify the partition, brackets and clearance for servicing from below.','connections'],
+    pumps: [[1.28,1.1,-2.03], 'Water pumps','The wet bay holds the rainwater station and well pressure equipment. Keep service access below the cylinder and protect pump controls from leaks.','water'],
     stove: [[.52,2.22,-1.03], 'Masonry heater','A locked ceramic pane faces the living room. Open it for cleaning only when fully cold. Load wood, remove ash and sweep from the utility room.','heater'],
     mass: [[1.14,.05,.80], 'Heat-storing floor','Dark matt tiles absorb winter sun and transfer heat to the screed or concrete below.','materials'],
-    cylinder: [[3.34,1.08,-1.46], 'Electric hot water cylinder','Allow up to 100 L with a 2 kW element for the sink, basin and shower. Check the cupboard, replacement route and wet-room electrical zones.','connections'],
+    washer: [[3.34,.94,-1.46], 'Bathroom washing machine','The 60 × 55 cm front-loader faces the basin. Cold well water enters through a side shutoff. A separate trap connects to bathroom greywater.','plumbing'],
     bedroom: [[4,.78,1.36], 'Bedroom 2','14.81 m² on the original drawing. A high transfer duct and low door grille form a proposed fan-free loop with the hall.','systems'],
     bedroomWest: [[-2.50,2.43,.22], 'Bedroom 1 air transfer','Warm hall air can enter above the door while cooler air returns through the low door grille. Check capacity with both bedroom doors closed.','systems']
   };
@@ -181,10 +193,10 @@
       $('#annotation strong').textContent=label;
       $('#annotation p').textContent=copy;
       const detail=info[key][4];
-      const links={kitchen:'Kitchen drawing',shutter:'Shutter detail',backup:'Backup power','garden-pipes':'Garden plumbing',connections:'Water connections'};
+      const links={roof:'Roof structure',kitchen:'Kitchen drawing',shutter:'Shutter detail',backup:'Backup power','garden-pipes':'Garden plumbing',connections:'Water connections'};
       $('#annotation a').textContent=(links[detail||target]||pages[target][0])+' →';
-      $('#annotation a').onclick=detail?()=> $('[data-detail="'+detail+'"]').click():null;
-      $('#annotation a').href='#'+target;
+      const dest=detail?detailHash(detail):target;
+      $('#annotation a').href='#'+dest;
       note.hidden=false;updatePins(lastCamera);
     };
     pins.append(pin);
@@ -204,12 +216,12 @@
     }
     const show=mode==='plot'?['generator','well','cistern','pond','wastewater','tapA','tapB','pv']:
       mode==='kitchen'?['cooking','dishwasher','sink']:['inside','cutaway'].includes(mode)?
-      ['pantry','electric','pumps','stove','mass','cylinder','bedroom','bedroomWest','cooking','wcWindow']:[
+      ['pantry','electric','pumps','stove','mass','cylinder','washer','bedroom','bedroomWest','cooking','wcWindow']:[
       ...(front>.18?['pv']:[]),
       ...(front>.44 && elevation<.83?['sun']:[]),
       ...(side>.25 && elevation<.96?['wall']:[]),
       ...(side>.7 && elevation<.86?['wcWindow']:[]),
-      ...(front<-.57 && elevation<.82?['kitchen','service','north','gutter']:[])
+      ...(front<-.57 && elevation<.82?['kitchen','service','north','gutter','roof']:[])
     ];
     const placed=[];
     for(const [key,[point]] of Object.entries(info)) {
@@ -436,13 +448,13 @@
   const roomNotes={
     pantry:'Pantry with a chest freezer, shelves and a direct door to the kitchen.',
     kitchen:'2.32 m counter with induction hob, electric oven, sink and dishwasher. North window with insulated shutter.',
-    utility:'Inverter west, pumps east. Keep the loading aisle clear. The washing machine still needs a location.',
-    heater:'Load and service from the utility room. The locked viewing pane opens only for cleaning when cold.',
-    bath:'Tested well water for basin and shower. The 80 × 80 cm cupboard is for a cylinder up to 100 L. Insulated north shutter.',
+    utility:'Inverter west. The wall-mounted cylinder sits above the pumps in the east wet bay. Keep the loading aisle clear.',
+    heater:'Core area only. The casing spans 1.78 × 1.30 m. Verify support for the full assembly. Load and service from the utility room.',
+    bath:'The washing machine faces the basin in an 80 × 80 cm bay. Keep the side shutoff and trap accessible. Insulated north shutter.',
     wc:'High east window, 0.60 × 0.55 m, for occasional airing. Privacy glass, insulated shutter and continuous extract.',
-    wardrobe:'Storage along the north wall of Bedroom 2.',
+    wardrobe:'The 2.20 m² label is from the sketch. The drawn return measures about 1.85 m². Check the cabinetry layout.',
     west:'South glazing and a shuttered west window. Trial high duct from the hall with a low door return.',
-    east:'South glazing and a shuttered east window. Trial high duct from the hall with a low door return.',
+    east:'The 14.81 m² sketch label differs from the drawn 14.99 m². Check the wardrobe return. South glazing and shuttered east window.',
     entry:'South vestibule with two successive doors.',
     living:'South glazing and a fire view through sealed ceramic glass. Verify usable living area.'
   };

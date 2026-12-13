@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="822" viewBox="0 0 1120 822" role="img" aria-labelledby="rf-title rf-desc">
+  <title id="rf-title">Timber roof structure and set-out · 30° gable</title>
+  <desc id="rf-desc">Section from the south eave to the north eave through a typical raised-heel truss. Both heels bear on the long walls. Air enters over the insulation and leaves near the ridge. A separate roof plan locates the north chimney, three proposed soil vent zones, two rows of six south modules, and four downpipes. All member sizes, bracing, spacing, connections and clearances need engineered drawings.</desc>
+  <defs>
+    <style>
+      .rf-title{font:600 16px Inter,Arial,sans-serif;letter-spacing:1.55px;fill:#536659}
+      .rf-body{font:17px Inter,Arial,sans-serif;fill:#263d33}
+      .rf-bold{font-weight:620}
+      .rf-key{font:600 15px Inter,Arial,sans-serif;text-anchor:middle;fill:white}
+      .rf-small{font:550 15px Inter,Arial,sans-serif;fill:#344e40}
+      .rf-size{fill:none;stroke:#718176;stroke-width:1.25}
+      .rf-vent{fill:none;stroke:#207998;stroke-width:2.7;marker-end:url(#rf-tip)}
+      .rf-timber{stroke:#704d2f;stroke-width:13;stroke-linejoin:round;fill:none}
+    </style>
+    <marker id="rf-tip" orient="auto" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.3" markerHeight="4.3">
+      <path d="M0 0L8 4L0 8Z" fill="#207998"/>
+    </marker>
+    <pattern id="rf-batt" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#dae6c9"/>
+      <path d="M0 8Q4-6 8 8T16 8" stroke="#92aa79" fill="none" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="rf-seams" width="15.504" height="12" patternUnits="userSpaceOnUse">
+      <rect width="15.504" height="12" fill="#e2e8e2"/>
+      <path d="M1 0V12" stroke="#bccbc1" stroke-width="1.3"/>
+    </pattern>
+    <g id="rf-frame">
+      <path d="M122 216V264H618V216M122 264L246 144L288 264L370 73L452 264L494 144L618 264"/>
+      <path d="M35 266L370 72.6L705 266"/>
+    </g>
+    <g id="rf-wall">
+      <path d="M97 334V250H112V334" fill="url(#rf-batt)" stroke="#668454"/>
+      <path d="M112 334V278H134.5V334" fill="#ecdcc3" stroke="#756957"/>
+      <path d="M112 278H134.5V296H112Z" fill="#c6cac3" stroke="#5d665f"/>
+      <path d="M111 270H135V278H111Z" fill="#be915d" stroke="#624e34"/>
+      <path d="M122 258V290L128 285" fill="none" stroke="#445a52" stroke-width="3"/>
+      <path d="M35 260V284H97" stroke="#596457" stroke-width="3" fill="none"/>
+      <path d="M19 254Q17 271 35 265V253Z" fill="#888f88" stroke="#435449"/>
+    </g>
+    <g id="rf-module">
+      <rect width="38.42" height="51.825" rx="1" fill="#243f54" stroke="#203441"/>
+      <path d="M9.6 1V51M19.2 1V51M28.8 1V51M1 13H37M1 26H37M1 39H37" stroke="#70889c" stroke-width=".75"/>
+    </g>
+    <g id="rf-row">
+      <use href="#rf-module"/><use href="#rf-module" x="39.78"/><use href="#rf-module" x="79.56"/>
+      <use href="#rf-module" x="119.34"/><use href="#rf-module" x="159.12"/><use href="#rf-module" x="198.9"/>
+    </g>
+    <circle id="rf-down" r="6" fill="#217498" stroke="#fff" stroke-width="1.6"/>
+    <circle id="rf-stack" r="6" stroke="#845493" stroke-width="2.4" fill="white"/>
+    <circle id="rf-id" r="13" fill="#36644e"/>
+  </defs>
+
+  <g class="rf-body">
+    <text class="rf-title" x="26" y="33">01 · TYPICAL TRUSS SECTION</text>
+    <text class="rf-title" x="1092" y="33" text-anchor="end">SOUTH TO NORTH  /  CONCEPT ONLY</text>
+    <path d="M732 52V373M26 396H1094" stroke="#cfd6cc"/>
+    <path d="M35 260L370 66.6L705 260V284H35Z" fill="#eff3ed"/>
+    <path d="M97 249H643V279H97Z" fill="url(#rf-batt)" stroke="#69815d"/>
+    <use href="#rf-frame" class="rf-timber"/>
+    <use href="#rf-frame" class="rf-timber" style="stroke:#d9af79;stroke-width:10"/>
+    <use href="#rf-wall"/><use href="#rf-wall" transform="translate(740 0) scale(-1 1)"/>
+    <path d="M135 330V279H605V330" fill="none" stroke="#b35239" stroke-width="3.1" stroke-dasharray="9 4"/>
+    <path d="M136 284H604" stroke="#63594b" stroke-width="3"/>
+    <path d="M29 259L363 66M377 66L711 259" fill="none" stroke="#34483e" stroke-width="6"/>
+    <path d="M349 69L370 57L391 69" stroke="#34483e" stroke-width="5" fill="none"/>
+    <path d="M96 249L95 248L166 207M644 249L645 248L574 207" stroke="#55875d" fill="none" stroke-width="2.4"/>
+    <g class="rf-vent">
+      <path d="M62 304V282Q62 262 85 249L161 205"/>
+      <path d="M678 304V282Q678 262 655 249L579 205"/>
+      <path d="M268 145L359 92L351 52"/>
+      <path d="M472 145L381 92L389 52"/>
+    </g>
+    <g transform="translate(60 224) rotate(-30)">
+      <path d="M6 9V16M235 9V16" stroke="#4b5c60" stroke-width="6"/>
+      <rect x="0" y="0" width="118" height="9" fill="#355269" stroke="#243842"/>
+      <rect x="121" y="0" width="118" height="9" fill="#355269" stroke="#243842"/>
+    </g>
+    <path class="rf-size" d="M424 89L626 205M541 156H641M581 156A40 40 0 0 1 576 176"/>
+    <text x="590" y="181" font-weight="600">30°</text>
+    <g class="rf-small" text-anchor="middle">
+      <text x="67" y="330">South</text><text x="674" y="330">North</text>
+      <text x="370" y="195">Cold</text><text x="370" y="214">attic</text>
+      <text x="370" y="315">Heated rooms · ceiling +2.60 m</text>
+    </g>
+    <path class="rf-size" d="M35 306V362M97 339V362M643 339V362M705 306V362M35 353H705M30 358L40 348M92 358L102 348M638 358L648 348M700 358L710 348"/>
+    <g class="rf-small" text-anchor="middle">
+      <text x="66" y="378">830</text><text x="370" y="378">7,300 mm outside walls</text><text x="674" y="378">830</text>
+    </g>
+    <g class="rf-key">
+      <use href="#rf-id" x="476" y="127"/><text x="476" y="132">1</text>
+      <use href="#rf-id" x="122" y="271"/><text x="122" y="276">2</text>
+      <use href="#rf-id" x="409" y="264"/><text x="409" y="269">3</text>
+      <use href="#rf-id" x="659" y="237"/><text x="659" y="242">4</text>
+    </g>
+    <g transform="translate(770 75)">
+      <g class="rf-key">
+        <use href="#rf-id"/><text y="5">1</text>
+        <use href="#rf-id" y="82"/><text y="87">2</text>
+        <use href="#rf-id" y="164"/><text y="169">3</text>
+        <use href="#rf-id" y="246"/><text y="251">4</text>
+      </g>
+      <g class="rf-bold">
+        <text x="24" y="5">Roof and truss</text><text x="24" y="87">Raised heel</text>
+        <text x="24" y="169">Warm ceiling</text><text x="24" y="251">Ventilated eave</text>
+      </g>
+      <text x="24" y="29">Metal, drained underlay and</text><text x="24" y="51">deck over engineered trusses.</text>
+      <text x="24" y="111">Tie the seat to the wall plate</text><text x="24" y="133">and reinforced ring beam.</text>
+      <text x="24" y="193">400 mm wool. Seal the air layer</text><text x="24" y="215">below it to the wall plaster.</text>
+      <text x="24" y="275">Guide air over the baffle to a</text><text x="24" y="297">protected high-level outlet.</text>
+    </g>
+    <text class="rf-title" x="26" y="429">02 · ROOF PLAN</text>
+    <text class="rf-title" x="1092" y="429" text-anchor="end">NORTH UP  /  DIMENSIONS IN METRES</text>
+    <!-- Plan is 34 drawing units per metre. Ridge at x 315.21, y 612.32. -->
+    <g transform="translate(58 460)">
+      <rect width="514.42" height="304.64" fill="url(#rf-seams)" stroke="#536659" stroke-width="2"/>
+      <rect x="15.81" y="28.22" width="482.8" height="248.2" fill="none" stroke="#536659" stroke-width="1.6" stroke-dasharray="8 5"/>
+      <path d="M0 0H514.42M0 304.64H514.42" stroke="#2f7991" stroke-width="4"/>
+      <use href="#rf-down" x="21.93"/><use href="#rf-down" x="492.49"/>
+      <use href="#rf-down" x="21.93" y="304.64"/><use href="#rf-down" x="492.49" y="304.64"/>
+      <path d="M0 152.32H514.42" fill="none" stroke="#34483e" stroke-width="5"/>
+      <path d="M25 140L102 37M391 37L492 140M28 165L124 268M390 268L486 165" stroke="#a56d2e" stroke-width="4" fill="none" stroke-dasharray="9 4"/>
+      <g class="rf-small" text-anchor="middle">
+        <rect x="69" y="138" width="151" height="28" rx="5" fill="#fbfaf6"/>
+        <text x="144.5" y="158">E–W ridge</text>
+        <text x="257" y="92">North roof</text>
+      </g>
+      <use href="#rf-stack" x="125.426" y="50"/><use href="#rf-stack" x="357.986" y="50"/><use href="#rf-stack" x="451.01" y="50"/>
+      <g class="rf-small" text-anchor="middle">
+        <text x="143" y="76">Kitchen</text><text x="357.986" y="76">Bath</text><text x="451.01" y="76">WC</text>
+      </g>
+      <rect x="248" y="112" width="31.34" height="31.68" fill="none" stroke="#914830" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <rect x="255.68" y="119.68" width="15.98" height="16.32" fill="#a35132" stroke="#773c24"/>
+      <use href="#rf-row" x="138.55" y="188.46"/><use href="#rf-row" x="138.55" y="241.46"/>
+      <path class="rf-vent" d="M82 34V10"/><path class="rf-vent" d="M430 34V10"/>
+      <path class="rf-vent" d="M82 270V295"/><path class="rf-vent" d="M430 270V295"/>
+    </g>
+    <path class="rf-size" d="M58 770V798M572.42 770V798M58 790H272M358 790H572M53 795L63 785M567 795L577 785M48 460H22M48 764.64H22M30 460V577M30 647V765M25 465L35 455M25 770L35 760"/>
+    <text class="rf-bold" x="315" y="796" text-anchor="middle">15.13</text>
+    <text class="rf-bold" transform="translate(36 612) rotate(-90)" text-anchor="middle">8.96</text>
+    <g transform="translate(620 473)">
+      <path d="M0 0H35" stroke="#a56d2e" stroke-width="4" stroke-dasharray="9 4"/>
+      <text x="54" y="6" class="rf-bold">Roof restraint</text>
+      <text x="54" y="31">Brace both slopes and tie the gable ends.</text>
+      <text x="54" y="53">Obtain the engineer’s bracing layout.</text>
+      <rect x="3" y="79" width="16" height="16" fill="#a35132"/><use href="#rf-stack" x="32" y="87"/>
+      <text x="54" y="93" class="rf-bold">Chimney and vent zones</text>
+      <text x="54" y="118">Plan openings before ordering trusses.</text>
+      <text x="54" y="140">Check fire clearances and vent positions.</text>
+      <rect x="1" y="166" width="32" height="17" rx="2" fill="#243f54"/>
+      <text x="54" y="181" class="rf-bold">South array · 6 × 2 modules</text>
+      <text x="54" y="206">6.98 m across × 3.56 m along the slope.</text>
+      <text x="54" y="228">Keep access clear on both sides.</text>
+      <path d="M0 263H35" stroke="#2f7991" stroke-width="4"/><use href="#rf-down" x="18" y="263"/>
+      <text x="54" y="269" class="rf-bold">Two gutters · four downpipes</text>
+      <text x="54" y="294">Run to accessible filters and the west tank.</text>
+      <text x="54" y="316">Size outlets for local peak rainfall.</text>
+    </g>
+  </g>
+</svg>

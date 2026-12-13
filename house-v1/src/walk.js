@@ -14,10 +14,10 @@ function walkView(T,room='living'){
     west:    [114,626,320,442,97],
     east:    [1272,621,1070,447,95],
     entry:   [568,497,536,665,98],
-    bath:    [975,229,1000,72,111],
+    bath:    [991,126,1040,202,79],
     wc:      [1207,162,1360,112,131],
     pantry:  [207,253,118,123,101],
-    utility: [743,71,745,194,85]
+    utility: [695,158,837,107,152]
   };
   const pose=Object.hasOwn(poses,room)?poses[room]:poses.living;
   const [startX,startZ,aimX,aimZ,aimHeight]=pose;
@@ -39,12 +39,12 @@ function walkView(T,room='living'){
     [366,428,458,434],[984,281,1076,287]
   ];
   const furniture=[
-    // Masonry heater and firebox, dry and wet equipment bays.
+    // Masonry heater and firebox, dry bay and wet bay with wall cylinder.
     [672,199,850,329],[716,191,783,199],[612,71,670,199],[808,62,866,190],
     // Kitchen worktop, dining furniture, freezer and pantry shelving.
     [248,50,480,118],[324,220,408,312],[280,243,453,288],
     [80,56,202,123],[50,135,82,308],[82,280,228,309],
-    // Shower, basin, hot water cupboard and WC.
+    // Shower, basin, laundry plinth, then WC.
     [880,50,968,137],[974,50,1046,99],[1004,179,1084,259],[1300,92,1370,142],
     // West bedroom, then east bedroom and wardrobe.
     [340,445,447,649],[291,445,336,490],[90,341,229,391],[143,391,187,428],[84,418,114,448],

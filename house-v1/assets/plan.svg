@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-147 -166 1714 1074" width="1714" height="1074" role="img" aria-labelledby="fp-title fp-desc">
   <title id="fp-title">Mureș passive home · Ground floor proposal</title>
-  <desc id="fp-desc">North up. Two bedrooms flank the south-facing living room and entrance. The kitchen and utility room have separate garden exits. A kitchen door leads into the northwest pantry and its chest freezer. The utility has two provisional 0.60 m side bays for dry photovoltaic equipment to the west and pumps to the east. The central mass heater has utility-side loading and service doors. The living room has locked glass for fire viewing. Dimensions in metres, reconstructed from the owner's floor plan.</desc>
+  <desc id="fp-desc">North up. Two bedrooms flank the south-facing living room and entrance. The kitchen and utility room have separate garden exits. A kitchen door leads into the northwest pantry and its chest freezer. The utility has two provisional 0.60 m side bays for dry photovoltaic equipment to the west and pumps to the east. A wall-mounted hot water cylinder sits above the pumps. The bathroom washer faces the basin. The central mass heater has utility-side loading and service doors. The living room has locked glass for fire viewing. Dimensions in metres, reconstructed from the owner's floor plan.</desc>
   <style>
     .fp-ink { stroke:#293731; stroke-width:1.55; stroke-linejoin:round; stroke-linecap:round }
     .fp-light { stroke:#747b6e; stroke-width:1.15; stroke-linejoin:round; stroke-linecap:round }
@@ -98,7 +98,7 @@
     <g id="room-pantry" data-room="pantry" data-name="Cămară cu congelator" data-area="4.88" fill="#f2f1e8"><rect x="50" y="50" width="184" height="265"/></g>
     <g id="room-kitchen" data-room="kitchen" data-name="Kitchen" data-area="9.98" fill="#f6f4eb"><path d="M248 50H600V213H660V315H248Z"/></g>
     <g id="room-utility" data-room="utility" data-name="Heater room" data-area="3.76" fill="#efeee6"><rect x="612" y="50" width="254" height="149"/></g>
-    <g id="room-heater" data-room="heater" data-name="Mass heater" data-area="1.77" fill="#e6c6a8"><rect x="674" y="213" width="176" height="101"/></g>
+    <g id="room-heater" data-room="heater" data-name="Heater core" data-area="1.77" fill="#e6c6a8"><rect x="674" y="213" width="176" height="101"/></g>
     <g id="room-bath" data-room="bath" data-name="Bathroom" data-area="5.63" fill="#eaf0eb"><path d="M880 50H1172V196H1084V259H864V213H880Z"/></g>
     <g id="room-wc" data-room="wc" data-name="WC" data-area="2.69" fill="#eaf0eb"><rect x="1186" y="50" width="184" height="146"/></g>
     <g id="room-wardrobe" data-room="wardrobe" data-name="Wardrobe" data-area="2.20" fill="#eee7d9"><path d="M1098 210H1370V357H1331V265H1098Z"/></g>
@@ -159,6 +159,7 @@
     <!-- The only loading hatch is in the north face. -->
     <path d="M719 198H779V213H719Z" fill="#a86440" class="fp-ink"/>
     <path d="M717 198H781M760 193H774" stroke="#3b3027" stroke-width="4" stroke-linecap="round"/>
+    <rect x="672" y="199" width="178" height="130" fill="none" stroke="#975f40" stroke-width="1.8" stroke-dasharray="5 4"><title>Trial heater casing including the faces · 1.78 × 1.30 m. Verify support separately.</title></rect>
     <path d="M684 223H840V304H684Z" fill="none" stroke="#bc8963" stroke-width="1.4"/>
     <path d="M660 315H864V329H660Z" fill="#af724e" stroke="#583f2c" stroke-width="1.7"/>
     <path d="M724 316H798V328H724Z" fill="#333a39"/>
@@ -189,9 +190,12 @@
         <text transform="translate(648 139.5) rotate(-90)" stroke="none" fill="#395540">Inverter*</text>
       </g>
       <g class="fp-type" font-size="17" font-weight="600">
-        <title>Wet bay for well pressure equipment, WC pump station and heating circulator</title>
-        <rect x="810" y="85" width="52" height="109" rx="3" fill="#d9e8e8" stroke-dasharray="4 3"/>
-        <text transform="translate(842 139.5) rotate(-90)" stroke="none" fill="#345a5a">Pumps</text>
+        <title>Wet bay with a wall-hung hot water cylinder above the northern pump. Maximum 100 L, 2 kW. Indicative Ø50 cm.</title>
+        <rect x="810" y="71" width="52" height="123" rx="3" fill="#d9e8e8" stroke-dasharray="4 3"/>
+        <path d="M859 86H866V108H859Z" fill="#92afa9"/>
+        <circle cx="836" cy="97" r="25" fill="#f3f8f6" stroke="#638079"/>
+        <text x="836" y="102" font-size="14" stroke="none" fill="#315b53">DHW</text>
+        <text transform="translate(842 158) rotate(-90)" font-size="16" stroke="none" fill="#345a5a">Pumps</text>
       </g>
       <!-- Kitchen -->
       <rect x="248" y="50" width="232" height="65" fill="#dfd5c3"/>
@@ -229,10 +233,13 @@
       <path d="M1008 54H1011V68H1008Z" fill="#f2f5ef"/>
       <circle cx="1009.5" cy="79" r="2" fill="#fff"/>
       <g>
-        <title>Hot water cylinder, 100 L maximum, 2 kW. Indicative Ø50 cm in an 80 × 80 cm cupboard.</title>
-        <rect x="1004" y="179" width="80" height="80" fill="#e1e9e9"/>
-        <circle cx="1044" cy="219" r="25" fill="#f3f8f6" stroke="#638079"/>
-        <text x="1044" y="224" class="fp-type" font-size="14" stroke="none" fill="#315b53">DHW</text>
+        <title>North-facing clothes washer, 60 × 55 cm in an 80 × 80 cm bay. Keep the cold valve and trapped waste accessible at the east side.</title>
+        <rect x="1004" y="179" width="80" height="80" fill="#e1e9e9" stroke-dasharray="4 3"/>
+        <rect x="1014" y="192.5" width="60" height="55" rx="3" fill="#f9faf7"/>
+        <path d="M1014 200H1074M1024 192.5Q1044 186 1064 192.5" fill="#d5e0dc"/>
+        <path d="M1019 196H1030M1056 196H1061" stroke-width="2.5"/>
+        <circle cx="1067" cy="196" r="1.8" fill="#507266"/>
+        <text x="1044" y="228" class="fp-type" font-size="13.5" font-weight="600" stroke="none" fill="#315b53">Washer</text>
       </g>
       <path d="M1349 102H1322C1294 102 1294 143 1322 143H1349Z" fill="#fafbf8"/>
       <ellipse cx="1326" cy="122.5" rx="17" ry="14" fill="#e5eee9"/>
@@ -295,7 +302,7 @@
       </text>
       <text x="504" y="220">Kitchen</text>
       <text x="739" y="119" font-size="19">Heater room</text>
-      <text x="762" y="258" fill="#633f27">Mass heater</text>
+      <text x="762" y="258" fill="#633f27">Heater core</text>
       <text x="1045" y="137">Bathroom</text>
       <text x="1226" y="126">WC</text>
       <text x="1218" y="244" font-size="20">Wardrobe<tspan class="fp-area" dx="12">2.20 m²</tspan></text>
@@ -483,7 +490,7 @@
       <use xlink:href="#fp-tick" x="234"/>
       <text x="142" y="6" class="fp-dim fp-meas">1.84</text>
     </g>
-    <g transform="translate(0 69)">
+    <g transform="translate(0 61)">
       <path d="M606 0H872" class="fp-ticks"/>
       <use xlink:href="#fp-tick" x="612"/>
       <use xlink:href="#fp-tick" x="866"/>

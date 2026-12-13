@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" width="1100" height="550" role="img" aria-labelledby="ld-title ld-desc">
   <title id="ld-title">Separate supports for the wall, floor and masonry heater</title>
-  <desc id="ld-desc">Conceptual vertical load paths. The wall bears directly on a strip footing. The floor slab and its contents bear on the insulation. A separate heater support is shown for engineering review. Check heat flow and movement at the highlighted junctions.</desc>
+  <desc id="ld-desc">The structural plinth top and proposed finished floor are 300 mm above adjacent finished ground. The wall bears on a plinth and strip footing. The slab bears on rigid insulation. The heater has a separate support for engineering review. Confirm footing depth, movement, thermal bridges and moisture seals independently.</desc>
   <defs>
     <pattern id="ld-ins" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="10" height="10" fill="#e2ebd5"/>
@@ -48,8 +48,8 @@
       <text x="819" y="83">Masonry heater</text>
     </g>
     <g class="ld-edge">
-      <path d="M25 436V294L112 275H268V286H1075V436Z" fill="url(#ld-fill)" stroke="none"/>
-      <path d="M25 294L112 275" fill="none"/>
+      <path d="M25 436V304L108 286H1075V436Z" fill="url(#ld-fill)" stroke="none"/>
+      <path d="M25 304L108 286" fill="none"/>
       <path d="M145 104H239V232H145Z" fill="url(#ld-block)"/>
       <path d="M108 104H145V349H108Z" fill="url(#ld-ins)"/>
       <path d="M145 232H239V349H145Z" fill="url(#ld-concrete)"/>
@@ -58,9 +58,22 @@
       <path d="M730 123H908V130H730ZM730 224H908V232H730Z" fill="#9a6549"/>
       <path d="M731 232H907V350H731ZM693 350H945V390H693Z" fill="url(#ld-concrete)"/>
       <path d="M239 232H251V273H719V232H731V286H239ZM907 232H919V273H1075V286H907Z" fill="url(#ld-ins)"/>
-      <path d="M251 232H719V273H251ZM919 232H1075V273H919Z" fill="url(#ld-concrete)"/>
-      <path d="M251 232H719M919 232H1075" stroke-width="6"/>
-      <path d="M251 236V273H719V236M919 236V273H1075" fill="none" stroke="#307c9e" stroke-width="3"/>
+      <path d="M251 239H719V273H251ZM919 239H1075V273H919Z" fill="url(#ld-concrete)"/>
+      <path d="M251 232H719V239H251ZM919 232H1075V239H919Z" fill="#655c4f"/>
+      <path d="M145 232H251V273H719V232H731M907 232H919V273H1075" fill="none" stroke="#307c9e" stroke-width="3"/>
+      <path d="M731 232H907" fill="none" stroke="#307c9e" stroke-width="3" stroke-dasharray="6 4"/>
+    </g>
+    <g font-size="16">
+      <path d="M27 232H145M27 286H108M65 232V246M65 272V286M59 238L71 226M59 292L71 280" stroke="#48584d" stroke-width="1.4" fill="none"/>
+      <text x="65" y="265" text-anchor="middle" font-weight="650">300 mm</text>
+      <text x="25" y="216">Plinth top</text>
+      <text x="25" y="327">Grade</text>
+      <path d="M937 187L877 216V232" stroke="#307c9e" stroke-width="1.5" fill="none"/>
+      <text x="932" y="158" fill="#255e75">Verify seal at</text>
+      <text x="932" y="178" fill="#255e75">heater support.</text>
+      <path d="M354 232V204H368" stroke="#48584d" stroke-width="1.5" fill="none"/>
+      <text x="377" y="210" font-weight="600">Finished floor ±0.000 m</text>
+      <text x="491" y="404" text-anchor="middle">Confirm footing depth on site.</text>
     </g>
     <g xmlns:xlink="http://www.w3.org/1999/xlink">
       <use xlink:href="#ld-load" x="192" y="104"/>
@@ -71,7 +84,7 @@
     <g text-anchor="middle">
       <text x="491" y="137" fill="#25668a">Floor loads pass through</text>
       <text x="491" y="160" fill="#25668a">the insulation to the ground.</text>
-      <text x="491" y="256" font-weight="600">Ground-bearing slab</text>
+      <text x="491" y="262" font-weight="600">Ground-bearing slab</text>
       <text x="491" y="313" fill="#255e75">Separate moisture membrane</text>
       <path d="M369 307H354V273" fill="none" stroke="#307c9e" stroke-width="1.7"/>
       <circle cx="354" cy="273" r="3" fill="#307c9e"/>
@@ -85,7 +98,7 @@
     <g font-size="16.5">
       <rect class="ld-check" x="27" y="467" width="24" height="24" rx="5"/>
       <text x="66" y="485" font-weight="600" fill="#985316">Wall and heater junctions</text>
-      <text x="27" y="518">Check thermal bridges and differential settlement.</text>
+      <text x="27" y="518">Check heat loss, movement and membrane transitions.</text>
       <rect x="551" y="467" width="25" height="24" fill="url(#ld-ins)" stroke="#708262"/>
       <text x="589" y="485" font-weight="600">50 mm rigid floor-grade XPS · trial</text>
       <text x="551" y="518">Verify long-term compression under actual floor loads.</text>

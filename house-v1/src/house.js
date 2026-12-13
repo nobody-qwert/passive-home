@@ -155,7 +155,10 @@ function createHouse(T, onTextureLoad) {
   const shade=(g,x,y,z,w,d)=>flat(g,contact,x,y,z,w*1.16,d*1.17);
   const baseShadow=contact.clone();
   baseShadow.opacity=.20;
-  flat(interior,baseShadow,0,-.165,0,15.92,8.35);
+  // ±0.00 is the top of the plinth. Recesses for rendered floor finishes
+  // are illustrative. Lower both landscapes together, keeping sills fixed.
+  const grade=-.300, landscapeGrade=-.16, landscapeOffset=grade-landscapeGrade;
+  flat(interior,baseShadow,0,grade-.005,0,15.92,8.35);
   // Landscape plinth, front and rear paving.
   const yard=new T.Group(), approach=new T.Group(); site.add(yard);yard.add(approach);
   const lawn=new T.PlaneGeometry(72,72,110,110);
@@ -167,7 +170,7 @@ function createHouse(T, onTextureLoad) {
     const tone=.77+.06*sin(x*1.6-z*.5)+.07*sin(z*2.7+x*.7)+.09*sin(z*.44-x*.26)+.10*rand();
     const softness=Math.max(0,Math.min(1,(r-14+1.6*sin(x*.93)*cos(z*.78))/13));
     // Sink the edges into the projected meadow with irregular ground contours.
-    pos.setZ(n,-.16-softness*.055);
+    pos.setZ(n,landscapeGrade-softness*.055);
     colors.push(tone*1.03,tone,tone*.94,1-softness);
   }
   turf.transparent=true;
@@ -178,7 +181,8 @@ function createHouse(T, onTextureLoad) {
   grassMesh.renderOrder=-5;
   yard.add(grassMesh);
   shade(yard,0,-.153,0,14.67,7.88);
-  box(shell,darkStone,0,-.06,0,14.15,.18,7.25);
+  // The wall face starts at zero. The plinth extends just below the soil.
+  box(shell,darkStone,0,grade/2,0,14.15,.06-grade,7.25);
   const paving=matte('#d1c9bb',texture(512,256,(c,w,h)=>{
     c.fillStyle='#faf9f5';c.fillRect(0,0,w,h);grain(c,w,h,26);
     c.strokeStyle='#c9c4b8';c.lineWidth=7;c.strokeRect(0,0,w,h);
@@ -187,17 +191,20 @@ function createHouse(T, onTextureLoad) {
     }
   }));
   shade(yard,3.025,-.152,4.62,7.27,1.93);
+  // Local landscape coordinates. Two separate raised landings and one
+  // intermediate step down to the paths. Keep the rear drain west of paving.
+  const paver=(group,x,z,w,top)=>{
+    const base=grade-.02;
+    shade(group,x,-.15,z,w+.055,.59);
+    box(group,paving,x,(base+top)/2-landscapeOffset,z,w,top-base,top>-.20 ? .585 : .565);
+  };
   for(let i=0;i<16;i++){
-    const frontZ=3.985+i*.59;
-    const frontPath=i>10?approach:yard;
-    shade(frontPath,-1.53,-.15,frontZ,1.67,.59);
-    shade(yard,-.70,-.15,-frontZ,i<5?3.96:1.88,.59);
-    box(frontPath,paving,-1.53,-.13,frontZ,1.62,.086,.546);
-    box(yard,paving,-.70,-.13,-frontZ,i<5?3.85:1.78,.086,.546);
+    const frontZ=3.96+i*.59;
+    paver(i>10?approach:yard,-1.53,frontZ,1.62,i<2?-.02:i===2?-.14:-.26);
+    paver(yard,-.60,-frontZ,i<4?3.16:1.78,i<3?-.02:i===3?-.14:-.26);
   }
   box(yard,walnut,3.025,-.111,4.62,7.35,.098,1.9);
   flat(yard,decking,3.025,-.06,4.62,7.35,1.9);
-  box(yard,paving,-1.53,-.048,3.93,1.62,.084,.54);
   for(let i=0;i<4;i++){
     const x=[-.65,1.8,4.25,6.70][i];
     box(yard,walnut,x,-.107,4.64,.01,.095,1.87);
@@ -309,10 +316,22 @@ function createHouse(T, onTextureLoad) {
   }
 
   // The outside soffit is 0.95 m beyond the south glass and 2.60 m above the floor.
-  const eave=3.65-.12+.95, ridge=2.60+eave*Math.tan(pitch), halfSlope=eave/cos(pitch);
+  // Raise the roof above a separate shading soffit. At the outer face
+  // this leaves ~161 mm over the nominal 478 mm ceiling assembly.
+  const heelLift=.16, eave=3.65-.12+.95, ridge=2.60+heelLift+eave*Math.tan(pitch), halfSlope=eave/cos(pitch);
   box(roof,plaster,0,2.839,0,14.20,.478,7.3);
   for (const side of [-1,1]) {
     const rot = pitch*side;
+    box(roof,wood,0,2.612,side*4.065,15.10,.024,.83);
+    box(roof,trim,0,2.60+heelLift/2,side*(eave-.02),15.10,heelLift,.04);
+    box(roof,bronze,0,2.599,side*4.35,15.07,.004,.046);
+    for(const end of [-1,1]){
+      // Close the verge between the fascia and sloping roof.
+      for(let j=0;j<7;j++){
+        const d=(j+.5)*.83/7, h=heelLift+d*Math.tan(pitch);
+        box(roof,walnut,end*7.51,2.60+h/2,side*(eave-d),.075,h,.83/7);
+      }
+    }
     const slope=(mat,x,d,up,w,h,len)=>{
       box(roof,mat,x,ridge-d*sin(pitch)+up*cos(pitch),side*(d*cos(pitch)+up*sin(pitch)),w,h,len,rot);
     };
@@ -327,15 +346,16 @@ function createHouse(T, onTextureLoad) {
       slope(walnut,end*7.39,halfSlope/2,-.05,.08,.105,halfSlope-.08);
     }
     slope(trim,0,halfSlope-.015,.07,15.14,.167,.09);
-    box(roof,zinc,0,2.674,side*(eave+.068),15.18,.13,.115);
-    box(roof,trim,0,2.73,side*(eave+.132),15.20,.025,.02);
+    box(roof,zinc,0,2.674+heelLift,side*(eave+.068),15.18,.13,.115);
+    box(roof,trim,0,2.73+heelLift,side*(eave+.132),15.20,.025,.02);
     for(const end of [-1,1]){
+      const z=side*3.732, bend=2.245+heelLift;
+      round(roof,trim,end*6.92,(bend+grade)/2,z,.052,bend-grade);
+      round(roof,zinc,end*6.92,grade+.07,z,.077,.14);
       for(let n=0;n<3;n++) {
-        const z=side*3.732;
-        if(!n)round(roof,trim,end*6.92,1.055,z,.052,2.41);
         box(roof,zinc,end*6.92,.17+n*.94,z,.132,.034,.144);
       }
-      round(roof,trim,end*6.92,2.44,side*4.143,.053,.97,.053,side*1.103);
+      round(roof,trim,end*6.92,2.44+heelLift,side*4.143,.053,.97,.053,side*1.103);
     }
     // Vertical timber cladding follows each gable.
     for(let i=-26;i<=26;i++){
@@ -351,13 +371,29 @@ function createHouse(T, onTextureLoad) {
     panel(matteBorder,.332,1.129,.012,1.758);
     panel(pv,.342,1.094,.012,1.717);
   }
-  box(roof,zinc,.19,5.25,-.72,.47,1.93,.48);
-  box(roof,trim,.19,6.19,-.72,.55,.105,.55);
-  round(roof,bronze,.19,6.337,-.72,.158,.205);
-  round(roof,trim,.19,6.451,-.72,.21,.044);
+  // The stack runs continuously from the room collar through the cold attic.
+  // The terminal height and listed penetration assembly need specialist design.
+  const collar=2.60, stackTop=6.215+heelLift;
+  box(roof,zinc,.19,(stackTop+collar)/2,-.72,.47,stackTop-collar,.48);
+  box(roof,trim,.19,6.19+heelLift,-.72,.55,.105,.55);
+  round(roof,bronze,.19,6.337+heelLift,-.72,.158,.205);
+  round(roof,trim,.19,6.451+heelLift,-.72,.21,.044);
   // Chimney apron and metal flashing.
-  box(roof,trim,.19,5.08,-.72,.69,.096,.76,-pitch);
-  box(roof,zinc,.19,5.18,-.72,.53,.105,.62,-pitch);
+  box(roof,trim,.19,5.08+heelLift,-.72,.69,.096,.76,-pitch);
+  box(roof,zinc,.19,5.18+heelLift,-.72,.53,.105,.62,-pitch);
+  // Indicative vent zones on the north slope, matching the roof plan.
+  // Reserve the offsets at the window, structure and attic air inlets.
+  // Centre each flashing between two standing seams.
+  for(const start of [3.224,10.064,12.800]){
+    const x=start-7.10, z=-3.65+.64;
+    const surface=ridge+z*Math.tan(pitch)+.172/cos(pitch);
+    box(roof,trim,x,surface+.009,z,.31,.026,.39,-pitch);
+    round(roof,zinc,x,surface+.062,z,.108,.13,.073);
+    const ventTop=surface+.605;
+    round(roof,trim,x,(ventTop+collar)/2,z,.059,ventTop-collar);
+    round(roof,zinc,x,surface+.584,z,.076,.042);
+    round(roof,trim,x,surface+.634,z,.093,.045,.065);
+  }
   // Terrace seating, table and pots.
   const outdoorCloth=matte('#e6dfd0',texture(256,256,(c,w,h)=>{
     c.fillStyle='#f9efdd';c.fillRect(0,0,w,h);grain(c,w,h,35);
@@ -432,7 +468,7 @@ function createHouse(T, onTextureLoad) {
     c.fillStyle='rgba(39,31,24,.34)';
     for(const [x,z,w,d] of [[81,57,120,65],[248,50,232,65],[673,199,177,128],[622,467,44,160],
       [1098,210,230,59],[1328,210,41,155],[882,52,84,85],[974,50,71,48],[1346,88,24,57],
-      [879,446,95,193],[1004,179,80,80],[341,445,106,203],[996,425,212,160]]) c.fillRect(x,z,w,d);
+      [879,446,95,193],[1014,192.5,60,55],[341,445,106,203],[996,425,212,160]]) c.fillRect(x,z,w,d);
     c.restore();grain(c,2*w,2*h,16);
   });
   flat(interior,tile,0,.033,0,13.2,6.30);
@@ -750,12 +786,39 @@ function createHouse(T, onTextureLoad) {
   part(612,71,670,76,stone,2.25);
   part(666,76,670,198,zinc,2.25);
   part(808,62,864,190,stone,.09);
-  part(808,62,812,190,matteSage,1.8);
+  // Back panel on the wet wall. Pumps pull out toward the aisle.
+  part(864,62,866,190,matteSage,1.8,.50);
   part(815,69,856,122,pale,.74,.12);
   part(815,69,856,122,matteSage,.05,.86);
   round(interior,matteSage,1.28,.59,-2.13,.207,.96);
   round(interior,zinc,1.28,1.091,-2.13,.162,.042);
   for(let i=0;i<2;i++)round(interior,i?zinc:matteSage,1.20+i*.22,1.05,-3.09,.028,1.96);
+
+  // East wet wall. The two brackets carry the cylinder independently of the
+  // pump cabinet. The valves and underside face the clear loading aisle.
+  const enamel=metal('#f2f1e9',.32,.08);
+  // Removable appliances use live room lights and contact shadows, so their
+  // positions can change without repacking the baked light map for the room.
+  const washerBase=trim.clone();
+  enamel.userData.appliance=washerBase.userData.appliance=true;
+  const coldValve=matte('#3466a0'),hotValve=matte('#b3533c');
+  for(const height of [163,218])piece(steel,862,height,97,8,7,30,.6);
+  cylinder(enamel,836,192,97,25,89,25,48);
+  cylinder(enamel,836,238,97,25,3,22,48);
+  cylinder(steel,836,236.4,97,25.1,.55,25.1,48);
+  cylinder(enamel,836,146,97,22,3,25,48);
+  cylinder(trim,836,144,97,15.5,1,15.5,32);
+  piece(trim,810.9,166,97,1.1,15,10,.5);
+  link(steel,809.6,164,97,811,164,97,2.9);
+  piece(basic({color:0x7dcca3}),810.2,170,97,.6,1.2,6);
+  for(const [z,m] of [[90,coldValve],[104,hotValve]]){
+    cylinder(steel,836,141,z,2,5);
+    cylinder(copper,836,132,z,1.05,13);
+    cylinder(m,836,132,z,1.9,3);
+    piece(m,832.5,132,z,7,1.2,2);
+    link(copper,836,126,z,863,126,z,1.05);
+    link(steel,862,126,z,866,126,z,2.6);
+  }
 
   // Under-counter appliance bays. Coordinates match the measured kitchen elevation.
   // West to east: buffer 20, cooking 60, prep 30, sink 60, dishwasher 62 cm.
@@ -765,12 +828,12 @@ function createHouse(T, onTextureLoad) {
   function dial(m,x,y,z,r,d){
     furnish(new T.CylinderGeometry(r,r,d,48),m,x,y,z,PI/2);
   }
-  function display(x,y,z,digits,color){
+  function display(x,y,z,digits,color,angle=0){
     const map=texture(256,80,c=>{
       c.fillStyle='#182227';c.fillRect(0,0,256,80);
       c.fillStyle=color;c.font='500 55px monospace';c.textAlign='center';c.fillText(digits,128,59);
     });
-    furnish(plane.clone().scale(10,3.2,1),basic({map}),x,y,z);
+    furnish(plane.clone().scale(10,3.2,1),basic({map}),x,y,z,0,angle);
   }
   part(249,51,417,106,trim,.10,.03);
   for(const [x,w,count] of [[258,20,1],[343,30,3],[388,60,1]]){
@@ -944,12 +1007,41 @@ function createHouse(T, onTextureLoad) {
   plant(981,87,61,.38,stone);
   link(steel,1102,100,191,1154,100,191,1.4);
   piece(striped,1128,79,188,34,45,3.5,1.4);
-  // Tentative hot water cylinder reservation. Service and removal are from the bathroom.
+  // Bathroom front-loader on the existing low plinth. Space behind
+  // and at the east side of the machine is reserved for accessible hoses.
   part(1004,179,1084,259,zinc,.085);
-  // 100 L maximum. Indicative 50 cm jacket and 95 cm height including cap.
-  round(interior,offwhite,3.34,.545,-1.46,.25,.92);
-  round(interior,matteSage,3.34,1.02,-1.46,.24,.03);
-  cylinder(steel,1044,105,219,5,3);
+  piece(washerBase,1044,11.2,220,56,5.4,50,.7);
+  piece(enamel,1044,53.2,220,60,80,55,1.1);
+  piece(enamel,1044,87.2,192.4,59.7,11.8,1.2,.5);
+  piece(steel,1044,81.2,192.2,59.5,.4,.7);
+  piece(pale,1063,87.2,191.6,17,9,.6,.3);
+  piece(zinc,1063,85.6,191.1,12,.9,.3);
+  piece(obsidian,1026,88.2,191.6,17,5.6,.6,.28);
+  display(1026,88.2,191.2,'0:45','#ace7ff',PI);
+  for(let n=0;n<6;n++)dial(zinc,1019+2.7*n,83.7,191.5,.52,.33);
+  dial(trim,1045,87.2,191.6,4.35,1.3);
+  dial(enamel,1045,87.2,190.5,3.74,2.1);
+  piece(steel,1045,89.4,189.3,.4,2.25,.25);
+  for(let n=0;n<12;n++){
+    const a=PI*n/6;
+    dial(zinc,1045+5.25*sin(a),87.2+5.2*cos(a),191.6,.25,.35);
+  }
+  dial(steel,1044,50.2,192,23.2,2);
+  dial(bronze,1044,50.2,191,21.8,3);
+  dial(zinc,1044,50.2,189.5,18.3,2);
+  dial(applianceGlass,1044,50.2,188.4,16.75,1);
+  furnish(new T.TorusGeometry(21.85,.56,8,56),steel,1044,50.2,189);
+  furnish(new T.TorusGeometry(15.7,.66,8,56),obsidian,1044,50.2,187.6);
+  furnish(new T.SphereGeometry(1,36,24).scale(15,15,2.6),applianceGlass,1044,50.2,188.2);
+  dial(steel,1024,20.2,192.4,4.7,.5);
+  dial(enamel,1024,20.2,192,4.45,.52);
+  // Side service point, above the casing so the shutoff stays in reach.
+  piece(steel,1083,100,218,1.5,14,17,.6);
+  link(steel,1078,101,214,1083,101,214,1.6);
+  piece(coldValve,1077.5,101,214,1.6,2.6,7,.6);
+  link(zinc,1079,99,214,1079,85,214,1);
+  link(zinc,1079,85,214,1079,65,251,1);
+  link(zinc,1079,65,251,1066,66,247,1);
   piece(porcelain,1359,43,117,20,80,47,4);
   piece(porcelain,1358,84,117,22,3,48,1.3);
   cylinder(steel,1358,85.8,117,3.5,.9);
@@ -1139,6 +1231,7 @@ function createHouse(T, onTextureLoad) {
       group.add(mesh);
     }
   }
+  yard.position.y=plot.position.y=landscapeOffset;
   plantGarden(T,yard);
   return {site,shell,roof,interior,animateFire,yard,plot,grassMesh,approach,glass,headers,curtains,shutters,overhead,walkTrim,lowWall,south};
 }

@@ -144,9 +144,9 @@
       <button class="btn" id="markers" aria-pressed="true">[icon:marker] Details</button>
     </div>
     <div class="metrics">
-      <a href="#measurements" title="Sum of the printed areas, including the heater zone">[icon:area]<div>Plan area<strong>77.82 <span>m²</span></strong></div></a>
+      <a href="#measurements" title="Sum of the printed areas, including the heater zone">[icon:area]<div>Label total<strong>77.82 <span>m²</span></strong></div></a>
       <a href="#plan" title="Inferred external dimensions">[icon:ruler]<div>Footprint<strong>14.2 × 7.3 <span>m</span></strong></div></a>
-      <a href="#solar">[icon:roof]<div>Roof pitch<strong>30°</strong></div></a>
+      <a href="#roof" title="Roof structure and set-out">[icon:roof]<div>Roof pitch<strong>30°</strong></div></a>
       <a href="#systems">[icon:pv]<div>Solar array<strong>5.52 <span>kWp</span></strong></div></a>
     </div>
   </section>
@@ -175,7 +175,7 @@
         <a class="jump" href="#plan">[icon:plan] Floor plan [icon:next]</a>
       </div>
       <div class="detail electrical-drawing">{{electrics}}</div>
-      <p class="note">Concept positions only. Routes indicate space for cables. Crossings do not indicate electrical connections.</p>
+      <p class="note">The washer and wall cylinder have separate equipment points. Verify the washer connection against shower zones. Cable routes show space allowances. Crossings are independent.</p>
       <div class="jump-links"><a class="jump" href="#backup">[icon:energy] Generator and battery transfer</a><a class="jump" href="#plumbing">[icon:pipe] Check pipe routes</a></div>
       <h2>Wall and ceiling routes</h2>
       <div class="detail">{{cable-section}}</div>
@@ -233,7 +233,7 @@
   <section class="view article" id="maintenance" hidden>
     <div class="prose">
       <div class="detail service-diagram">{{services}}</div>
-      <p class="note">Access the inverter and pumps through the heater room’s garden door. The well may require a retrievable downhole pump. Verify equipment fit, frost protection and the overhead kitchen route in section.</p>
+      <p class="note">Access the wall cylinder, pumps and inverter through the heater room’s garden door. The well may require a retrievable downhole pump. Verify equipment fit, frost protection and the overhead kitchen route in section.</p>
       <div class="jump-links"><a class="jump" href="#site">[icon:map] Outdoor routes [icon:next]</a><a class="jump" href="#water">[icon:drop] Water and frost protection [icon:next]</a></div>
       {{Service access}}
     </div>
@@ -280,11 +280,12 @@
         </div>
       </div>
       <p class="note">This study varies the south overhang independently of the 3D model. It uses approximate monthly declinations near the 21st and a flat horizon at <a href="https://www.geonames.org/665004/targu-mures.html" target="_blank" rel="noopener">Târgu Mureș</a>. It estimates the direct shadow at solar noon, without the window reveal, gutter or nearby obstructions. See the <a href="https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">NOAA solar equations</a>.</p>
+      <a class="jump" href="#roof">[icon:roof] Inspect roof structure [icon:next]</a>
       {{Sun and shade}}
     </div>
   </section>
   <section class="view article" id="brief" hidden>
-    <div class="prose">{{Design brief}}<h2>Verification and handover</h2>{{Verification and handover}}</div>
+    <div class="prose">{{Design brief}}<a class="jump" href="#review">[icon:plan] Structure and services review [icon:next]</a><h2>Verification and handover</h2>{{Verification and handover}}</div>
   </section>
   <section class="view article" id="measurements" hidden>
     <div class="prose">{{Plan and dimensions}}<a class="jump" href="#plan">[icon:plan] Explore the floor plan [icon:next]</a></div>
@@ -295,7 +296,7 @@
       <div class="table-wrap" tabindex="0"><table>
         <thead><tr><th>Assembly</th><th>Proposed material</th><th>Dimension or check</th></tr></thead>
         <tbody>
-          <tr><td>Ground slab</td><td>Dark matt tile bonded to screed over engineered concrete</td><td>103.66 m² gross footprint. The 330 mm sketch depth needs structural review.</td></tr>
+          <tr><td>Ground slab</td><td>Dark matt tile bonded to screed over engineered concrete</td><td>103.66 m² footprint. <strong>Plinth top 300 mm above finished ground.</strong> Verify the separate 330 mm sketch depth.</td></tr>
           <tr><td>Below slab</td><td>Trial 50 mm rigid, floor-rated XPS and a separate sealed ground membrane</td><td>Compare with perimeter insulation alone. Verify long-term compression. Support the walls and heavy stove independently.</td></tr>
           <tr><td>Outer wall</td><td>Aerated concrete (BCA) with continuous exterior mineral wool and reinforced render</td><td>Compare 400 + 100 mm with 300 + 200 mm. Nominal 500 mm in plan.</td></tr>
           <tr><td>Windows</td><td>Low-emissivity double or triple glazing, insulated frames and warm-edge spacers</td><td>8 openings, 19.21 m² nominal. Include an inward-tilting, obscure-glazed east WC window, 600 × 550 mm.</td></tr>
@@ -304,8 +305,9 @@
           <tr><td>Door sills</td><td>Rated structural thermal break, sill tray, flexible interior tapes and insulated doors</td><td>3 external doors. Verify support, drainage and clear opening.</td></tr>
           <tr><td>Air barrier</td><td>Internal plaster, sealed slab and continuous ceiling membrane with compatible tapes and collars</td><td>Specify joints, penetrations and a test sequence before procurement.</td></tr>
           <tr><td>Ceiling</td><td>Mineral wool laid across the joists in staggered layers</td><td>Trial 400 mm. Keep full depth over the wall head.</td></tr>
-          <tr><td>Roof</td><td>Timber trusses, underlay, ventilated cavity and standing-seam metal</td><td>30° gable. Confirm snow, wind, array, ridge and flue details.</td></tr>
-          <tr><td>Heater room</td><td>Non-combustible protection and separate service panels for the inverter and pump bays</td><td>Trial 0.60 m per side. Check ventilation, fire separation, splash protection and clear access with selected equipment.</td></tr>
+          <tr><td>Roof</td><td>Timber trusses, underlay, ventilated cavity and standing-seam metal</td><td><a href="#roof">30° gable and truss section</a>. Confirm snow, wind, array, ridge and flue details.</td></tr>
+          <tr><td>Heater room</td><td>Dry inverter bay opposite pumps and a wall-mounted cylinder up to 100 L</td><td>Trial 0.60 m per side. Verify wall loads, ventilation, fire separation, leak protection and pump access.</td></tr>
+          <tr><td>Bathroom laundry</td><td>Cold-fill washing machine with accessible isolation and trapped waste</td><td>60 × 55 cm body in an 80 × 80 cm bay. Check hoses, door swing and shower zones.</td></tr>
           <tr><td>WC supply</td><td>Labelled non-potable pipe, tank filter and sensor, dedicated pump with a certified air-gap backup unit</td><td>Confirm sanitary approval, minimum water level, pump curve, safe overflow and frost-protected entry.</td></tr>
         </tbody>
       </table></div>
@@ -320,24 +322,36 @@
     <div class="prose">
       <div class="seg" id="sections" role="group" aria-label="Construction detail">
         <button data-detail="section" aria-pressed="true">Wall section</button>
+        <button data-detail="roof" aria-pressed="false">Roof</button>
         <button data-detail="loads" aria-pressed="false">Loads</button>
         <button data-detail="threshold" aria-pressed="false">Threshold</button>
         <button data-detail="shutter" aria-pressed="false">Shutters</button>
         <button data-detail="kitchen" aria-pressed="false">Kitchen</button>
+        <button data-detail="review" aria-pressed="false">Review</button>
+      </div>
+      <div class="detail" data-diagram="roof" hidden>{{roof}}</div>
+      <div data-diagram="roof" hidden>
+        <h2>Roof structure</h2>{{Roof structure}}
+        <div class="jump-links"><a class="jump" href="#installation">[icon:layers] Wall and eave</a><a class="jump" href="#solar">[icon:sun] Solar study</a><a class="jump" href="#review">[icon:plan] Coordination review</a></div>
+      </div>
+      <div data-diagram="review" hidden>
+        <h2>Structure and services review</h2>{{Structure and services review}}
       </div>
       <div class="detail" data-diagram="section">{{section}}</div>
       <div class="detail" data-diagram="threshold" hidden>{{threshold}}</div>
       <div class="detail" data-diagram="loads" hidden>{{loads}}</div>
       <div class="detail" data-diagram="shutter" hidden>{{shutter}}</div>
       <div class="detail" data-diagram="kitchen" hidden>{{kitchen}}</div>
-      {{ground-study}}
-      {{Materials and installation}}
+      <div id="installation-notes">
+        {{ground-study}}
+        {{Materials and installation}}
+      </div>
     </div>
   </section>
   <section class="view article" id="systems" hidden>
     <div class="prose">
       <h2>Heating and hot water</h2>
-      <p>The heater room has a garden entrance, the inverter to the west and pumps to the east. Load wood and sweep the heater from this room. A locked ceramic pane lets you see the fire from the living room.</p>
+      <p>The heater room has a garden entrance. The inverter occupies the west side. The hot water cylinder hangs above the well unit on the east wall. Load wood and sweep the heater from this room. A locked ceramic pane lets you see the fire from the living room.</p>
       <div class="jump-links"><a class="jump" href="#heater">[icon:fire] Heater cutaway</a><a class="jump" href="#connections">[icon:pipe] Hot water</a><a class="jump" href="#backup">[icon:energy] Generator backup</a></div>
       {{bedroom-heat}}
       <div class="heat-flow">

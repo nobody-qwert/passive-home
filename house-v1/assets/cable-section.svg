@@ -15,7 +15,7 @@
     <path d="M28 61H503V95H28Z" fill="#e3e7e0"/>
     <path d="M28 61H503" stroke="#248665" stroke-width="4"/>
     <path d="M28 95H503" stroke="#7d8378" stroke-width="3"/>
-    <path d="M32 73H255Q263 73 263 82V255M263 73H464V100" fill="none" stroke="#b06117" stroke-width="3.5" stroke-dasharray="6 4"/>
+    <path d="M32 73H464V100M263 73V255" fill="none" stroke="#b06117" stroke-width="3.5" stroke-dasharray="6 4"/>
     <path d="M32 85H421Q428 85 428 92V333" stroke="#266995" stroke-width="3.5" stroke-dasharray="11 5" fill="none"/>
     <path d="M428 96V333" stroke="#266995" stroke-width="3.5"/>
     <rect x="72" y="143" width="101" height="221" fill="#c6a889" stroke="#7e6a51" stroke-width="2"/>

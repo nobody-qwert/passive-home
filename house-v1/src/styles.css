@@ -480,6 +480,17 @@ main[data-page=model] #zoom{bottom:calc(clamp(96px,12vh,133px) + 82px);right:cal
 #shutters span{font-size:11px;font-weight:600;background:#eff1ec;border-radius:6px;min-width:52px;padding:2px 6px}
 #shutters[aria-pressed=true] span{background:var(--forest);color:white}
 #sections{max-width:100%;flex-wrap:wrap}
+#installation [data-diagram="review"]{margin-top:24px}
+#installation [data-diagram="roof"] ol{padding-left:22px}
+#installation [data-diagram="roof"] li::marker{font-weight:620}
+#installation [data-diagram="review"] th:nth-child(2){min-width:145px}
+@media print{
+  #installation .table-wrap{overflow:visible}
+  #installation [data-diagram="roof"] .table-wrap,
+  #installation [data-diagram="roof"] li,
+  #installation [data-diagram] tr{break-inside:avoid}
+  #installation [data-diagram] h2,#installation [data-diagram] h3{break-after:avoid}
+}
 #modes button{padding-inline:clamp(9px,.85vw,15px)}
 #walk,.walk-foot{display:none}
 main[data-page=walk] #walk{display:block}

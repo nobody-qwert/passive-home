@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" aria-labelledby="sec-title sec-desc">
   <title id="sec-title">South window section from the slab to the ventilated attic</title>
-  <desc id="sec-desc">Illustrative concept. The eave extends 950 mm beyond the glass, which is 120 mm behind the outside face. Connect the air barrier to the frame and floor. The wall support continues below this cut, separate from the floor slab. Check the thermal bridge at the base.</desc>
+  <desc id="sec-desc">Illustrative concept. The eave extends 950 mm beyond the glass, which is 120 mm behind the outside face. Connect the air barrier to the frame and floor. The wall support continues below this cut, separate from the floor slab. The plinth top and the finished floor share a trial datum, 300 mm above finished ground.</desc>
   <defs>
     <pattern id="sec-wool" width="20" height="20" patternUnits="userSpaceOnUse" x="344" y="89">
       <rect width="20" height="20" fill="#dfe8cd"/>
@@ -44,24 +44,24 @@
 
   <g class="sec-edge">
     <!-- The cut stops within the roof slope. Roof members are schematic. -->
-    <path d="M261 136V121L442 16L448 26Z" fill="#dec3a0"/>
-    <path d="M261 121L442 16L439 10L255 116Z" fill="#4a544f"/>
-    <path d="M254 111L437 6" fill="none" stroke="#303b36" stroke-width="2.6"/>
-    <path d="M261 119H271V136H261Z" fill="#c8ac89"/>
+    <path d="M261 120L448 12L442 2L261 106Z" fill="#dec3a0"/>
+    <path d="M261 106L434 6L431 1L255 101Z" fill="#4a544f"/>
+    <path d="M254 96L418 1" fill="none" stroke="#303b36" stroke-width="2.6"/>
+    <path d="M261 105H271V136H261Z" fill="#c8ac89"/>
     <path d="M271 131H344V136H271Z" fill="#e7cfaf"/>
     <path d="M283 131H311V136H283Z" fill="#646e63"/>
-    <path d="M240 118Q245 144 261 126V118Z" fill="#747e79"/>
-    <path d="M341 96L433 43" fill="none" stroke-width="2.4"/>
+    <path d="M240 103Q245 129 261 111V103Z" fill="#747e79"/>
+    <path d="M344 89L344 83L431 33" fill="none" stroke-width="2.4"/>
     <path d="M344 89H664V129H364V136H344Z" fill="url(#sec-wool)"/>
     <path d="M394 129H664V136H394Z" fill="#ecd7bb"/>
     <path d="M344 89V136M364 129H394V136H364Z" fill="#ddbf96"/>
     <path d="M364 136H394V171H364Z" fill="url(#sec-stone)"/>
     <path d="M344 136H364V171H344Z" fill="url(#sec-wool)"/>
     <path d="M344 351H364V384H344Z" fill="url(#sec-wool)"/>
-    <path d="M364 351H394V408H364Z" fill="url(#sec-bca)"/>
+    <path d="M364 351H394V396H364Z" fill="url(#sec-bca)"/>
     <path d="M341 136H344V171H341ZM341 351H344V384H341Z" fill="#d4c8ad"/>
-    <path d="M364 404H394" stroke="#2f3732" stroke-width="3"/>
-    <path d="M394 351V408M394 136V171" fill="none" stroke="#b9bbae" stroke-width="4"/>
+    <path d="M364 396H394" stroke="#2f3732" stroke-width="3"/>
+    <path d="M394 351V396M394 136V171" fill="none" stroke="#b9bbae" stroke-width="4"/>
     <!-- Frame, glass and sill. The assembly is a design option. -->
     <path d="M352 171H367V184H352ZM352 338H367V351H352Z" fill="#bd986f"/>
     <path d="M352 181H367M352 341H367" fill="none"/>
@@ -69,11 +69,11 @@
     <path d="M353 346L332 351V356" stroke="#3a4843" stroke-width="2.4" fill="none"/>
     <path d="M367 349H399V353H367Z" fill="#eee2cf"/>
     <!-- Slab, plinth and ground -->
-    <path d="M223 471V438L349 420H401V441H664V471" fill="url(#sec-fill)" stroke="none"/>
-    <path d="M223 438L349 420" stroke="#867e6d" fill="none"/>
+    <path d="M223 471V445L349 426H401V441H664V471" fill="url(#sec-fill)" stroke="none"/>
+    <path d="M223 445L349 426" stroke="#867e6d" fill="none"/>
     <!-- The cut stops above the strip footing. The slab bears on its own insulation. -->
     <path d="M349 470V384H364V470" fill="url(#sec-plinth)"/>
-    <path d="M364 470V408H394V470" fill="url(#sec-stone)"/>
+    <path d="M364 470V396H394V470" fill="url(#sec-stone)"/>
     <path d="M349 470H360L367 465L377 474L384 470H394" fill="none"/>
     <path d="M394 397H401V436H664V441H394Z" fill="url(#sec-plinth)"/>
     <path d="M401 408H664V436H401Z" fill="url(#sec-stone)"/>
@@ -84,14 +84,14 @@
 
   <!-- Separate continuity paths. -->
   <path class="sec-thermal" d="M662 108H354V177L357 185V338L354 346V384L357 389V464M397 409V439H662"/>
-  <path class="sec-air" d="M662 129H394V171H367V184L362 189V333L367 338V351H394V408H662"/>
-  <path class="sec-water" d="M423 11L251 110L248 121" marker-end="url(#sec-drip)"/>
+  <path class="sec-air" d="M662 129H394V171H367V184L362 189V333L367 338V351H394V395L401 408H662"/>
+  <path class="sec-water" d="M406 3L251 94L248 106" marker-end="url(#sec-drip)"/>
   <path class="sec-water" d="M350 340V343L328 349V365" marker-end="url(#sec-drip)"/>
-  <path class="sec-water" d="M338 417L258 428" marker-end="url(#sec-drip)"/>
-  <path class="sec-water" d="M365 406H400V435H663"/>
+  <path class="sec-water" d="M338 423L295 430" marker-end="url(#sec-drip)"/>
+  <path class="sec-water" d="M365 396H399V435H663"/>
   <g class="sec-thin">
-    <path d="M288 144Q290 123 320 107L384 69" stroke-dasharray="4 4" stroke-width="1.6"/>
-    <path d="M375 69H384L380 77" stroke-width="1.6"/>
+    <path d="M288 144Q290 109 320 90L384 54" stroke-dasharray="4 4" stroke-width="1.6"/>
+    <path d="M375 54H384L380 62" stroke-width="1.6"/>
     <path d="M261 141V164M356 159V171"/>
     <path d="M405 136H461M405 171H461M405 351H461M405 396H461M452 136V396"/>
     <path d="M255 155H361M256 160L266 150M351 160L361 150M447 141L457 131M447 176L457 166M447 356L457 346M447 401L457 391" stroke="#42584b" stroke-width="1.65"/>
@@ -100,7 +100,7 @@
   <g class="sec-text">
     <text class="sec-tag" x="22" y="31">SOUTH · EXTERIOR</text>
     <text x="22" y="66">30° metal roof</text>
-    <path class="sec-lead" d="M155 61H275L321 78"/>
+    <path class="sec-lead" d="M155 61H275L321 68"/>
     <text x="22" y="104">Ventilated eave</text>
     <path class="sec-lead" d="M164 99H222L294 134"/>
     <text class="sec-dim" x="22" y="161">950 mm from glass</text>
@@ -113,14 +113,18 @@
     <path class="sec-lead" d="M129 311H271L332 351"/>
     <text x="22" y="366">200 mm mineral wool</text>
     <path class="sec-lead" d="M210 361H284L350 371"/>
-    <text x="22" y="407">150 mm plinth insulation</text>
-    <path class="sec-lead" d="M232 402H353"/>
-    <text x="22" y="462">Separate wall support</text>
-    <path class="sec-lead" d="M215 457H303L378 442"/>
+    <text x="22" y="387">150 mm plinth insulation</text>
+    <path class="sec-lead" d="M223 382H278L354 391"/>
+    <text x="22" y="470">Separate wall support</text>
+    <path class="sec-lead" d="M215 465H303L378 448"/>
 
+    <path class="sec-thin" d="M267 396H365M267 426H349M278 396V426M273 401L283 391M273 431L283 421"/>
+    <text x="22" y="416" class="sec-dim">Plinth top · 300 mm</text>
+    <text x="22" y="437">above finished ground</text>
+    <path class="sec-thin" d="M211 411H278" stroke-dasharray="3 4"/>
     <text class="sec-tag" x="694" y="31">COLD ATTIC · E–W RIDGE</text>
     <text x="694" y="68">Wind baffle</text>
-    <path class="sec-lead" d="M680 63H487L417 52"/>
+    <path class="sec-lead" d="M680 63H487L417 41"/>
     <text x="694" y="104">400 mm mineral wool</text>
     <path class="sec-lead" d="M680 99H651"/>
     <text x="694" y="147">Sealed ceiling membrane</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 940" role="img" aria-labelledby="wf-title wf-desc">
   <title id="wf-title">Water supply, hot water, toilet backup, irrigation and drainage</title>
-  <desc id="wf-desc">Tested well water supplies the dishwasher, sink, basin, shower and hot water cylinder. The cylinder holds at most 100 litres and has a 2 kW electric element and an optional isolated heating coil. The WC pump normally draws filtered roof water and can switch to a small backup tank filled across an air gap. A separate garden pump serves two seasonal rainwater taps. Kitchen and bathroom greywater join outdoors. Only the WC uses the foul pipe. A separate proposal would route treated greywater to a lined pond if approved.</desc>
+  <desc id="wf-desc">Tested well water supplies the kitchen sink, basin, shower and hot water cylinder. The kitchen dishwasher and bathroom washing machine each have an independent cold shutoff. The cylinder mounts on the east partition above the wet bay pumps, holds at most 100 litres and has a 2 kW electric element and an optional isolated heating coil. Hot and cold supplies reach the outlet mixers separately. The WC pump normally draws filtered roof water and can switch to a small backup tank filled across an air gap. A separate garden pump serves two seasonal rainwater taps. The bathroom washing machine drains with the shower and basin. The bathroom and kitchen branches meet at the proposed outdoor inspection chamber. Only the WC uses the foul pipe. A separate proposal would route treated greywater to a lined pond if approved.</desc>
   <defs>
     <style>
       .wf-heading{font-size:15px;font-weight:650;letter-spacing:1.55px}
@@ -47,19 +47,22 @@
     <text x="134" y="116" class="wf-small">Tested and treated</text>
     <text x="134" y="139" class="wf-small">Pressure vessel</text>
     <text x="134" y="162" class="wf-small" fill="#2268a0">Heater room · wet bay</text>
-    <text x="959" y="92" class="wf-name">Dishwasher</text>
-    <text x="959" y="115" class="wf-small" fill="#2268a0">Cold only</text>
+    <path d="M845 98H1073" stroke="#dae2dc"/>
+    <text x="959" y="87" font-weight="650">Kitchen dishwasher</text>
+    <text x="959" y="120" font-weight="650">Bathroom washer</text>
     <text x="959" y="179" class="wf-name">Kitchen sink</text>
     <text x="959" y="204" class="wf-name">Basin and shower</text>
     <path d="M850 219H1068" stroke="#dae2dc"/>
-    <text x="899" y="249" fill="#2268a0">Cold</text>
-    <text x="1008" y="249" fill="#ad3834">Mixed hot</text>
+    <text x="959" y="241" class="wf-small">Local shutoffs and mixers</text>
+    <text x="959" y="261" class="wf-small" fill="#983431">Check scald protection</text>
     <g color="#2268a0">
-      <path d="M238 98H819M760 98V173H819M704 98V211M580 98V146M282 98V318" class="wf-pipe" stroke="currentColor"/>
-      <g fill="currentColor"><circle cx="282" cy="98" r="5.7"/><circle cx="580" cy="98" r="5.7"/><circle cx="704" cy="98" r="5.7"/><circle cx="760" cy="98" r="5.7"/></g>
-      <use href="#wf-arrow" x="827" y="98"/><use href="#wf-arrow" x="827" y="173"/>
+      <path d="M238 98H782M819 81H782V115H819M760 98V173H819M580 98V146M282 98V318" class="wf-pipe" stroke="currentColor"/>
+      <g fill="currentColor"><circle cx="282" cy="98" r="5.7"/><circle cx="580" cy="98" r="5.7"/><circle cx="760" cy="98" r="5.7"/></g>
+      <circle cx="782" cy="98" r="5.7" fill="currentColor"/>
+      <use href="#wf-valve" x="801" y="81"/><use href="#wf-valve" x="801" y="115"/>
+      <use href="#wf-arrow" x="827" y="81"/><use href="#wf-arrow" x="827" y="115"/><use href="#wf-arrow" x="827" y="173"/>
       <use href="#wf-arrow" transform="translate(580 152) rotate(90)"/>
-      <use href="#wf-arrow" transform="translate(704 207) rotate(90)"/>
+      <use href="#wf-valve" x="580" y="123"/>
       <use href="#wf-valve" x="259" y="98"/><use href="#wf-valve" x="282" y="222"/>
       <text x="411" y="85" fill="currentColor">Cold distribution</text>
       <text x="258" y="211" fill="currentColor" text-anchor="end" class="wf-small">WC backup</text>
@@ -75,23 +78,20 @@
     <text x="409" y="238" class="wf-small" fill="#80511d">heating circuit</text>
     <rect x="528" y="153" width="137" height="121" rx="20" fill="#fff5ed" stroke="#bd7466" stroke-width="1.6"/>
     <text x="596" y="179" class="wf-name">100 L max</text>
-    <text x="596" y="203" class="wf-small">Cylinder</text>
+    <text x="596" y="203" class="wf-small">Wall cylinder</text>
     <text x="596" y="256" class="wf-small" fill="#983431">2 kW electric</text>
     <g color="#a26722">
       <path d="M486 216H538M486 235H538" class="wf-pipe" stroke="currentColor" stroke-dasharray="5 6" style="stroke-width:3"/>
       <path d="M538 216H583a3.5 3.5 0 0 1 0 7H553a3 3 0 0 0 0 6H583a3 3 0 0 1 0 6H538" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
       <use href="#wf-arrow" transform="translate(515 216) scale(.8)"/>
       <use href="#wf-arrow" transform="translate(498 235) rotate(180) scale(.8)"/>
-      <text x="416" y="284" fill="#80511d" class="wf-small">Approved indirect coil</text>
+      <text x="416" y="293" fill="#80511d" class="wf-small">Approved coil only</text>
     </g>
     <path d="M631 211L617 227H630L620 240L642 221H630Z" fill="#bd403b"/>
     <g color="#bd403b">
-      <path d="M665 222H820" class="wf-pipe" stroke="currentColor"/>
-      <circle cx="704" cy="222" r="14" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
-      <path d="M694 217L704 222L694 227ZM699 212L704 222L709 212Z" fill="#bd403b"/>
-      <path d="M699 212L704 222L709 212Z" fill="#2268a0"/>
-      <use href="#wf-arrow" x="827" y="222"/>
-      <text x="746" y="263" class="wf-small" fill="#983431">Mixing valve</text>
+      <path d="M665 203H820" class="wf-pipe" stroke="currentColor"/>
+      <use href="#wf-arrow" x="827" y="203"/>
+      <text x="798" y="293" class="wf-small" fill="#983431">Check expansion, overheat protection, pressure relief and safe discharge.</text>
     </g>
 
     <!-- An open air gap separates the potable spout from the receiving vessel. -->
@@ -126,6 +126,7 @@
       <use href="#wf-arrow" transform="translate(106 454) rotate(90)"/>
       <use href="#wf-arrow" transform="translate(119 602) rotate(90)"/>
       <use href="#wf-arrow" x="487" y="476"/><use href="#wf-arrow" x="498" y="409"/>
+      <use href="#wf-valve" x="519" y="476"/>
       <use href="#wf-arrow" x="861" y="448"/><use href="#wf-valve" x="836" y="448"/>
       <rect x="551" y="386" width="109" height="112" rx="9" stroke="currentColor" stroke-width="1.6" fill="white"/>
       <text x="605" y="417" class="wf-small" fill="#006657">Automatic</text>
@@ -160,7 +161,7 @@
     </g>
     <text x="190" y="735">WC only</text>
     <text x="190" y="785">Kitchen sink and dishwasher</text>
-    <text x="190" y="807">Basin and shower</text>
+    <text x="190" y="807">Basin, shower and washing machine</text>
     <path d="M349 729H666" class="wf-pipe" stroke="#a45820" stroke-dasharray="9 7"/>
     <path d="M349 779H375L386 790H666M349 801H375L386 790" class="wf-pipe" stroke="#8c5296" stroke-dasharray="9 7"/>
     <circle cx="386" cy="790" r="5.7" fill="#8c5296"/>

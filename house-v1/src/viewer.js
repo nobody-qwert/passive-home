@@ -370,7 +370,8 @@ function roomLighting(T,house,ceiling,invalidate){
     texture.image.addEventListener('load',()=>{texture.needsUpdate=true;invalidate()},{once:true});
   }
   function collect(mesh){
-    if(!mesh.isMesh||mesh.material.transparent||mesh.material.isMeshBasicMaterial||mesh.material.isShaderMaterial)return;
+    if(!mesh.isMesh||mesh.material.transparent||mesh.material.isMeshBasicMaterial||
+        mesh.material.isShaderMaterial||mesh.material.userData.appliance)return;
     const geometry=mesh.geometry.index?mesh.geometry.toNonIndexed():mesh.geometry;
     const world=geometry.getAttribute('position').clone().applyMatrix4(mesh.matrixWorld);
     if(baking)triangles.push(world.array);

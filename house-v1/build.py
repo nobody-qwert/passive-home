@@ -41,6 +41,7 @@ def service_drawing(kind):
     # background of each service plan so all SVGs can share one document.
     floor = read('assets/plan.svg').split('<g id="labels"')[0]
     floor = re.sub(r'<text\b[^>]*>.*?</text>', '', floor, flags=re.S)
+    floor = re.sub(r'^[ \t]+$', '', floor, flags=re.M)
     floor = floor.replace('data-room=', 'data-base-room=')
     floor = floor.replace('fp-', 'base-')
     floor = re.sub(r'id="(?!base-)([^"]+)"', r'id="base-\1"', floor)
@@ -110,7 +111,7 @@ assets = {
                         for i,(name,label,caption) in enumerate(sketches)),
     'preview-images': previews(),
     **{f'view-{v}':data(f'assets/{v}.webp','image/webp') for v in ['meadow','turf','bounce']},
-    **{key:read('assets/'+key+'.svg') for key in ['plan','threshold','section','site','services','supply','cable-section','shutter','kitchen','loads']},
+    **{key:read('assets/'+key+'.svg') for key in ['plan','threshold','section','roof','site','services','supply','cable-section','shutter','kitchen','loads']},
     **{f'font-{s}':data(f'assets/vendor/inter-{s}-wght-normal.woff2','font/woff2') for s in ['latin','latin-ext']},
     **chapters
 }

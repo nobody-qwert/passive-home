@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" role="img" aria-labelledby="th-title th-desc">
   <title id="th-title">Door threshold, from the original sketch to a drained and insulated section</title>
-  <desc id="th-desc">Historical dimensions on the left are for reference only. The proposal on the right shows independent external paving, a sill tray draining outward, an engineered insulating support continuous with the plinth insulation, and an interior frame seal joined to the concrete slab.</desc>
+  <desc id="th-desc">Historical dimensions on the left are for reference only. The proposal on the right shows a raised landing with independent paving above the surrounding grade, a sill tray draining outward, an engineered insulating support continuous with the plinth insulation, and an interior frame seal joined to the concrete slab.</desc>
   <defs>
     <pattern id="th-archive" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="8" height="8" fill="#eeeee9"/>
@@ -128,6 +128,8 @@
     <text x="324" y="212">Drained sill tray</text>
     <path class="th-lead" d="M465 207H477L495 237"/>
     <text x="324" y="266">Fall away</text>
+    <text x="324" y="375" class="th-dim">Raised landing</text>
+    <text x="324" y="400" font-size="15">Grade below · see wall</text>
     <path class="th-lead" d="M412 261H448L458 287"/>
     <text x="977" y="118" text-anchor="end">Thermally broken sill</text>
     <path class="th-lead" d="M787 113H716L592 201"/>

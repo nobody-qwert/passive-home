@@ -8,20 +8,21 @@ Design a single-storey, two-bedroom home in Mureș County, Romania. Admit low wi
 
 ### Owner requirements
 
+- Raise the top of the structural foundation plinth **300 mm above adjacent finished ground**. Keep the footing depth and frost protection separate from this dimension.
 - Face the main rooms south under one simple pitched roof. Limit north glazing and keep two independent garden doors, one from the kitchen and one into the utility room.
 - Use at least double glazing. Compare triple glazing against the double-glazed option for winter comfort and useful solar gain.
 - Give the separate WC a small opening window on the east wall for occasional fresh air and privacy. Retain the normal mechanical extract.
 - Fit insulated exterior shutters to every north, east and west window to reduce winter heat loss. Keep the three south windows and all doors free of shutters.
 - Place a wood-fired masonry heater near the centre. Give the living room a sealed fire view with keyed access only for cleaning the cold glass. Put loading, ash removal, controls and sweep doors in the utility room. Exclude gas from this phase.
 - Share some stored heat with both bedrooms by natural convection through separate high and low room-air paths. Allow no transfer fan or connection to the appliance, flue, heater room or ventilation ducts.
-- Provide a compact electric hot water cylinder of **100 L maximum** for the kitchen, basin and shower. Use surplus rooftop solar electricity when available. Reserve an indirect coil for a compatible, approved wood heater.
+- Wall-mount the electric hot water cylinder (**100 L maximum**) in the east wet bay of the heater room, above the well equipment. Supply the kitchen sink, basin and shower. Use surplus rooftop solar electricity when available. Reserve an indirect coil for a compatible, approved wood heater.
 - Keep the 4.88 m² northwest room as **Cămară cu congelator**. Reach the pantry and freezer directly from the kitchen.
-- Fit the kitchen with an induction hob, a built-in electric oven below it and a dishwasher beside the sink. Leave the washing machine location open for review.
+- Fit the kitchen with an induction hob, a built-in electric oven below it and a dishwasher beside the sink. Place the washing machine in the bathroom facing the basin.
 - Group the solar inverter and indoor pumps in the central heater room. Keep electrical equipment dry, cool and protected from ash. Leave the path from the garden door to the loading hatch clear.
 - Include stationary battery storage. The preference is to keep it with the utility equipment if permitted. Confirm a separate compliant location if required before freezing the layout.
 - Provide manual backup with a 6 kW petrol generator outdoors. Allow charging a healthy battery and independent supply to essential circuits if the inverter or battery fails.
-- Fit a well, below-ground roof-water storage and separate WC and greywater routes on the 1,000 m² plot. Route the kitchen sink and dishwasher to the same greywater collector as the shower and basin. Study a lined pond for treated greywater beside the separate WC tank. Keep roof runoff on the rainwater system.
-- Provide tested potable well water for the kitchen, bathroom basin, shower and hot water cylinder. Allow the WC to use collected rain first, with automatic well backup through a physical air gap.
+- Fit a well, below-ground roof-water storage and separate WC and greywater routes on the 1,000 m² plot. Route the kitchen sink and dishwasher to the same greywater collector as the shower, basin and bathroom washing machine. Study a lined pond for treated greywater beside the separate WC tank. Keep roof runoff on the rainwater system.
+- Provide tested potable well water for the kitchen, bathroom basin, shower, washing machine and hot water cylinder. Allow the WC to use collected rain first, with automatic well backup through a physical air gap.
 - Plan two drainable garden taps from the rainwater tank, with a separate pump and priority for the WC. Show indoor and outdoor connections and isolation points.
 - Compare a thin, rigid, moisture-resistant board under the floor with perimeter insulation alone. Keep the wall and stove loads off the ordinary floor board. Compare the reduction in floor heat transfer against a 20–50% threshold and check annual heating and summer comfort separately.
 - Locate sockets, lighting controls, fixtures and replaceable cable routes before setting out walls. Keep all service access points reachable.
@@ -29,7 +30,7 @@ Design a single-storey, two-bedroom home in Mureș County, Romania. Admit low wi
 
 ### Material budget
 
-**Draft changes** · The drawings include the dishwasher, smaller cylinder and pond study. The estimate, tour and static 3D images still show the previous design. Use the measured plans for this review.
+**Draft changes** · See the [structure and services review](#review) and [roof drawings](#roof). The live design includes the raised plinth, roof changes, revised service routes, kitchen dishwasher, bathroom washing machine, wall-mounted cylinder and pond study. The estimate, tour and static 3D images still show the previous design. Use the measured plans for this review.
 
 Use the [bill of materials](#bom) for takeoffs and supplier links. Price the 300 mm BCA and 200 mm exterior wool option with 50 mm rigid board below the floor. Keep the 150 mm perimeter insulation in both floor options. Compare the cost of the board separately. Confirm construction quantities from the approved drawings.
 
@@ -72,14 +73,14 @@ The scale of the room dimensions suggests **14.20 × 7.30 m** outside, a 103.66 
 | Wardrobe | 2.20 m² | Return beside Bedroom 2, 2.713 m along the long side |
 | Cămară cu congelator | 4.88 m² | Northwest pantry, 1.839 × 2.651 m. Shelves, chest freezer and direct kitchen access. |
 | Kitchen | ≈ 9.98 m² | Rear dining space and garden exit. North wall reduced from 4.116 to 3.516 m. |
-| Heater / utility room | ≈ 3.76 m² | 2.535 × 1.485 m. Inverter west, wood loading in the centre and pumps east. |
-| Mass heater | 1.77 m² | Reserved footprint, approximately 1.762 × 1.004 m |
-| Bathroom | ≈ 5.63 m² | Northeast. North wall reduced from 3.515 to 2.915 m. |
+| Heater / utility room | ≈ 3.76 m² | 2.535 × 1.485 m. Inverter west, wood loading in the centre, pumps and wall-mounted cylinder east. |
+| Heater core | 1.77 m² | Inner zone, approximately 1.762 × 1.004 m. The outer casing extends into the surrounding wall zone. |
+| Bathroom | ≈ 5.63 m² | Northeast. North wall reduced from 3.515 to 2.915 m. Laundry in the southeast recess. |
 | WC | 2.69 m² | Separate compartment, 1.835 × 1.465 m, high opening window on the east wall |
 
 The original kitchen, heater room and bathroom are labelled **10.87, 1.98 and 6.52 m²**. The concept moves the two partitions beside the heater room by 0.60 m each, taking approximately 0.89 m² from each adjacent room over a 1.485 m length. These are area allowances. Corner returns, actual fire protection, finishes and any increased wall thickness will affect measured areas.
 
-The original labels total **77.82 m²** including the heater zone. The trial schedule retains that total. Excluding that zone leaves 76.05 m². Calculate Romanian usable area and PHPP treated floor area separately.
+The original labels total **77.82 m²** including the heater zone. The trial schedule retains that total as a label sum. The scaled room polygons sum to about 77.70 m². The wardrobe and Bedroom 2 are the main discrepancies. The drawn return covers roughly 1.85 m² versus its 2.20 m² label, and the bedroom polygon covers roughly 14.99 m² versus 14.81 m². Redraw this boundary before ordering cabinetry. Excluding that zone leaves 76.05 m². Calculate Romanian usable area and PHPP treated floor area separately.
 
 ### Layout to resolve
 
@@ -100,6 +101,12 @@ The proposed **2.32 × 0.65 m** worktop sits against the north wall, with its to
 | 4.18–4.80 m | 620 mm | 600 mm dishwasher under the counter |
 
 Confirm the finished cabinet sizes, panels and cut-outs with the chosen appliances. Check [hob and oven ventilation](https://media3.bosch-home.com/Documents/specsheet/en-GB/PUG61RAA5B.pdf#page=3), extractor clearance, dishwasher height under the worktop, full depth including hoses and space to lower the door and extend the baskets. The north sill is 265 mm above the worktop. Check the tap against the opening sash and shutter control. Test both appliance doors and the pull-out path with the dining furniture in place. Keep the pantry and garden exits clear.
+
+### Bathroom laundry
+
+Use the **80 × 80 cm recess** on the south side of the bathroom. The [floor plan](#plan) shows a **60 × 55 cm** front-loader facing north towards the basin. This leaves 10 cm each side and about 11.5 cm behind the casing. Keep the shutoff and trap accessible on the east side. Verify the actual machine depth with hoses, the door swing and a level, vibration-resistant base.
+
+The casing is **92.5 cm** from the vanity. The door projects into this gap. Check loading space, the route to the WC and appliance removal through the bathroom doorway. See the [pipe crossing](#plumbing) and [electrical positions](#electrics).
 
 ### Proposed openings
 
@@ -152,6 +159,10 @@ Draw two continuous lines on every section, one for insulation and one for the [
 
 ### Slab and plinth
 
+**Set the top of the structural plinth 300 mm above adjacent finished ground.** The [load drawing](#loads) assumes this top and the finished floor share ±0.000 m. Mark the adjacent ground at −0.300 m and recess the floor slab for the selected screed, tile, membrane and service allowances. Check corner levels around the whole perimeter on the grading plan. The 330 mm mark in the original floor sketch is a separate build-up to verify.
+
+Continue splash-resistant perimeter insulation over the raised base. Join the wall damp-proof course to the ground membrane, seal the slab edge to the wall plaster and grade the ground away. Keep soil and paving below vulnerable finishes. The 300 mm upstand represents 12.90 m² of gross perimeter face before door deductions. Include this exposed strip in the thermal bridge and materials review.
+
 Confirm ground bearing, groundwater, drainage, frost and radon measures. Coordinate an engineered base, capillary break, ground membrane and sealed service sleeves. Use **50 mm of rigid, floor-rated extruded polystyrene (XPS)** as the thin-board option under the ground-bearing floor only. This keeps the concrete inside the thermal envelope. Specify a board approved for this use and verify its long-term deformation and water absorption. Exclude soft batts under the floor. Keep the perimeter insulation and a separate continuous, sealed ground-moisture membrane in both options. XPS resists water absorption but joints and penetrations can admit water. Have the designer specify waterproofing appropriate to any groundwater pressure.
 
 **Perimeter-only alternative.** Set the floor slider to 0 mm to omit the boards while keeping the perimeter insulated. Compare winter floor temperatures, surface moisture risk, seasonal heating, summer comfort and installed cost before proceeding. Check the applicable energy requirements for either option. The extra thicknesses in the calculator are sensitivity tests.
@@ -172,7 +183,7 @@ Separate supports interrupt the thermal layer. Model the perimeter, structural w
 
 #### How much does full-area insulation change?
 
-Using [ISO 13370, section 7.1 and Annex D](https://www.iso.org/standard/65716.html), the following steady-state comparison keeps the same 150 mm of vertical perimeter insulation extending 0.80 m below grade. The depth here refers only to the insulation. W/K measures heat flow per degree of temperature difference. Lower values mean lower steady heat transfer.
+Using [ISO 13370, section 7.1 and Annex D](https://www.iso.org/standard/65716.html), the following steady-state comparison keeps the same 150 mm of vertical perimeter insulation extending 0.80 m below grade. The depth here refers only to insulation below ground. The comparison excludes the extra exposed plinth and its junction losses. W/K measures heat flow per degree of temperature difference. Lower values mean lower steady heat transfer.
 
 | Insulation under the floor | Estimated ground heat transfer | Reduction from perimeter alone |
 | --- | --- | --- |
@@ -211,13 +222,15 @@ Have the architect confirm escape openings before ordering. Where escape depends
 
 ### Door thresholds
 
+Show independent raised landings at the south entry and the two garden doors. The 3D study shows an intermediate step to each path. Check an accessible approach, landings, edge protection, drainage and the full outward utility-door swing before setting the paving heights. The surrounding ground stays 300 mm below the plinth. Keep the removable rear landing clear of the kitchen drain inspection point.
+
 Separate exterior paving from the internal slab. Use a structural thermal break below each sill and join it to the plinth insulation. Check bearing and creep with the door supplier before using any foam product as support.
 
 Turn the drained sill tray up at both jambs. Join the interior frame seal to the slab air barrier and jamb tapes. Grade paving away and coordinate accessible levels with drainage and snow exposure. Water-test each sill and check gasket compression before finishes.
 
 ### Ceiling and roof
 
-Model a 30° timber gable with an east–west ridge over a ventilated cold attic. Confirm truss design for snow, wind, seismic forces, eaves and solar loads. Coordinate the proposed standing-seam metal covering, underlay, flashings, drainage and PV attachments before closing the roof.
+Use the [roof section, plan and assembly sequence](#roof) for coordination. Model a 30° timber gable with an east–west ridge over a ventilated cold attic. Confirm truss design for snow, wind, seismic forces, eaves and solar loads. Coordinate the proposed standing-seam metal covering, underlay, flashings, drainage and PV attachments before closing the roof.
 
 Join the ceiling air and vapour control layer to the wall plaster. Place services below it. Allow 400 mm of cross-laid mineral wool over the ceiling, with full depth at raised truss heels and overlap onto the wall insulation. Fit [wind baffles at ventilated eaves](https://basc.pnnl.gov/resource-guides/air-sealing-and-insulating-ceilings-vented-attics) and an insulated gasketed hatch. Use only approved fire-rated chimney penetration details with specified clearances.
 
@@ -227,27 +240,54 @@ Group pipes, cables and ducts inside the air barrier. Fit compatible sleeves and
 
 Propose [balanced heat-recovery ventilation](https://passipedia.org/planning/building_services/ventilation/basics/types_of_ventilation). Supply bedrooms and living room, transfer through the hall and extract from kitchen, bathroom and WC. Have specialists coordinate combustion air, inverter cooling, pump condensation control and any dedicated battery ventilation. Keep ash and battery fumes out of the occupied rooms. Check pantry air temperature against the freezer rating. Allow accessible filters, condensate drainage, frost protection, insulated outdoor ducts and summer bypass. Verify airflow with doors closed and test kitchen extraction with the heater.
 
+## Roof structure
+
+### Set out the gable
+
+Use a **30° timber truss roof** with a ventilated cold attic. The trusses run north–south. Each heel bears on a wall plate anchored to the ring beam over a long exterior wall. Each truss uses two sloping top chords, an underside tie and diagonal webs. Longitudinal restraints link the trusses, and diagonal bracing stabilises the roof along the ridge direction. Trace the load from the roof and panels through the trusses, walls and strip supports to bearing soil. Keep the heater, chimney, ceiling service linings and interior partitions independent of the roof reactions unless the structural design assigns them a load.
+
+| Dimension | Working geometry |
+| --- | --- |
+| Footprint | 14.20 × 7.30 m outside finished walls. Verify actual bearing centres on the structural plan. |
+| Roof edges | 830 mm beyond each long wall, 465 mm beyond each gable. Nominal plan 15.13 × 8.96 m. |
+| Ridge | Centred east–west. Over the 4.48 m horizontal half-run, the pitch gives 2.59 m rise and 5.17 m slope length before finish allowances. |
+| South shade | Keep the soffit at +2.60 m, 950 mm out from the recessed glass. The roof underside starts 160 mm above the soffit at the eave in this trial. |
+| Solar field | Leave about 1.23 m up the slope to the ridge and 0.39 m down to the eave in the drawing. Verify the small lower margin for snow retention, clamps, drainage and safe access. |
+
+**Check the heel in section.** With the roof starting at the shade line, 830 mm of projection at 30° gives just 479 mm of rise at the wall. The model reserves 478 mm for the ceiling and insulation. Lifting the roof by 160 mm leaves about **161 mm vertically** above the assembly there. The truss designer must fit the timber, baffle, tolerances and required free air path within the actual detail, increasing the lift if needed. Keep the [south shade](#solar) and 400 mm wool depth fixed during this check. Recheck the finished ridge height against the planning limit.
+
+### Build sequence and inspections
+
+1. **Before ordering**, measure diagonals, bearing lines and levels. Obtain the structural drawings for roof loads, timber grades, truss spacing, hold-downs, gable restraint and bracing. Include snow, wind uplift, seismic actions, roof access and PV reactions. Have the Romanian designer confirm the applicable [NP 005-2022 timber provisions](https://lexapp.ro/legislatie/reglementare-tehnica-normativ-proiectarea-verificarea-constructiilor-lemn-2023/) and load cases. The web pattern and dashed braces in the drawing are illustrative.
+2. **Reserve openings** for the independently supported chimney, three sanitary vents and a gasketed attic hatch. The trial chimney centre is 7.29 m east and 2.93 m south of the northwest wall corner. Allow for the entire listed penetration assembly around the 470 × 480 mm model stack. The purple rings show provisional kitchen, bathroom and WC vent zones. The model places their centres 3.224, 10.064 and 12.800 m east of the west wall and 0.64 m inside the north face to centre the flashings between the illustrated seams. These are roof positions only. Allow for offsets from the drain branches. Route the kitchen vent clear of the window and hood in a removable lining. Check the final seam and truss layouts. Confirm offsets, caps and separation from windows, air intakes, the chimney and ridge outlet. Check the minimum 0.50 m vent extension above the roof and any further clearance under [I9-2022, sections 13.26–32](https://legislatie.juridice.ro/act/abe6f157e9eb). Agree on a protected access path and cable entry. Never cut truss chords or webs on site to make an opening.
+3. **Before lifting**, inspect the ring beams, embedded fixings, bearing pads and wall plates. Have the installer follow a site-specific lifting and temporary stability plan with fall protection. Establish a braced first group, then check line, plumb and restraint as each truss is added. Follow the [truss erection guidance](https://www.tra.org.uk/wp-content/uploads/dlm_uploads/di_0002_2019_11_intro-storage-installation-tr-on-site.pdf#page=2) and the supplier’s approved sequence.
+4. **Before covering**, inspect every bearing and anchor. Complete the permanent longitudinal, diagonal, web and gable restraints on the engineer’s plan. Obtain sign-off for removal of temporary bracing. Keep construction loads within the agreed limits.
+5. **Make the roof weathertight.** Fit the designed deck, draining underlay, ventilation space and standing-seam system in the manufacturer’s layer order. Drain laps into the gutters. Fit the ridge, verge, chimney and vent flashings. Check fire separation independently of weather seals. Use PV attachments approved for the exact sheet, seam and support system. Test water flow to all four [downpipes](#garden-pipes) before closing the soffits.
+6. **Close the ceiling** after inspecting the fire stops and the airtight connections to wall plaster, hatch and service collars. Keep the warm service void below the air layer. Fit eave wind dams and [baffles](https://basc.pnnl.gov/resource-guides/air-sealing-and-insulating-ceilings-vented-attics), then stagger the wool layers up to the wall insulation. Check screened inlets and the protected ridge outlet remain clear. Photograph each bay and air-test before fitting linings.
+
 ## Heating and hot water
 
 ### Heating layout
 
-Use the central **heater room** for all indoor pump equipment and the PV inverter. Keep the two 0.60 m deep side bays accessible from the garden door. The trial width includes the bays. The central 1.335 × 1.485 m loading space is the original allowance, subject to the actual stove and door clearances.
+Use the central **heater room** for the wall-mounted domestic hot water (DHW) cylinder, all indoor pump equipment and the PV inverter. Keep the two 0.60 m deep side bays accessible from the garden door. The trial width includes the bays. The central 1.335 × 1.485 m loading space is the original allowance, subject to the actual stove and door clearances.
 
 | Zone | Intended equipment | Access and separation |
 | --- | --- | --- |
 | West | PV inverter, isolation and monitoring | Protect from flue heat, radiant heat, dust and leaks. Provide a separate dry, ventilated enclosure if accepted by the manufacturer and designer. |
 | Centre | Outdoor entry, loading hatch and ash removal | Maintain the full working aisle. No stored firewood, pipework across the floor or open cabinets obstructing the exit. |
-| East | Well pressure equipment, dedicated WC rainwater station and heating circulator | Removable service fronts, independent isolators, leak detection, controlled drainage, vibration isolation and room for filter and pump removal. Keep heating and potable circuits separate. |
+| East | Wall-mounted cylinder above the well pump unit, pressure vessel, WC rainwater station and heating circulator | Removable service fronts, independent isolators, leak detection, controlled drainage, vibration isolation and room for filter and pump removal. Keep heating and potable circuits separate. |
 
 **Check equipment fit before fixing walls.** The 3D blocks indicate positions only. Draw actual unit sizes, flue, ash hatch, heat shields, access panels, valves and replacement paths at scale. Check the room with the stove hot, the inverter at peak output and all pumps working. Increase the room or add a separately approved compartment if service or fire clearances fail. Do not move equipment into the pantry.
 
-The bathroom plan reserves an **80 × 80 cm cupboard** for domestic hot water (DHW). The 3D cylinder is a placeholder about 50 cm across and 95 cm tall. Confirm the selected unit, fittings, drainage, wet-room electrical zones and access for removal.
+**Wet-side wall mounting.** The 3D study allows a vertical cylinder about 50 cm across and 95 cm high in the 60 cm deep bay. Its base is approximately 1.41 m above the finished floor, with roughly 53 cm between the cabinet and cylinder before pipework. Check access for valves, element withdrawal and lifting the cylinder off its brackets. Keep the pump removable from the aisle and protect its controls from leaks and relief discharge.
 
-**Laundry location still open.** The 60 cm deep east bay already serves the pumps and filters. A washing machine there would need room behind it for hoses and space in front for the door, without blocking pump removal or wood loading. First check a shallow 60 cm front-loader in the bathroom cupboard with a compact cylinder supported independently above it. Verify wall loads, leak protection, shower zones, valve access and the removal path for both units. The drawings reserve no washer position, pipework or outlet yet.
+Have the structural designer check the east partition, supports and anchors for the full tank and bracket loads. At 100 L, the water alone weighs about 100 kg. Allow for the empty unit, fittings and loads on the wall as well. If the partition cannot carry them, provide an engineered support within the wet bay. Confirm the selected model’s mounting and service clearances before fixing the wall.
 
 Compare the heater’s minimum firing cycle and heat release over time with each room’s losses. The living room has direct radiant exposure. Check closed bedrooms separately and provide controlled supplementary heat if required. Confirm a frost strategy for absences.
 
 ### Masonry heater and fire view
+
+The floor plan measures the **1.77 m² core**. The casing and end faces occupy approximately **1.78 × 1.30 m** in the model. Confirm the full footprint, weight, chimney reactions and clearance to adjoining walls before designing the support.
 
 The [heater sections](#heater) show a batch-fired counterflow heater. The core retains heat in refractory masonry. Hot gases rise from the firebox, descend through two side channels, enter a low collector and leave through the dedicated chimney. See the [Masonry Heater Association reference manual](https://www.mha-net.org/docs/admin/%20ReferenceManual.pdf#page=9). The diagram indicates function only. A heater specialist must size the core, expansion joints, flue, structural support, clearances and any approved start-up bypass.
 
@@ -298,7 +338,7 @@ Confirm actual module dimensions, edge distances, maintenance access, fire separ
 
 Compare useful seasonal energy in kWh. Window gains depend on incident sunlight, clear glass, shading and g-value, offset by heat losses and excess heat when rooms are already warm. Estimate PV production with the [European Commission’s PVGIS tool](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en) and compare hourly surplus with cylinder demand. Avoid counting the same electricity for both appliances and water heating.
 
-Reserve two clear roof access strips and keep the module field clear of the ridge. The current model leaves about 1.23 m up the slope to the ridge and over 4 m each side of the array. Check the effective clear widths, eave edge, snow retention, gutter and flue with the Romanian designer under [P 118/1-2025, Art. 2.4.18.4](https://legislatie.juridice.ro/act/407af2d188d3).
+Reserve two clear roof access strips and keep the module field clear of the ridge. The [roof plan](#roof) leaves about 1.23 m up the slope to the ridge, 0.39 m down to the eave and over 4 m each side of the array. Check the effective clear widths, eave edge, snow retention, gutter and flue with the Romanian designer under [P 118/1-2025, Art. 2.4.18.4](https://legislatie.juridice.ro/act/407af2d188d3).
 
 ### Inverter and battery
 
@@ -308,7 +348,7 @@ The inverter reservation is on the west side **inside the central heater room**,
 
 Size the inverter in kW and usable storage in kWh from measured or estimated hourly demand. Consider the freezer, heating controls, circulator, well and WC pumps for backup. Check simultaneous starting currents, outage duration and inverter surge capability. Set a reserve for critical loads before diverting excess PV to water heating. Test grid failure and restoration. Keep independent solid-fuel overheat protection even with battery backup.
 
-Check peak demand with the hob, oven, dishwasher and immersion heater running together. Include the washing machine when its location and rating are known. Schedule laundry during solar surplus when practical. Confirm which appliances the inverter can support during a power cut.
+Check peak demand with the hob, oven, dishwasher, bathroom washing machine and immersion heater running together. Schedule laundry during solar surplus when practical. Confirm which appliances the inverter can support during a power cut.
 
 ### Generator backup
 
@@ -354,7 +394,7 @@ Check the actual generator and exhaust against gutters, all air openings and nei
 
 ### Rainwater for the toilet
 
-Use the **well for the kitchen sink, dishwasher, bathroom basin, shower and domestic hot water**. Test the supply and provide any treatment required for drinking-water quality before using these outlets. Keep handwashing and any bidet spray on potable water. Use filtered rainwater for the WC flush cistern and a separate garden branch. See the [house plan](#plumbing), [garden plan](#garden-pipes) and [water connections](#connections). Flushing with rain reduces well use but leaves the volume of WC wastewater essentially unchanged.
+Use the **well for the kitchen sink, dishwasher, bathroom basin, shower, washing machine and domestic hot water**. Test the supply and provide any treatment required for drinking-water quality before using these outlets. Keep handwashing and any bidet spray on potable water. Use filtered rainwater for the WC flush cistern and a separate garden branch. See the [house plan](#plumbing), [garden plan](#garden-pipes) and [water connections](#connections). Flushing with rain reduces well use but leaves the volume of WC wastewater essentially unchanged.
 
 Obtain sanitary approval from DSP Mureș before using non-potable water for flushing or irrigation. [I9-2022, sections 6.1–6.3 and 10.11](https://legislatie.juridice.ro/act/abe6f157e9eb) calls for warning signs and prohibits connections between drinking-water and non-potable pipe networks. Mark the separate pipes, valves and outlets **APĂ NEPOTABILĂ**. Confirm the current Romanian editions of SR EN 16941-1 and SR EN 1717 with the plumbing designer.
 
@@ -375,7 +415,7 @@ Use the frost-protected **east side of the heater room** for the WC pump station
 
 For the well, assess seasonal drawdown and total pumping head. If the water level requires a submersible pump, keep that pump retrievable at the wellhead and retain the controls and pressure equipment indoors. Avoid adding a second well booster unless pressure calculations justify it.
 
-For the rainwater station, the cistern is roughly 11.46 m from the wall sleeve in a straight line. The routed pipe will be longer. Check the suction route, lift at minimum water level and pipe losses against the pump curve. If suction is unsuitable, assess a retrievable submersible system with equivalent air-gap protection.
+For the rainwater station, the cistern is roughly 11.46 m from the wall sleeve in a straight line. The [routed length](#review) is about 14.20 m before elevation changes. Check the suction route, lift at minimum water level and pipe losses against the pump curve. If suction is unsuitable, assess a retrievable submersible system with equivalent air-gap protection.
 
 ### Garden irrigation
 
@@ -387,7 +427,7 @@ For illustration, four people using five flushes each at an average of 4 L requi
 
 ### Roof collection
 
-Collect both slopes in continuous gutters with two downpipes per eave. Route the east outlets westward in separate exterior collectors alongside each eave line. Use accessible connecting chambers at turns and maintain separation from both wastewater routes. Fit accessible leaf screens, cleaning points and a filter before the cistern. Assess first-flush diversion for dust, bird droppings and chimney fallout. Confirm roof material compatibility and any treatment needed for indoor flushing. Keep roof drains outside the footprint and clear of door landings.
+Collect both slopes in continuous gutters with two downpipes per eave. Run the buried collectors west beyond the rear landing and front deck. The [garden plan](#garden-pipes) places their axes at roughly 18.97 m and 3.09 m north of the plot origin. Cross paths only under removable paving. Check the [longest route](#review) against the surveyed inlet level. Use accessible connecting chambers at turns and maintain separation from both wastewater routes. Fit accessible leaf screens, cleaning points and a filter before the cistern. Assess first-flush diversion for dust, bird droppings and chimney fallout. Confirm roof material compatibility and any treatment needed for indoor flushing. Keep roof drains outside the footprint and clear of door landings.
 
 The roof projects **15.13 × 8.96 m** horizontally, about 135.56 m² including eaves. A 20 mm storm at an assumed 80% collection rate yields **2.17 m³** before any additional diversion. Size gutters, outlets and overflow separately for the local peak rainfall intensity, snowmelt, a blocked outlet and a full tank.
 
@@ -395,7 +435,7 @@ The roof projects **15.13 × 8.96 m** horizontally, about 135.56 m² including e
 
 Reserve a west-side site for a watertight underground rain tank. Size usable storage from local rainfall, dry periods, toilet demand and garden use. Check tank burial limits, soil loading, groundwater uplift and safe excavation clear of foundations. Provide a secure inspection cover, screened vent, sediment access and a surface-retrievable intake and level sensor.
 
-Route screened overflow by gravity to an approved stormwater outlet or retention feature, away from the well, foundations and neighbours. Confirm levels, soil suitability and any discharge consent. Provide a safe surface route if the outlet freezes or backs up.
+The tentative overflow garden at 2.22 m east, 20.36 m north is only 17.14 m from the well. Verify its classification, infiltration safety and groundwater protection first. Route screened overflow by gravity to an approved stormwater outlet or retention feature, away from the well, foundations and neighbours. Confirm levels, soil suitability and any discharge consent. Provide a safe surface route if the outlet freezes or backs up.
 
 ### Well and water quality
 
@@ -411,18 +451,18 @@ Give the kitchen, bathroom and WC separate vented stacks, short perimeter exits 
 
 | Stream | Proposed inputs | Destination |
 | --- | --- | --- |
-| Mixed greywater | Kitchen sink and dishwasher, shower and bathroom basin | Outdoor chamber, then sewer or permitted sealed collection. The pond study would require approved treatment first. |
+| Mixed greywater | Kitchen sink and dishwasher, bathroom basin, shower and washing machine | Outdoor chamber, then sewer or permitted sealed collection. The pond study would require approved treatment first. |
 | WC waste | Toilet only | Independent drain to approved sewer connection or dedicated sealed pump-out tank |
 
-Treat both streams as domestic wastewater. Even with simple soaps, [kitchen water can carry food solids, grease and harmful microbes](https://www.health.nsw.gov.au/environment/domesticwastewater/Documents/greywater-reuse-policy.pdf#page=7). Confirm that any treatment unit accepts dishwasher effluent and the cleaning products in use. Keep wastewater separate from flushing, irrigation and roof runoff.
+Treat both streams as domestic wastewater. Even with simple soaps, [kitchen water can carry food solids, grease and harmful microbes](https://www.health.nsw.gov.au/environment/domesticwastewater/Documents/greywater-reuse-policy.pdf#page=7). Confirm that any treatment unit accepts dishwasher and laundry effluent, including lint and the cleaning products in use. Keep wastewater separate from flushing, irrigation and roof runoff.
 
 Fit a removable sink strainer and collect cooking oil and scraps separately. Have the plumbing designer and local operator confirm acceptance of the combined flow and any required pretreatment under [I9-2022, sections 15.68–70](https://legislatie.juridice.ro/act/abe6f157e9eb). If required, provide an accessible grease separator and confirm the dishwasher connection with the supplier. Allow space to remove the lid, empty it and clean the trap.
 
-The kitchen runs about 8.88 m to the junction. The WC runs about 15.82 m to its separate tank. Final greywater lengths depend on the approved treatment site and disposal route. Recheck the takeoff after siting. [I9-2022, sections 13.25–26 and 14.68](https://legislatie.juridice.ro/act/abe6f157e9eb) give a 70 mm minimum for this kitchen stack, primary vents above the roof and a 160 mm minimum for this external domestic sewer network. Verify diameters, falls, self-cleansing flow and chamber levels hydraulically before ordering.
+From the north wall sleeve under the sink, the kitchen drain runs about 9.80 m to the junction. The WC runs about 15.82 m to its separate tank. Final greywater lengths depend on the approved treatment site and disposal route. Recheck the takeoff after siting. [I9-2022, sections 13.25–26 and 14.68](https://legislatie.juridice.ro/act/abe6f157e9eb) give a 70 mm minimum for this kitchen stack, primary vents above the roof and a 160 mm minimum for this external domestic sewer network. Verify diameters, falls, self-cleansing flow and chamber levels hydraulically before ordering.
 
 Confirm service availability and connection levels with the local operator. [Law 241/2006, Article 31](https://legislatie.juridice.ro/act/8a6dc1eb1774) requires connection to public sewerage where served, including homes with private wells. Preserve separate branches up to the approved connection. Individual systems require an eligible location and building approval. Where temporarily permitted pending a new sewer, connect within one year of its commissioning under [HG 714/2022, Articles 1–5](https://legislatie.juridice.ro/act/d1ce3f9e290b).
 
-If permitted, reserve separate watertight pump-out tanks on the east side. Size each from occupancy, the daily flow of its own fixtures and the collection interval. Include the sink and dishwasher loads and allow for future laundry once agreed. Provide high-level alarms, secure covers and tanker access from the road. Arrange licensed removal to treatment, retain records and [register the new system with the municipality within 120 days of connection](https://rowater.ro/wp-content/uploads/2023/09/Clarificari-SIA-din-HG-714-din-2022.pdf#page=20).
+If permitted, reserve separate watertight pump-out tanks on the east side. Size each from occupancy, the daily flow of its own fixtures and the collection interval. Include the washing machine and dishwasher in greywater flow estimates. Provide high-level alarms, secure covers and tanker access from the road. Arrange licensed removal to treatment, retain records and [register the new system with the municipality within 120 days of connection](https://rowater.ro/wp-content/uploads/2023/09/Clarificari-SIA-din-HG-714-din-2022.pdf#page=20).
 
 Keep pump-out septic tanks at least **10 m from the nearest dwelling and water source**, including across boundaries, under [Order 119/2014, Article 34](https://legislatie.juridice.ro/act/377cdc816dd8). Also check the longer groundwater protection distances described in the site layout. Confirm tank classification and distances with DSP. If a sealed tank replaces the pond, the original tank centre (20.50 east, 25.20 north) is 11.44 m from the northeast house corner. Check the actual tank edge and move it if necessary.
 
@@ -438,10 +478,10 @@ The [garden plan](#garden-pipes) tests a sunlit **1.80 m east–west × 2.60 m n
 
 ### Frost-protected routes and commissioning
 
-- Keep water distribution in removable service linings inside the insulated envelope. Use protected, airtight perimeter entries. Avoid pipes above electrical gear. Never bury pressure pipes beneath the house or run them under foundations. For gravity drains, use short, joint-free runs under 6 m to external inspection chambers. Redesign longer runs under [I9-2022, sections 15.15 and 15.50–52](https://legislatie.juridice.ro/act/abe6f157e9eb).
-- Set the crown of buried water pipes below the local design frost limit measured from finished grade. Have the engineer detail protection at shallow crossings, risers, tank outlets, valves and pump chambers, including power failures. Drain seasonal garden lines before frost. Check gravity drains for continuous fall, frost exposure and trapped water.
+- Keep water distribution in removable service linings inside the insulated envelope. Use protected, airtight perimeter entries. Avoid pipes above electrical gear. Never bury pressure pipes beneath the house or run them under foundations. Keep any gravity run beneath the footprint short, joint-free and under 6 m, with external inspection access. The outdoor routes are measured separately. Review any longer under-building runs under [I9-2022, sections 15.15 and 15.50–52](https://legislatie.juridice.ro/act/abe6f157e9eb).
+- Set the crown of buried water pipes below the local design frost limit measured from finished grade. Have the engineer detail protection at shallow crossings, risers, tank outlets, valves and pump chambers, including power failures. Drain seasonal garden lines before frost. For drain exits check frost cover to the pipe crown from finished ground or design specific protection at shallow sections. Show continuous falls, avoid trapped water and check utility clearances at every crossing under [I9-2022, sections 13.21, 15.11 and 15.15](https://legislatie.juridice.ro/act/abe6f157e9eb).
 - Keep ventilation ducts within heated space where practical. Insulate cold intake and exhaust ducts with sealed vapour-tight jackets. Provide [heat exchanger frost protection](https://passipedia.org/_media/picopen/ventilation_concepts_for_energy_retrofits.pdf#page=26), an accessible condensate trap and a continuously falling drain inside the warm envelope.
-- Before backfilling, survey depths and falls, photograph entries and test supply pressure, tank tightness and drain flow. Trace each fixture to the correct chamber and test for backup while the dishwasher drains. Confirm complete separation of potable, rain and waste systems. Test high-level alarms, full-tank overflow, frost controls and winter isolation. Record valve, filter, cleanout and pump access on the handover plan.
+- Before backfilling, survey depths and falls, photograph entries and test supply pressure, tank tightness and drain flow. Trace each fixture to the correct chamber and test for backup while the dishwasher and washing machine drain together. Confirm complete separation of potable, rain and waste systems. Test high-level alarms, full-tank overflow, frost controls and winter isolation. Record valve, filter, cleanout and pump access on the handover plan.
 - Have the installer verify the air gap, overflow, outlet identification and absence of cross-connections. Simulate low water, recovery, sensor fault, garden lockout and loss of power. Keep the indoor WC line usable in winter when the outdoor branch is isolated and drained.
 
 ## Service access
@@ -450,13 +490,19 @@ The [garden plan](#garden-pipes) tests a sunlit **1.80 m east–west × 2.60 m n
 
 Group plumbing along the north side between the kitchen, heater room, bathroom and WC. The design target is **zero buried pressure lines and zero shared drain trunks beneath the house**. Use a protected, sleeved water entry through a planned non-structural zone above the foundation, sealed to the air barrier. Keep the riser inside the frost-protected envelope or a designed frost-protected access enclosure. Avoid cutting the foundation or bridging perimeter insulation.
 
-Use independent sealed entries for the well and rainwater at the heater room pump bay. Carry the dedicated non-potable flush pipe east through the accessible warm service zone to the WC. Keep supplies identifiable along their entire length. Provide an accessible isolator at the WC and removable covers at each service point.
+Use independent sealed entries for the well and rainwater at the heater room pump bay. Check the proposed 220 mm spacing against sleeve sizes, edge distances, insulation, support and access. Detail a protected rise from the frost-safe burial depth to the entry above the plinth. Carry the dedicated non-potable flush pipe east through the accessible warm service zone to the WC. Cross the solid partition north of its doorway and verify the sleeve and frame clearances. Keep supplies identifiable along their entire length. Provide an accessible isolator at the WC and removable covers at each service point.
 
-Run replaceable insulated supply lines in removable cabinets and service linings inside the warm envelope. Take the kitchen supplies through an accessible interior bulkhead over the garden doors along the north wall. Keep this route on the north side of the inverter enclosure, clear of the space above it, the stove and the chimney. Check headroom and the fire strategy before adopting a crossing. Locate all manifolds, joints, shutoffs and drain points behind labelled removable panels. Protect penetrations with compatible seals and leave room for tools. Bring the heater circuit to the cylinder in a short accessible service casing by the bathroom wall. Keep valves and inspection points reachable with the cylinder installed. Check the route and fire-rated crossings with the appliance designer.
+Run replaceable insulated supply lines in removable cabinets and service linings inside the warm envelope. Take the kitchen supplies through an accessible interior bulkhead over the garden doors along the north wall. Keep this route on the north side of the inverter enclosure, clear of the space above it, the stove and the chimney. Check headroom and the fire strategy before adopting a crossing. Locate all manifolds, joints, shutoffs and drain points behind labelled removable panels. Protect penetrations with compatible seals and leave room for tools. Keep the optional heater circuit and cylinder connections in a short, accessible casing on the heater-room side of the east partition. Keep valves and inspection points reachable with the cylinder installed. Check the route and fire-rated crossings with the appliance designer.
 
 Give the kitchen, bath group and WC short perimeter exits. Prefer wall outlets and accessible fixture traps. Check the shower drain and gravity falls in section first. If a short underfloor drain is unavoidable, show the length, level and replacement method on the signed plan. Use one uninterrupted run between accessible ends with no buried joint. Do not box in the elbows, traps or cleanouts. Obtain structural approval for all openings. Join the kitchen and bathroom branches at the outdoor greywater chamber. Keep cleanouts outside the footprint and away from the door swings.
 
-Feed the dishwasher from the tested potable cold well line with a dedicated shutoff reachable inside the sink cabinet. Allow a short, accessible trapped drain to the kitchen greywater branch, subject to plumbing approval. Keep both routes above the slab. Verify pressure, backflow protection, drain height, siphon protection and hose routing for the selected model. Keep hoses replaceable without dismantling the worktop.
+Feed the dishwasher from the tested potable cold well line with a dedicated shutoff reachable inside the sink cabinet. Allow a short, accessible trapped drain to the kitchen greywater branch, subject to plumbing approval. Keep both routes above the slab. The model leaves only 67.5 mm behind the dishwasher before fittings. Route the hose to the sink trap through the adjacent cabinet and keep the plinth removable. Exit below the sink at 3.88 m east of the west wall, clear of the landing. Offset the vent to a service lining clear of the window, hood and lintel. Verify pressure, backflow protection, drain height, siphon protection and hose routing for the selected model. Keep hoses replaceable without dismantling the worktop.
+
+**WC.** Check a rear-outlet pan and a removable casing along the east and north walls to the dedicated sleeve at 12.70 m from the west wall. Keep the drain out of the doorway and avoid any buried elbow. Verify outlet height, pipe diameter, fall, swept bends, access for drain rods at the northeast corner, cistern depth and clearance under the high window. Confirm the door swing and cleaning space with this casing in place.
+
+**Bathroom washing machine.** Run the cold well feed overhead in the warm service void and drop to a reachable valve on the east side. Give the washer its own accessible trap and connect it to the bathroom greywater branch. Keep the hose replaceable and check its height, siphon protection and discharge requirements against the selected machine.
+
+The [plumbing plan](#plumbing) shows a straight drain crossing of **about 925 mm** from the trap to the vanity branch. For washing machines, [I9-2022, section 5 and Annex 5.1, rows 13–14](https://legislatie.juridice.ro/act/abe6f157e9eb) gives 2.5% minimum and 3.5% normal slopes. These require **23.1 or 32.4 mm of fall** respectively over this length. Add the actual pipe and fitting outside diameter, bedding and a removable waterproof cover above the structural slab. The model’s thin floor finish alone cannot accommodate this. Draw the floor build-up, wet-room drain and both accessible ends in section. Demonstrate trap removal in the 100 mm side gap. If the crossing cannot be serviced or sealed, revise the fixture layout before pouring. Leave the structural slab intact.
 
 ### Maintenance schedule
 
@@ -465,6 +511,8 @@ Feed the dishwasher from the tested potable cold well line with a dedicated shut
 | Five exterior shutters | Removable outer covers, replaceable seals and reachable crank controls | Before winter, clear guides and drains, inspect seals and test full travel and emergency releases. |
 | Kitchen and bathroom | Local shutoffs, drain points, removable panels and labelled branches | Operate valves, test for leaks and demonstrate pipe replacement before closing up. |
 | Kitchen drain | Removable strainer, accessible trap and outside cleanout | Clear scraps after use. Check for slow drainage and grease buildup. Service any separator on the specified schedule. |
+| Bathroom washing machine | Side shutoff and trap, accessible filter, removable drain cover, clear pull-out path | Test fill, spin and drain. Check vibration, leaks and simultaneous discharge with the basin. |
+| Wall cylinder | Valve access below, clear lift-off path, safe drain and protected pump equipment | Check brackets, leaks and safety devices with the installer. Demonstrate pump removal without moving the cylinder. |
 | Dishwasher | Shutoff and drain under sink, accessible filter and clear pull-out path | Test fill and drain with the sink in use. Inspect hoses for leaks and verify that the door opens fully. |
 | North and east walls | External rodding access, removable traps and inspection covers at changes of direction | Verify gravity falls and cleaning reach from both ends before backfill. |
 | Roof and rainwater tank | Clear gutter access, downpipe cleanouts, serviceable filter, retrievable intake and sensor, visible overflow | Inspect after storms and before freezing weather. Protect or drain exposed legs. |
@@ -482,7 +530,7 @@ Deliver photographs with a scale, depth to pipe crown and drain invert, measured
 
 ## Electrical plan
 
-The drawing proposes **20 socket positions, 6 equipment points, 14 switch stations and 15 light points**. A socket position may serve more than one outlet. The drawing shows intended service paths. Cable sizes, circuit connections and protective devices require an authorised design.
+The drawing proposes **20 socket positions, 7 equipment points, 14 switch stations and 15 light points**. A socket position may serve more than one outlet. The drawing shows intended service paths. Cable sizes, circuit connections and protective devices require an authorised design.
 
 ### Room schedule
 
@@ -490,8 +538,8 @@ The drawing proposes **20 socket positions, 6 equipment points, 14 switch statio
 | --- | --- | --- | --- | --- |
 | Pantry | 3 | 1 | 1 | Accessible freezer supply, general service and optional fridge point at south shelving. Check appliance ventilation and shelf space. |
 | Kitchen | 3 | 2 | 2 | General sockets at counter return, dining and side wall. Check sink and hob clearances. Separate general and worktop lighting. Allow additional equipment feeds for hob, oven and dishwasher. |
-| Heater room | 0 | 1 | 1 | Service light in loading aisle. Dedicated inverter and pump locations. |
-| Bath and WC | 0 | 2 | 2 | Bathroom switch in dry hall. Verify the proposed hot water connection and fittings against the shower zones. |
+| Heater room | 0 | 1 | 1 | Service light in loading aisle. Separate equipment points for the inverter, pumps and wall cylinder. |
+| Bath and WC | 0 | 2 | 2 | Bathroom switch in dry hall. Dedicated washer feed. Check the appliance and connection against the shower zones. |
 | Bedroom 1 | 5 | 2 | 1 | Desk, general sockets and bedside power. Control the main light at the entrance and bedside. |
 | Bedroom 2 | 4 | 3 | 1 | Controls by the door and both sides of the bed. Leave both east wall sockets accessible. |
 | Living room and hall | 4 | 1 | 2 | TV and media wall, both sofa ends and separate hall lighting. Coordinate hall control with the entry. |
@@ -499,7 +547,7 @@ The drawing proposes **20 socket positions, 6 equipment points, 14 switch statio
 
 Allow **four exterior lights** on the walls. Place one on either side of the main entrance and one at each garden exit. Group their controls at the respective interior door switches.
 
-The **six equipment points** serve the induction hob, electric oven, dishwasher, inverter, pumps and hot water cylinder. Reserve a separate feed for each kitchen appliance. Add a washing machine point only after agreeing its location. Keep isolation accessible without moving appliances, clear of heat and plumbing. Have the electrician verify ratings, simultaneous loads, protection and connection types from the selected models. Confirm additional connections for ventilation, extraction and garden pump power. Reserve the generator inlet and independent transfer separately. See [backup power](#backup).
+The **seven equipment points** serve the induction hob, electric oven, dishwasher, washing machine, inverter, pumps and hot water cylinder. Reserve separate feeds for the kitchen appliances, washer and cylinder. The symbols identify the equipment served. Confirm final terminations separately from ordinary socket positions. Keep isolation accessible without moving appliances, clear of heat and plumbing. Have the electrician verify ratings, simultaneous loads, protection and connection types from the selected models. Confirm additional connections for ventilation, extraction and garden pump power. Reserve the generator inlet and independent transfer separately. See [backup power](#backup).
 
 ### Distribution and cable access
 
@@ -511,6 +559,8 @@ Run horizontal conduits in the accessible ceiling service space below the airtig
 
 ### Lights, switches and outlets
 
+Locate the heater-room switch on the aisle face of the dry bay partition. The two garden light feeds cross the water header in plan only. Keep the cable sleeves below the header, separated and accessible from dry areas. Put the bathroom switch on the dry hall wall clear of the door opening. Stagger its box relative to the bedroom switch on the opposite face of the partition. The model tests 1.16 m for the hall switch against 1.05 m in the bedroom. Verify both back-box depths before closing the lining.
+
 Trial dry-room centre heights are **1.05 m for door switches** and **0.30 m for general sockets** above the finished floor. Check furniture, reach and accessibility in the furnished layout. Set bedside, appliance, worktop, outside and service points individually. For the counter, confirm the height after selecting the finished worktop and backsplash. See [I7, sections 5.4.22–25](https://lexapp.ro/legislatie/reglementare-tehnica-normativ-proiectarea-executia-exploatarea-2011/).
 
 - Place switches beside door latches, clear of sliding panels. Control hall lighting from both ends and bedroom lighting from the door and bedside. Provide separate kitchen worktop lighting and a light outside each entrance.
@@ -519,11 +569,55 @@ Trial dry-room centre heights are **1.05 m for door switches** and **0.30 m for 
 
 ### Protection and handover
 
-Separate normal lighting and socket circuits. Map shower and bath zones before locating the cylinder or any fittings. Allow for suitable ingress protection, earthing and supplementary bonding. Keep ordinary switches and sockets outside the bathroom. See [Romanian I7, sections 5.3–5.5 and 7.1](https://lexapp.ro/legislatie/reglementare-tehnica-normativ-proiectarea-executia-exploatarea-2011/).
+Separate normal lighting and socket circuits. Have the electrician map shower zones before confirming the washer position, electrical termination and isolation. Specify residual-current protection of at most 30 mA for the washer circuit. Allow for suitable ingress protection, earthing and supplementary bonding. Keep ordinary switches and sockets outside the bathroom. See [Romanian I7, sections 5.3–5.5 and 7.1](https://lexapp.ro/legislatie/reglementare-tehnica-normativ-proiectarea-executia-exploatarea-2011/).
 
 Include residual-current protection for house lighting, general sockets, bathroom circuits and applicable outdoor equipment. Include arc-fault detection for qualifying bedroom circuits under [I7 as amended by Order 959/2023](https://lexapp.ro/legislatie/reglementare-tehnica-normativ-proiectarea-executia-exploatarea-2011/).
 
 These are proposed positions. Have authorised electrical professionals complete the design, protection schedule and installation. Require inspection during construction, testing before use, a circuit directory and signed verification records under [I7, section 8.1](https://lexapp.ro/legislatie/reglementare-tehnica-normativ-proiectarea-executia-exploatarea-2011/).
+
+## Structure and services review
+
+**Before the slab pour**, resolve the washer drain depth, reserve the heater support and sign off the north-wall penetrations. The checks below compare the drawings, model and nominal dimensions. Construction still needs a site survey, structural calculations, pipe elevations, hydraulic sizing and signed installation details.
+
+### Structure and openings
+
+- **[Foundation](#loads)** · The plinth top and the provisional finished floor share ±0.000 m. Set surrounding ground at −0.300 m. Check all corners, the water barrier and the independently drained landings. Set bearing and frost depths from the surveyed ground profile.
+- **[Openings](#measurements)** · All eight windows and three exterior doors agree with the model. The kitchen window and rear door leave only 330 mm between openings. The south entry and living window leave 610 mm. There is 350 mm from the heads to the ceiling. Check seismic wall lengths, bearings, lintels, ring beam, shutter boxes and service space together.
+- **[Room areas](#measurements)** · The 77.82 m² label total differs from the 77.70 m² traced in plan. Resolve the Bedroom 2 and wardrobe boundary before ordering fitted units.
+- **[Heater](#heater)** · The 1.77 m² plan label describes the inner zone. The model casing occupies 1.78 × 1.30 m, about **2.31 m²**. Size the independent support for the complete appliance and chimney loads. Allow for the face, controls, fire protection and movement. Confirm the wet wall can carry the full cylinder and leave a path to change the tank and pumps.
+- **[Roof](#roof)** · The stack now continues through the attic. The raised roof leaves space above the eave insulation. Check the actual truss shop drawings against every opening, the attic ventilation area, flue clearances and solar fixings.
+
+### Water and waste routes
+
+| Check | Finding and action |
+| --- | --- |
+| [Washer drain](#plumbing) | 925 mm run. Allow about 23–32 mm of fall **plus** pipe and fitting diameter, bedding and a removable sealed cover. See the [fall calculation](#maintenance). Confirm the floor section and trap access in the 100 mm side gap. If either fails, revise the bathroom layout before pouring. |
+| [Cold, hot and WC supply](#connections) | Tested well water feeds both machines, sink, basin, shower and cylinder. The hot outlets are the sink, basin and shower. The WC pump selects rain or the air-gap tank. Trace and isolate each source. Check the runs above the garden doors and through the solid wall north of the WC doorway. Keep the inverter clear. |
+| [North wall entries](#maintenance) | Independent rain and well sleeve centres are 220 mm apart. The relocated kitchen drain passes below the sink, 1.05 m west of the door jamb. The vent must offset clear of the window. The bathroom drain is 70 mm from the window edge. Measure actual sleeve diameters and elevations against the masonry, footing, waterproofing and jamb reinforcement. Move conflicting sleeves before casting. |
+| [Separate drains](#garden-pipes) | Kitchen and dishwasher join bathroom greywater outside. The rear WC outlet follows the east and north walls in removable casing. Confirm fall and cleaning access at the corner. Keep cleanouts accessible beyond the landing or through a removable panel. Check the three vent terminals, traps, combined appliance flows and gravity levels through to approved disposal. |
+| Relief and overflow | Draw separate safe outlets for cylinder relief, break-tank overflow, equipment leaks and ventilation condensate. Confirm traps, air breaks, frost protection and the wet-room floor drain. Demonstrate discharge without backflow, flooding electrical gear or sending wastewater to the rain tank. |
+
+### Exterior routes and levels
+
+The lengths below follow the [garden drawing](#garden-pipes) in plan to the indicated centres. They exclude rises, fittings, filter losses and any changes at the actual tank walls.
+
+| Route | Approximate length | Verify before excavation |
+| --- | --- | --- |
+| Well to wall sleeve | 29.16 m | Seasonal water level, head, disinfection and frost-protected entry |
+| Rain tank to WC supply sleeve | 14.20 m | Suction lift and pipe losses at the minimum tank level |
+| Rain tank via tap A to B | 24.54 m | Retrievable pump, low-level cut-off and drain-down at surveyed low points |
+| Northeast / southeast downpipe to tank | 22.63 / 36.18 m | Continuous fall, accessible filters, storm capacity and tank inlet elevation |
+| Kitchen / bath to outdoor junction | 9.80 / 3.23 m | Invert levels, independent cleanouts and water-pipe crossings |
+| Bath to proposed treatment point | 10.36 m | Includes the 3.23 m above. Confirm the process, approval and winter alternative. |
+| WC to sealed tank | 15.82 m | Only 135 mm from pipe axis to lane edge. Verify excavation space and vehicle loading on pipe, covers and tank. |
+
+Record the inside bottom elevation of each gravity pipe at the building, junctions and receiving inlet. For example, a **1% trial slope** over the 36.18 m storm run consumes **362 mm** of height before filters and local drops. This illustrates the survey check only. Select the actual gradient and diameter by calculation. Record the elevations and separations at crossings, including the electrical supply to the garden pump.
+
+**[Well protection](#site)** · The provisional overflow garden is about 17.14 m from the well. Have the hydrogeologist classify it and all nearby sources before accepting infiltration. Check the treatment unit, pond liner and tank edges independently. If the required protection zone cannot fit, relocate the source or change the disposal method. Do not rely on the pond for raw effluent or disinfection.
+
+### Power, ventilation and handover
+
+The [electrical plan](#electrics) traces 20 socket positions, 7 equipment points, 14 switch stations and 15 lights back to the board. The ceiling routes bypass the two bedroom transfer openings and heater. Verify separation from water lines and the flue in section. Verify shower zones, inverter and battery separation, generator inlet access, pump starting currents and safe changeover under [backup power](#backup). Coordinate ventilation terminals with the flue and sanitary vents. Test each water source, the air gap, leakage alarms, isolation and drain-down before covering. Retain dated photos, pressure and flow tests, labels and measured pipe depths with the [maintenance plan](#maintenance).
 
 ## Verification and handover
 

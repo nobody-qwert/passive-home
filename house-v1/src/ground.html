@@ -20,7 +20,7 @@
       <div>
         <div class="range-label"><label for="ground-depth">Perimeter insulation depth</label><output id="ground-depth-value" for="ground-depth">0.80 m</output></div>
         <input type="range" id="ground-depth" min="0.3" max="1.2" step="0.05" value="0.8" aria-describedby="ground-depth-note">
-        <small id="ground-depth-note">Measured below grade. Footing depth is independent.</small>
+        <small id="ground-depth-note">Below finished ground. The 300 mm exposed plinth is extra.</small>
       </div>
       <div>
         <div class="range-label"><label for="ground-soil">Soil conductivity</label><output id="ground-soil-value" for="ground-soil">2.0 W/(m·K)</output></div>
@@ -41,6 +41,6 @@
   <div class="ground-notes">
     <p><strong>Thermal estimate only.</strong> Both cases keep the same 150 mm vertical insulation. This calculation omits the local heat paths through wall and stove supports. The Loads drawing shows where separate structural and thermal checks are needed.</p>
     <p>The estimate uses a 13.20 × 6.30 m internal floor (83.16 m²), 39 m of exposed perimeter and a 0.50 m wall. Both insulation layers use 0.036 W/(m·K). The bare floor, inside surface and outside surface resistances are 0.15, 0.17 and 0.04 m²·K/W respectively.</p>
-    <p><a href="https://www.iso.org/standard/65716.html" rel="noopener noreferrer" target="_blank">ISO 13370:2017</a> §7.1 and Annex D give the steady-state slab calculation and vertical edge correction. This comparison excludes separate wall-to-floor thermal bridges and seasonal effects. Verify the soil and junctions before selecting a thickness.</p>
+    <p><a href="https://www.iso.org/standard/65716.html" rel="noopener noreferrer" target="_blank">ISO 13370:2017</a> §7.1 and Annex D give the steady-state slab calculation and vertical edge correction. This comparison excludes the exposed plinth, wall-to-floor thermal bridges and seasonal effects. Verify the soil and junctions before selecting a thickness.</p>
   </div>
 </details>
