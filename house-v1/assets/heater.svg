@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 612" width="1140" height="612" role="img" aria-labelledby="mh-title mh-desc">
-  <title id="mh-title">Wood storage heater in two schematic sections</title>
-  <desc id="mh-desc">On the left, a side section shows the north utility door facing a gasketed viewing pane on the south living room side. A sealed duct supplies the firebox from outdoors. On the right, a transverse section shows hot gases rising in the core, descending in two side channels, then reaching the chimney through a low collector. No flue gases enter the rooms. These illustrations are conceptual and have no construction dimensions.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 910" width="1140" height="910" role="img" aria-labelledby="mh-title mh-desc">
+  <title id="mh-title">Masonry storage heater · Two sections and a plan of the exposed sides</title>
+  <desc id="mh-desc">On the left, a side section shows the north utility door facing a gasketed viewing pane on the south living room side. A sealed duct supplies the firebox from outdoors. The transverse schematic on the right shows hot gases rising in the core, descending in two side channels and reaching the chimney through a low collector. The chimney is drawn to the side for clarity. Below, the plan shows exposed masonry directly facing the kitchen for 1.02 m and bathroom for 0.46 m. The dimensions describe the proposed room layout only.</desc>
   <defs>
     <pattern id="mh-clay" width="60" height="36" patternUnits="userSpaceOnUse">
       <rect width="60" height="36" fill="#c68462"/>
@@ -133,7 +133,7 @@
     <text x="876" y="259" text-anchor="middle" font-size="16" fill="#ffefd7">Firebox</text>
     <use xlink:href="#mh-fire" transform="translate(876 381) scale(.73 .78)"/>
     <text x="875" y="451" text-anchor="middle" font-size="16" fill="#f4f3e8">Low collector</text>
-    <text transform="translate(1120 218) rotate(-90)" text-anchor="middle" font-size="16">Dedicated chimney</text>
+    <text transform="translate(1120 236) rotate(-90)" text-anchor="middle" font-size="16">Chimney shown to one side for clarity</text>
     <text x="909" y="539" text-anchor="middle" font-size="15">Sealed path to outdoors</text>
 
     <g id="mh-air">
@@ -164,12 +164,48 @@
       <path class="mh-flow" d="M256 584H288"/>
       <text x="307" y="590">Flue gases</text>
     </g>
+    <!-- Plan at 150 units per metre. The casing meets the partition ends only. -->
+    <path d="M24 611H1116" stroke="#d4d8cf" stroke-width="1.5"/>
+    <g id="mh-faces">
+      <text class="mh-label" x="24" y="644">EXPOSED MASONRY · PLAN</text>
+      <text x="570" y="644" text-anchor="middle" font-weight="600">Utility room · loading</text>
+      <text x="570" y="893" text-anchor="middle" font-weight="600">Living room · viewing glass</text>
+      <text x="1116" y="644" class="mh-label" text-anchor="end">NORTH UP</text>
+      <g transform="translate(417 669) scale(1.5)">
+        <path d="M-67 0H0V14H-67ZM-67 116H0V130H-67ZM204 0H220V14H204ZM204 60H216V74H204Z" fill="#3c4842"/>
+        <rect width="204" height="130" fill="url(#mh-clay)" stroke="#583f2c" stroke-width="1.3"/>
+        <rect x="14" y="14" width="176" height="101" fill="#edcfb2" stroke="#885635"/>
+        <rect x="59" y="-1" width="60" height="15" rx="1" fill="url(#mh-iron)" stroke="#3b3027"/>
+        <path d="M101 -5H114V0" fill="none" stroke="#3b3027" stroke-width="3" stroke-linecap="round"/>
+        <path d="M64 116H138V129H64Z" fill="#333a39"/>
+        <path d="M69 122.5H133" stroke="#ffbf77" stroke-width="4"/>
+        <path d="M0 14V116M204 14V60" stroke="#a24120" stroke-width="3.1"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="570" y="748" font-weight="600" font-size="20">Heater casing</text>
+        <text x="570" y="774">2.04 × 1.30 m overall</text>
+        <text x="570" y="804" font-size="16">Room walls end at the casing</text>
+      </g>
+      <path d="M327 690H341M334 690V843M327 843H341M792 690H806M799 690V759M792 759H806" fill="none" stroke="#785945" stroke-width="1.6"/>
+      <g fill="#873c21" font-size="19" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fbfaf6" stroke-width="9">
+        <text x="334" y="773">1.02 m</text>
+        <text x="799" y="731">0.46 m</text>
+      </g>
+      <text x="24" y="746" font-weight="600" font-size="21">Kitchen · west</text>
+      <text x="24" y="777">Keep cabinets and insulation</text>
+      <text x="24" y="801">off the warm masonry.</text>
+      <text x="850" y="708" font-weight="600" font-size="21">Bathroom · east</text>
+      <text x="850" y="739">The heater forms the wall</text>
+      <text x="850" y="763">beside the bathroom door.</text>
+      <text x="850" y="840" fill="#536659">Hall</text>
+    </g>
     <g id="mh-radiation">
       <path class="mh-wave" d="M495 106Q513 117 495 128T495 150T495 172M513 106Q531 117 513 128T513 150T513 172M531 106Q549 117 531 128T531 150T531 172"/>
       <text x="557" y="132" fill="#a24120" font-weight="600">Radiant</text>
       <text x="557" y="154" fill="#a24120" font-weight="600">heat</text>
       <path class="mh-wave" d="M459 577Q466 584 459 591M472 577Q479 584 472 591M485 577Q492 584 485 591"/>
       <text x="502" y="590">Stored heat</text>
+      <path class="mh-wave" d="M400 731q-16 12 0 24t0 24t0 24M382 731q-16 12 0 24t0 24t0 24M736 708q12 8 0 16t0 16M751 708q12 8 0 16t0 16"/>
     </g>
     <text class="mh-label" x="1116" y="589" text-anchor="end">CONCEPT · NOT TO SCALE</text>
   </g>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-147 -166 1714 1074" width="1714" height="1074" role="img" aria-labelledby="fp-title fp-desc">
   <title id="fp-title">Mureș passive home · Ground floor proposal</title>
-  <desc id="fp-desc">North up. Two bedrooms flank the south-facing living room and entrance. The kitchen and utility room have separate garden exits. A kitchen door leads into the northwest pantry and its chest freezer. The utility has two provisional 0.60 m side bays for dry photovoltaic equipment to the west and pumps to the east. A wall-mounted hot water cylinder sits above the pumps. The bathroom washer faces the basin. The central mass heater has utility-side loading and service doors. The living room has locked glass for fire viewing. Dimensions in metres, reconstructed from the owner's floor plan.</desc>
+  <desc id="fp-desc">North up. Two bedrooms flank the south-facing living room and entrance. The kitchen and utility room have separate garden exits. A kitchen door leads into the northwest pantry and its chest freezer. The utility has two provisional 0.60 m side bays for dry photovoltaic equipment to the west and pumps to the east. A wall-mounted hot water cylinder sits above the pumps. The bathroom washer faces the basin. The central mass heater has utility-side loading and service doors. Its exposed masonry forms 1.02 m of the kitchen wall and 0.46 m of the bathroom wall. The living room has locked glass for fire viewing. Dimensions in metres, reconstructed from the owner's floor plan.</desc>
   <style>
     .fp-ink { stroke:#293731; stroke-width:1.55; stroke-linejoin:round; stroke-linecap:round }
     .fp-light { stroke:#747b6e; stroke-width:1.15; stroke-linejoin:round; stroke-linecap:round }
@@ -38,6 +38,7 @@
     <g id="fp-tick">
       <path d="M-5 6L5 -6" fill="none" stroke="#48594e" stroke-width="1.65"/>
     </g>
+    <path id="fp-radiant" d="M0 0q8 6 0 12t0 12m12-24q8 6 0 12t0 12" fill="none" stroke="#b95329" stroke-width="3.3" stroke-linecap="round"/>
     <!-- Small and large opening symbols, centred within the wall thickness -->
     <g id="fp-small-window" class="fp-frame" fill="#f3f6f1">
       <rect width="112" height="50"/>
@@ -117,7 +118,7 @@
   <g id="fp-walls" class="fp-ink" fill="#3c4842" pointer-events="none">
     <path fill-rule="evenodd" d="M0 0H1420V730H0ZM50 50V680H1370V50Z"/>
     <path fill-rule="evenodd" d="M0 0H1420V730H0ZM10 10V720H1410V10Z" fill="url(#fp-hatch)"/>
-    <path d="M234 50H248V150H234ZM234 244H248V315H234ZM600 50H612V199H866V50H880V213H864V259H876V273H864V329H598V315H660V213H600ZM674 213V314H850V213Z" fill-rule="evenodd"/>
+    <path d="M234 50H248V150H234ZM234 244H248V315H234ZM600 50H612V199H660V213H600ZM866 50H880V213H864V199H866ZM864 259H876V273H864ZM598 315H660V329H598Z"/>
     <path d="M50 315H475V329H467V340H453V329H50ZM453 434H467V457H511V471H467V680H453ZM598 457H622V680H608V471H598Z"/>
     <path d="M1172 50H1186V84H1172ZM1172 178H1186V196H1370V210H1098V273H991V281H977V273H970V259H1084V196H1172ZM977 375H991V680H977Z"/>
     <path d="M1098 265H1331V357H1370V365H1323V273H1098Z" fill="#829084" stroke-width="1.1"/>
@@ -156,16 +157,21 @@
       <path d="M365 428H459V434H365ZM983 281H1077V287H983Z" fill="#e7d6bb" class="fp-ink"/>
     </g>
     <path d="M475 317H538V322H475ZM535 322H598V327H535Z" fill="#f7f4e9" class="fp-frame"/>
+    <!-- The heater occupies the full wall thickness. Only the jambs meet the casing. -->
+    <g id="fp-casing">
+      <title>2.04 × 1.30 m casing. The exposed side walls face the kitchen for 1.02 m and bathroom for 0.46 m. The inner core is labelled separately.</title>
+      <path d="M660 199H864V329H660ZM674 213H850V314H674Z" fill="#af724e" stroke="#583f2c" stroke-width="1.7" fill-rule="evenodd"/>
+      <path d="M684 223H840V304H684Z" fill="none" stroke="#bc8963" stroke-width="1.4"/>
+      <path d="M660 238H674M660 264H674M660 290H674M850 238H864M850 264H864M850 290H864M696 199V213M828 199V213M690 314V329M726 314V329M798 314V329M834 314V329" fill="none" stroke="#885635" stroke-width="1.25"/>
+      <use xlink:href="#fp-radiant" transform="translate(647 248) scale(-1.05 1.25)"/>
+      <use xlink:href="#fp-radiant" transform="translate(872 218) scale(.69 .82)"/>
+    </g>
     <!-- The only loading hatch is in the north face. -->
     <path d="M719 198H779V213H719Z" fill="#a86440" class="fp-ink"/>
     <path d="M717 198H781M760 193H774" stroke="#3b3027" stroke-width="4" stroke-linecap="round"/>
-    <rect x="672" y="199" width="178" height="130" fill="none" stroke="#975f40" stroke-width="1.8" stroke-dasharray="5 4"><title>Trial heater casing including the faces · 1.78 × 1.30 m. Verify support separately.</title></rect>
-    <path d="M684 223H840V304H684Z" fill="none" stroke="#bc8963" stroke-width="1.4"/>
-    <path d="M660 315H864V329H660Z" fill="#af724e" stroke="#583f2c" stroke-width="1.7"/>
     <path d="M724 316H798V328H724Z" fill="#333a39"/>
     <path d="M729 322H793" stroke="#ffbf77" stroke-width="4"/>
     <circle cx="795" cy="322" r="2" fill="#e1d7bc"/>
-    <path d="M690 315V329M726 315V329M762 315V329M798 315V329M834 315V329" stroke="#885635" stroke-width="1.25"/>
   </g>
   <g id="furniture" pointer-events="none">
     <g class="fp-light">
@@ -512,6 +518,9 @@
       </g>
     </g>
     <text class="fp-note" x="170" y="-40">GARDEN</text>
+    <rect x="331" y="-56" width="14" height="30" fill="#af724e" stroke="#583f2c" stroke-width="1.7"/>
+    <use xlink:href="#fp-radiant" x="358" y="-53"/>
+    <text x="390" y="-35" fill="#814428" font-size="18" text-anchor="start" paint-order="stroke" stroke="#fbfaf6" stroke-width="5">Exposed heater masonry</text>
     <path d="M1010 -41H1070" stroke="#347957" stroke-width="5.5"/>
     <text x="1084" y="-35" fill="#335b46" font-size="18" text-anchor="start">Insulated shutter</text>
     <text class="fp-note" x="0" y="884" text-anchor="start">SOUTH FAÇADE</text>

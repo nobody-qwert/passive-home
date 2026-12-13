@@ -4,6 +4,12 @@ const walkRooms = {
   living:'Living room', kitchen:'Kitchen', west:'Bedroom 1', east:'Bedroom 2',
   entry:'Entrance', bath:'Bathroom', wc:'WC', pantry:'Pantry', utility:'Heater room'
 };
+// Two additional viewpoints within existing rooms. Keep room names and
+// fallback previews associated with the actual room.
+const heaterViews = {
+  'kitchen-wall':{room:'kitchen',label:'Kitchen wall',pose:[476,245,660,264,111]},
+  'bath-wall':{room:'bath',label:'Bathroom wall',pose:[982,211,864,231,114]}
+};
 
 function walkView(T,room='living'){
   const camera=new T.PerspectiveCamera(64,2,.025,260);
@@ -19,7 +25,7 @@ function walkView(T,room='living'){
     pantry:  [207,253,118,123,101],
     utility: [695,158,837,107,152]
   };
-  const pose=Object.hasOwn(poses,room)?poses[room]:poses.living;
+  const pose=heaterViews[room]?.pose??poses[room]??poses.living;
   const [startX,startZ,aimX,aimZ,aimHeight]=pose;
   const eye=155, azimuth=Math.atan2(startX-aimX,startZ-aimZ);
   const elevation=Math.atan2(eye-aimHeight,Math.hypot(startX-aimX,startZ-aimZ));
@@ -29,18 +35,18 @@ function walkView(T,room='living'){
   // lintels, so only their jambs block the walker at eye level.
   const walls=[
     [234,50,248,150],[234,244,248,315],[600,50,612,199],[866,50,880,199],
-    [600,199,672,213],[850,199,880,213],[660,213,672,315],
+    [600,199,660,213],[864,199,880,213],
     [50,315,475,329],[598,315,660,329],[453,329,467,340],[453,434,467,680],
     [467,457,511,471],[598,457,608,471],[608,457,622,680],
     [1172,50,1186,84],[1172,178,1186,196],[1084,196,1370,210],
     [1084,210,1098,273],[970,259,1084,273],[977,273,991,281],
-    [977,375,991,680],[850,213,864,329],[864,259,876,273],
+    [977,375,991,680],[864,259,876,273],
     // Bedroom doors shown open against their stops.
     [366,428,458,434],[984,281,1076,287]
   ];
   const furniture=[
     // Masonry heater and firebox, dry bay and wet bay with wall cylinder.
-    [672,199,850,329],[716,191,783,199],[612,71,670,199],[808,62,866,190],
+    [660,199,864,329],[716,191,783,199],[612,71,670,199],[808,62,866,190],
     // Kitchen worktop, dining furniture, freezer and pantry shelving.
     [248,50,480,118],[324,220,408,312],[280,243,453,288],
     [80,56,202,123],[50,135,82,308],[82,280,228,309],
@@ -86,7 +92,7 @@ function walkView(T,room='living'){
 
   function roomName(){
     if(z<322&&x<241)return walkRooms.pantry;
-    if(z<322&&x<606)return walkRooms.kitchen;
+    if(z<322&&x<(z>=213?660:606))return walkRooms.kitchen;
     if(z<200&&x<873)return walkRooms.utility;
     if(z<266&&x>873)return x>1179?walkRooms.wc:walkRooms.bath;
     if(x<460)return walkRooms.west;

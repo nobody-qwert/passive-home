@@ -26,30 +26,32 @@ function interiorFinishes({T,interior,overhead,walkTrim,frontTrim,put,piece,furn
       block(material,(a+b)/2,8.15,.78,b-a,9.7,1.56);
     }
   }
-  skirt('x',1,[[50,50,234],[50,591,600],[329,50,453],[329,467,471],[329,602,660],
+  skirt('x',1,[[50,50,234],[50,591,600],[329,50,453],[329,467,471],
     [471,467,507],[471,602,608],[273,864,872],[273,974,977]]);
-  skirt('x',-1,[[315,50,234],[315,248,471],[315,602,660],[457,467,507],[457,602,608],
+  skirt('x',-1,[[315,50,234],[315,248,471],[457,467,507],[457,602,608],
     [680,50,453],[680,467,509],[680,604,608],[680,622,977],[680,991,1370]]);
   skirt('z',1,[[50,50,134],[50,329,680],[467,329,336],[467,438,457],[467,471,680],
     [622,457,680],[991,273,277],[991,379,680]]);
   skirt('z',-1,[[234,50,146],[234,248,315],[453,329,336],[453,438,680],
-    [600,50,315],[660,213,315],[608,471,680],[977,273,277],[977,379,680],[1370,365,680]]);
+    [600,50,213],[608,471,680],[977,273,277],[977,379,680],[1370,365,680]]);
   skirt('x',1,[[50,968,1172],[50,1186,1370],[50,612,689],[50,791,866]],paint);
-  skirt('x',-1,[[196,1084,1172],[196,1186,1370],[259,864,872],[259,974,1004],[199,670,850]],paint);
-  skirt('z',1,[[864,213,259],[880,138,213],[1186,50,80],[1186,182,196]],paint);
+  skirt('x',1,[[329,602,660]],porcelain);
+  skirt('x',-1,[[315,602,660]],porcelain);
+  skirt('x',-1,[[196,1084,1172],[196,1186,1370],[259,864,872],[259,974,1004]],paint);
+  skirt('z',1,[[880,138,213],[1186,50,80],[1186,182,196]],paint);
   skirt('z',-1,[[1172,50,80],[1172,182,196],[1370,50,93],[1370,141,196]],paint);
 
   // The plan shows six hinged openings plus the kitchen slider. Leave the
   // passage clear. Heads and tracks disappear along with the cut-plane lintels.
-  function jamb(axis,edge,a,b,hinge,room) {
+  function jamb(axis,edge,a,b,hinge,room,frame=oak) {
     const {block}=wall(axis,edge),top=220,h=top-floor,mid=floor+h/2;
     for(const side of sides){
       const end=side<0?a:b;
-      block(oak,end-side*.82,mid,0,1.64,h,14.2);
+      block(frame,end-side*.82,mid,0,1.64,h,14.2);
       for(const face of sides)
-        block(oak,end+side*1.35,mid,face*7.84,5.25,h,1.52);
+        block(frame,end+side*1.35,mid,face*7.84,5.25,h,1.52);
       if(!hinge)continue;
-      block(walnut,end-side*2.08,mid,-room*1.8,.9,h,2.4);
+      block(frame===oak?walnut:steel,end-side*2.08,mid,-room*1.8,.9,h,2.4);
       if(side===hinge){
         for(const y of [26,107,196]){
           block(steel,end-side*1.85,y,room*4.55,.5,8,5.1);
@@ -62,9 +64,9 @@ function interiorFinishes({T,interior,overhead,walkTrim,frontTrim,put,piece,furn
         block(gasket,end-side*2.06,107,room*2.65,.14,3.8,1.6);
       }
     }
-    block(oak,(a+b)/2,219,0,b-a-3.28,2,14.2,overhead);
+    block(frame,(a+b)/2,219,0,b-a-3.28,2,14.2,overhead);
     for(const face of sides)
-      block(oak,(a+b)/2,221.96,face*7.84,b-a+8,3.92,1.52,overhead);
+      block(frame,(a+b)/2,221.96,face*7.84,b-a+8,3.92,1.52,overhead);
     if(!hinge)for(const d of [-3,3])block(trim,(a+b)/2,217.45,d,b-a-3.3,1.1,2.2,overhead);
   }
   jamb('z',241,150,244,1,-1);   // pantry
@@ -72,7 +74,7 @@ function interiorFinishes({T,interior,overhead,walkTrim,frontTrim,put,piece,furn
   jamb('z',460,340,434,1,-1);   // west bedroom
   jamb('x',464,511,598,1,1);    // entrance hall
   jamb('z',1179,84,178,1,1);    // WC
-  jamb('x',266,876,970,1,-1);   // bathroom
+  jamb('x',266,876,970,1,-1,steel); // bathroom jamb next to the heater
   jamb('z',984,281,375,-1,1);   // east bedroom
 
   // The heater warms the living room. Only room air crosses these two

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 648" role="img" aria-labelledby="svc-title svc-desc">
   <title id="svc-title">Cold water and drain routes through the northern rooms</title>
-  <desc id="svc-desc">The northwest pantry opens only into the kitchen. The centre room has a garden entrance, dry inverter bay west of the heater loading aisle and wet pump bay east. Two frost-protected north entries bring the well and rainwater supplies to this wet bay. Potable well water serves the kitchen sink and dishwasher through a separate cold water header north of the dry bay. It also supplies the shower, bathroom basin, washing machine and wall-mounted hot water cylinder. The 2 kW cylinder holds up to 100 litres. Its 50 cm diameter footprint is centred at x 836 cm, y 97 cm against the east wet bay partition above the northern pump. Allow service access below. The WC pump selects rain or backup water from the air-gap tank. The dishwasher has a cold shutoff under the sink and a trapped connection to the drain below the kitchen window. The washer occupies an 80 by 80 cm bathroom recess with its own cold shutoff and trapped waste on the bathroom greywater branch. The kitchen and bathroom branches join outside at the proposed inspection chamber. Only the toilet uses the foul pipe. Pipe crossings do not connect.</desc>
+  <desc id="svc-desc">The northwest pantry opens only into the kitchen. The centre room has a garden entrance, dry inverter bay west of the heater loading aisle and wet pump bay east. The heater side faces form exposed masonry walls in the kitchen and bathroom. Keep pipes and cables clear of both faces. Two frost-protected north entries bring the well and rainwater supplies to this wet bay. Potable well water serves the kitchen sink and dishwasher through a separate cold water header north of the dry bay. It also supplies the shower, bathroom basin, washing machine and wall-mounted hot water cylinder. The 2 kW cylinder holds up to 100 litres. Its 50 cm diameter footprint is centred at x 836 cm, y 97 cm against the east wet bay partition above the northern pump. Allow service access below. The WC pump selects rain or backup water from the air-gap tank. The dishwasher has a cold shutoff under the sink and a trapped connection to the drain below the kitchen window. The washer occupies an 80 by 80 cm bathroom recess with its own cold shutoff and trapped waste on the bathroom greywater branch. The kitchen and bathroom branches join outside at the proposed inspection chamber. Only the toilet uses the foul pipe. Pipe crossings do not connect.</desc>
   <defs>
     <g id="svc-cover" stroke="#304839" stroke-width="2.5" fill="#fff">
       <circle r="10"/><path d="M-5 0H5M0-5V5"/>
@@ -35,14 +35,23 @@
 
     <!-- North wall and distinct access points. The pipe header is inside the warm envelope,
          north of the enclosed inverter bay, separate from the appliance and flue. -->
-    <path d="M40 144H1006V326H626V408H40Z" fill="#f3efe6"/>
+    <path d="M40 144H1006V326H722V364H628V408H40Z" fill="#f3efe6"/>
     <path d="M77 179H202V404H77Z" fill="#f5f1e2"/>
     <path d="M451 212H497V324H451Z" fill="#e0e9da"/>
     <path d="M592 179H659V324H592Z" fill="#dceae8"/>
-    <rect x="498" y="330" width="124" height="74" fill="#d9b698"/>
     <path fill="#dbe1da" stroke="#536359" stroke-width="1.5" d="M43 147H1003V323H972V178H74V405H43Z"/>
-    <path d="M40 408V144H1006V326H626V408H40Z" stroke="#536359" stroke-width="6" fill="none"/>
-    <path d="M205 176V304M205 391V407M447 177V326H661V176M447 210H497V326M589 176V326M493 326V405M842 176V325" stroke="#536359" stroke-width="7" fill="none"/>
+    <path d="M489 408H40V144H1006V326H722V364H712M636 364H628" stroke="#536359" stroke-width="6" fill="none"/>
+    <path d="M205 176V304M205 391V407M447 177V331H489M628 331H661V176M447 210H497V326M589 176V326M842 176V325" stroke="#536359" stroke-width="7" fill="none"/>
+    <g>
+      <title>Exposed heater masonry faces the kitchen on the left and the bathroom on the right. Keep both surfaces free of services.</title>
+      <rect x="489" y="326" width="139" height="82" fill="#e6c6a8"/>
+      <path d="M489 326H498V408H489ZM619 326H628V408H619Z" fill="#af724e"/>
+      <rect x="489" y="326" width="139" height="82" stroke="#583f2c" fill="none" stroke-width="1.8"/>
+      <path d="M526 326H566" stroke="#583f2c" stroke-width="5"/>
+      <path d="M481 353q-6 -6 -12 0t-12 0t-12 0M481 366q-6 -6 -12 0t-12 0t-12 0M481 379q-6 -6 -12 0t-12 0t-12 0
+               M636 337q6 -5 12 0t12 0t12 0M636 346q6 -5 12 0t12 0t12 0M636 355q6 -5 12 0t12 0t12 0"
+            fill="none" stroke="#b95329" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
     <path d="M205 304H117M205 391A87 87 0 0 1 118 304" stroke="#889087" stroke-width="1.8" fill="none"/>
     <path d="M375 160H439M511 160H575" stroke="#fbfaf6" stroke-width="38"/>
     <path d="M375 146H439M511 146H575" stroke="#af794b" stroke-width="5"/>
@@ -134,17 +143,18 @@
       <text x="543" y="254" font-size="17">Wood</text>
       <text x="543" y="276" font-size="17">loading</text>
       <text x="625" y="315" font-size="16" font-weight="600">Wet</text>
-      <text x="560" y="374" font-size="17">Heater</text>
+      <text x="559" y="363" font-size="17" font-weight="600">Heater</text>
+      <text x="559" y="385" font-size="15" fill="#583f2c">Exposed sides</text>
       <text x="751" y="311" font-weight="600">Bath + laundry</text>
       <text x="910" y="311" font-weight="600">WC</text>
     </g>
-    <g font-size="16">
+    <g font-size="16" transform="translate(79 0)">
       <rect x="651" y="350" width="39" height="61" rx="10" stroke="#ac5143" stroke-width="2" fill="#fff5ed"/>
       <path d="M659 411V420" stroke="#296999" stroke-width="4"/>
       <path d="M681 411V420" stroke="#ac5143" stroke-width="4"/>
       <path d="M672 364L661 383H670L667 396L681 376H672Z" fill="#ac5143"/>
-      <text x="705" y="362" font-weight="600" fill="#903e32">Wall cylinder · 100 L max · 2 kW</text>
-      <text x="705" y="386">Ø50 cm above the east bay pump.</text>
+      <text x="705" y="362" font-weight="600" fill="#903e32">Wall cylinder · ≤100 L · 2 kW</text>
+      <text x="705" y="386">Ø50 cm above the pump.</text>
       <text x="705" y="410">Leave service access below.</text>
     </g>
 

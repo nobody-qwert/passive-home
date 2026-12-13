@@ -466,18 +466,18 @@ function createHouse(T, onTextureLoad) {
       [866,50,880,199],[977,375,991,680],[1084,196,1370,210],[1172,50,1186,84]])
       c.strokeRect(x+3,z+3,r-x-6,b-z-6);
     c.fillStyle='rgba(39,31,24,.34)';
-    for(const [x,z,w,d] of [[81,57,120,65],[248,50,232,65],[673,199,177,128],[622,467,44,160],
+    for(const [x,z,w,d] of [[81,57,120,65],[248,50,232,65],[660,199,204,130],[622,467,44,160],
       [1098,210,230,59],[1328,210,41,155],[882,52,84,85],[974,50,71,48],[1346,88,24,57],
       [879,446,95,193],[1014,192.5,60,55],[341,445,106,203],[996,425,212,160]]) c.fillRect(x,z,w,d);
     c.restore();grain(c,2*w,2*h,16);
   });
   flat(interior,tile,0,.033,0,13.2,6.30);
   for(const [x,z,x2,z2] of [[234,50,248,150],[234,244,248,315],
-    [600,50,612,199],[866,50,880,199],[600,199,672,213],[850,199,880,213],[660,213,672,315],
+    [600,50,612,199],[866,50,880,199],[600,199,660,213],[864,199,880,213],
     [50,315,475,329],[598,315,660,329],[453,329,467,340],[453,434,467,680],[467,457,511,471],
     [598,457,608,471],[608,457,622,680],[1172,50,1186,84],[1172,178,1186,196],
     [1084,196,1370,210],[1084,210,1098,273],[970,259,1084,273],[977,273,991,281],
-    [977,375,991,680],[850,213,864,329],[864,259,876,273]])part(x,z,x2,z2);
+    [977,375,991,680],[864,259,876,273]])part(x,z,x2,z2);
   for(const [x,z,x2,z2] of [[234,150,248,244],[475,315,598,329],[453,340,467,434],
     [511,457,598,471],[1172,84,1186,178],[876,259,970,273],[977,281,991,375]])
     box(headers,offwhite,(x+x2)/200-7.1,2.4,(z+z2)/200-3.65,(x2-x)/100,.4,(z2-z)/100);
@@ -629,11 +629,15 @@ function createHouse(T, onTextureLoad) {
     const layer=(m,d,W,H)=>put(interior,plane,m,(x+sin(angle)*d)/100-7.1,y/100,(z+cos(angle)*d)/100-3.65,W/100,H/100,1,0,angle);
     layer(pale,1.9,w-4,h-4); layer(print,2,w-15,h-15);
   }
-  // Only the utility side has a loading door. The living pane is locked.
-  part(672,199,850,328,clay,2.12);
-  piece(darkStone,761,9,264,178,15,130,1.2);
-  piece(stone,761,215.5,264,178,7,130,1.6);
-  piece(darkStone,761,210,264,178,3,130);
+  // The heater itself forms each room wall. The partitions stop at its jambs.
+  // Above the cap, indicate independent closures to the ceiling so there is
+  // no open path over the heater from the loading room or bathroom.
+  for(const [x,z,x2,z2] of [[660,199,864,213],[660,213,674,329],[850,213,864,273]])
+    box(headers,offwhite,(x+x2)/200-7.1,2.395,(z+z2)/200-3.65,(x2-x)/100,.41,(z2-z)/100);
+  part(660.6,199,863.4,328.4,clay,2.12);
+  piece(darkStone,762,9,264,204,15,130,1.2);
+  piece(stone,762,215.5,264,204,7,130,1.6);
+  piece(darkStone,762,210,264,204,3,130);
   const ceramic=['#b3704e','#a86144','#bb7450','#b56b4a'].map((colour,k)=>{
     const glaze=metal(colour,.45+.026*k,.03);
     glaze.map=texture(256,256,(c,w,h)=>{
@@ -652,8 +656,24 @@ function createHouse(T, onTextureLoad) {
   for(let row=0;row<8;row++)for(let col=0;col<7;col++){
     const tile=ceramic[Math.floor(rand()*4)];
     if(col>=2&&col<=4&&row>=1&&row<=3)continue;
-    piece(tile,684.75+25.4*col,28.5+24*row,329,25,23.6,3.8,.85);
+    piece(tile,684.75+25.4*col,28.5+24*row,327.1,25,23.6,3.8,.85);
   }
+  // Continuous fired-clay casing around the corners, in the same courses as
+  // the living face. The west and east surfaces finish at x=660 and 864 cm.
+  for(let row=0;row<8;row++){
+    const y=28.5+24*row;
+    for(const [x,w] of [[666.025,11.65],[856.875,13.85]])
+      piece(ceramic[row%4],x,y,327.1,w,23.6,3.8,.65);
+    for(const [x,a,b,count] of [[661.9,213,315,4],[862.1,213,259,2],[862.1,273,325.2,2]]){
+      const pitch=(b-a)/count;
+      for(let col=0;col<count;col++)
+        piece(ceramic[(row*3+col+Math.floor(row/3))%4],x,y,a+pitch*(col+.5),3.8,23.6,pitch-.4,.85);
+    }
+  }
+  // Return the masonry to the edge of each adjoining wall.
+  for(const [x,z,z2] of [[660,199,213],[660,315,325.2],[863.4,199,213],[863.4,259,273]])
+    part(x,z,x+.6,z2,clay,1.92,.165);
+  // Only the utility side has a loading door. The living pane is locked.
   // Recessed ceramic sight glass, iron reveal, recessed keyed latch and hinges.
   piece(trim,761,76.5,329,76,71.8,3.5,.75);
   piece(bronze,761,76.5,331,72.8,68.2,2,.9);

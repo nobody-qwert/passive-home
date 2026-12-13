@@ -8,7 +8,7 @@
     plan: ['Floor plan', 'Ground floor · Dimensions in metres'],
     electrics: ['Electrical plan', 'Outlets, lighting and accessible cable routes'],
     plumbing: ['Plumbing plan', 'Water, drains and service access · Select a pipe layer to trace its route'],
-    heater: ['Masonry heater', 'Firebox and counterflow channels · Concept sections'],
+    heater: ['Masonry heater', 'Room faces, firebox and counterflow channels'],
     site: ['Site plan', '1,000 m² · Illustrative 25 × 40 m plot'],
     water: ['Water & drainage', 'Well supply, rainwater flushing and frost protection'],
     maintenance: ['Maintenance', 'Accessible pipework and inspection points'],
@@ -57,7 +57,9 @@
     const subviews={plot:'model',backup:'systems','garden-pipes':'plumbing',connections:'plumbing'};
     const detail=Object.hasOwn(detailViews,hash)?detailViews[hash]:null;
     if(detail)showDetail(detail);
-    const next=detail?'installation':Object.hasOwn(subviews,hash)?subviews[hash]:Object.hasOwn(pages,hash)?hash:'tour';
+    const face=Object.hasOwn(heaterViews,hash);
+    const next=face?'walk':detail?'installation':Object.hasOwn(subviews,hash)?subviews[hash]:Object.hasOwn(pages,hash)?hash:'tour';
+    if(face)room=$('#walkRoom').value=hash;
     if(hash==='plot')lastMode='plot';
     if(next==='plumbing'&&hash!=='connections')$(hash==='garden-pipes'?'#pl-outdoor':'#pl-indoor').checked=true;
     const model=next==='model'||next==='walk', isViewer=model||next==='plan';
@@ -89,7 +91,7 @@
       canvas.setAttribute('aria-label',page==='walk'?'Interior. Drag to look, WASD to walk or use arrows to turn and walk.':'House model. Use arrow keys to rotate, plus and minus to zoom, and zero to reset.');
       if(!viewer)requestAnimationFrame(startViewer);
       else {
-        if(changed)viewer.reset(mode,room);
+        if(changed||face)viewer.reset(mode,room);
         viewer.resize();
       }
     }
@@ -163,7 +165,7 @@
     electric: [[-.74,1.77,-2.51], 'PV inverter','The west bay in the heater room keeps the inverter away from the pumps. Check heat, dust and service clearances. Battery siting needs separate review.','systems'],
     cylinder: [[1.26,2.4,-2.68], 'Wall-mounted hot water cylinder','Up to 100 L, 2 kW, above the well unit on the east wall of the heater room. Verify the partition, brackets and clearance for servicing from below.','connections'],
     pumps: [[1.28,1.1,-2.03], 'Water pumps','The wet bay holds the rainwater station and well pressure equipment. Keep service access below the cylinder and protect pump controls from leaks.','water'],
-    stove: [[.52,2.22,-1.03], 'Masonry heater','A locked ceramic pane faces the living room. Open it for cleaning only when fully cold. Load wood, remove ash and sweep from the utility room.','heater'],
+    stove: [[.52,2.22,-1.03], 'Masonry heater','The masonry faces the kitchen and bathroom directly. A locked ceramic pane faces the living room. Load wood and sweep from the utility room.','heater'],
     mass: [[1.14,.05,.80], 'Heat-storing floor','Dark matt tiles absorb winter sun and transfer heat to the screed or concrete below.','materials'],
     washer: [[3.34,.94,-1.46], 'Bathroom washing machine','The 60 × 55 cm front-loader faces the basin. Cold well water enters through a side shutoff. A separate trap connects to bathroom greywater.','plumbing'],
     bedroom: [[4,.78,1.36], 'Bedroom 2','14.81 m² on the original drawing. A high transfer duct and low door grille form a proposed fan-free loop with the hall.','systems'],
@@ -310,7 +312,7 @@
       }
       const vertical=mode==='plot'&&tallPlot;
       const [pw,ph]=vertical?[800,1250]:[1440,725];
-      const {azimuth,elevation,position,camera}=mode==='walk'?walkView(THREE,room):houseView(THREE,mode,vertical);
+      const {azimuth,elevation,position,camera}=mode==='walk'?walkView(THREE,heaterViews[room]?.room??room):houseView(THREE,mode,vertical);
       position(pw,ph,1,0,0,azimuth,elevation);
       const exterior=mode==='outside'||mode==='garden';
       const scale=zoom*(portrait&&exterior?Math.max(w,h/2)/pw:Math.min(w/pw,h/ph));
@@ -327,6 +329,7 @@
     catch(err){console.warn('Using rendered house views.',err)}
     if(!viewer)viewer=stillViewer();
     else {
+      if(mode==='walk'&&room!=='living')viewer.reset(mode,room);
       viewer.setShutters(shuttersClosed);
       canvas.addEventListener('webglcontextlost',event=>{
         event.preventDefault();preview.hidden=false;canvas.hidden=true;
@@ -342,7 +345,7 @@
     const overhead=['inside','cutaway','plot'].includes(mode);
     $('#shutters').hidden=overhead||mode==='walk';
     $('#scene').classList.toggle('overhead',overhead);
-    const name=mode==='walk'?'walk-'+room:mode+(!overhead&&shuttersClosed?'-closed':'');
+    const name=mode==='walk'?'walk-'+(heaterViews[room]?.room??room):mode+(!overhead&&shuttersClosed?'-closed':'');
     all('#previews img').forEach(img=>img.hidden=img.dataset.view!==name);
   }
   $('#shutters').onclick=()=>{
@@ -377,10 +380,15 @@
     ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'turnLeft',ArrowRight:'turnRight'};
   let walkFrame=0,lastTick=0;
   for(const [key,name] of Object.entries(walkRooms))$('#walkRoom').add(new Option(name,key));
+  const faces=document.createElement('optgroup');
+  faces.label='Masonry heater';
+  for(const [key,face] of Object.entries(heaterViews))faces.append(new Option(face.label,key));
+  $('#walkRoom').append(faces);
   $('#walkRoom').value=room;
   function enterRoom(){
     stopWalk();
     room=$('#walkRoom').value;
+    history.replaceState(null,'',heaterViews[room]?'#'+room:'#walk');
     showPreview();
     viewer?.reset('walk',room);
     if(!canvas.hidden)canvas.focus({preventScroll:true});
@@ -447,10 +455,10 @@
   });
   const roomNotes={
     pantry:'Pantry with a chest freezer, shelves and a direct door to the kitchen.',
-    kitchen:'2.32 m counter with induction hob, electric oven, sink and dishwasher. North window with insulated shutter.',
+    kitchen:'1.02 m of exposed heater masonry on the east side. The 2.32 m counter holds the hob, oven, sink and dishwasher. Insulated north shutter.',
     utility:'Inverter west. The wall-mounted cylinder sits above the pumps in the east wet bay. Keep the loading aisle clear.',
-    heater:'Core area only. The casing spans 1.78 × 1.30 m. Verify support for the full assembly. Load and service from the utility room.',
-    bath:'The washing machine faces the basin in an 80 × 80 cm bay. Keep the side shutoff and trap accessible. Insulated north shutter.',
+    heater:'Core area only. The 2.04 × 1.30 m casing forms the kitchen and bathroom walls. Load and service from the utility room.',
+    bath:'46 cm of exposed heater masonry beside the door. Washer in an 80 × 80 cm bay with accessible shutoff and trap. Insulated north shutter.',
     wc:'High east window, 0.60 × 0.55 m, for occasional airing. Privacy glass, insulated shutter and continuous extract.',
     wardrobe:'The 2.20 m² label is from the sketch. The drawn return measures about 1.85 m². Check the cabinetry layout.',
     west:'South glazing and a shuttered west window. Trial high duct from the hall with a low door return.',

@@ -14,6 +14,7 @@ Design a single-storey, two-bedroom home in Mureș County, Romania. Admit low wi
 - Give the separate WC a small opening window on the east wall for occasional fresh air and privacy. Retain the normal mechanical extract.
 - Fit insulated exterior shutters to every north, east and west window to reduce winter heat loss. Keep the three south windows and all doors free of shutters.
 - Place a wood-fired masonry heater near the centre. Give the living room a sealed fire view with keyed access only for cleaning the cold glass. Put loading, ash removal, controls and sweep doors in the utility room. Exclude gas from this phase.
+- Expose the outer heater masonry directly to the kitchen and bathroom. End the room partitions at the corners of the casing. Keep both radiant faces free of lining walls, insulation and fixtures.
 - Share some stored heat with both bedrooms by natural convection through separate high and low room-air paths. Allow no transfer fan or connection to the appliance, flue, heater room or ventilation ducts.
 - Wall-mount the electric hot water cylinder (**100 L maximum**) in the east wet bay of the heater room, above the well equipment. Supply the kitchen sink, basin and shower. Use surplus rooftop solar electricity when available. Reserve an indirect coil for a compatible, approved wood heater.
 - Keep the 4.88 m² northwest room as **Cămară cu congelator**. Reach the pantry and freezer directly from the kitchen.
@@ -283,11 +284,20 @@ Use the central **heater room** for the wall-mounted domestic hot water (DHW) cy
 
 Have the structural designer check the east partition, supports and anchors for the full tank and bracket loads. At 100 L, the water alone weighs about 100 kg. Allow for the empty unit, fittings and loads on the wall as well. If the partition cannot carry them, provide an engineered support within the wet bay. Confirm the selected model’s mounting and service clearances before fixing the wall.
 
-Compare the heater’s minimum firing cycle and heat release over time with each room’s losses. The living room has direct radiant exposure. Check closed bedrooms separately and provide controlled supplementary heat if required. Confirm a frost strategy for absences.
+Compare the heater’s minimum firing cycle and heat release over time with each room’s losses. The living room, kitchen and bathroom have direct radiant exposure. Check whether the shorter bathroom face can meet its winter heat loss. Check closed bedrooms separately and provide controlled supplementary heat if required. Confirm a frost strategy for absences.
 
 ### Masonry heater and fire view
 
-The floor plan measures the **1.77 m² core**. The casing and end faces occupy approximately **1.78 × 1.30 m** in the model. Confirm the full footprint, weight, chimney reactions and clearance to adjoining walls before designing the support.
+The floor plan measures the **1.77 m² core**. The proposed casing occupies **2.04 × 1.30 m** including the former partition strips. Its outer edges are 6.60 and 8.64 m east of the west wall, and 1.99 and 3.29 m south of the north wall. Both adjacent rooms keep their original floor space. Confirm the full footprint, weight, chimney reactions and clearance to adjoining walls before designing the support.
+
+**The casing forms the room wall.** The diagram shows the exposed lengths in plan. The model uses a fired-clay finish as part of the heat-storing masonry. The side faces have no secondary partition, insulation board, air cavity or access hatch between the radiating surface and the room.
+
+| Side | Clear length along the wall | Keep clear |
+| --- | --- | --- |
+| [West · Kitchen](#kitchen-wall) | **1.02 m** from 2.13 to 3.15 m south | Keep the recess open. End cabinets, skirting, sockets and service linings before the heater. |
+| [East · Bathroom](#bath-wall) | **0.46 m** from 2.13 to 2.59 m south | Leave the face beside the door exposed. Keep the shower, laundry hoses, towel rails and wiring off the casing. |
+
+The drawings reserve space for the casing. They do not specify masonry thickness or safe clearances. Keep the heater’s internal fire protection and movement joints. Require the specialist to detail the noncombustible returns and independent closures above the heater so air cannot pass between rooms. Check the wall junctions, the bathroom moisture detail and the full firing cycle for safe surface temperatures and heat delivered to each room. See the [Masonry Heater Association planning guidance](https://www.masonryheaterassociation.org/about-masonry-heaters-for-architects-and-builders) for background. Obtain a project-specific design for Romania.
 
 The [heater sections](#heater) show a batch-fired counterflow heater. The core retains heat in refractory masonry. Hot gases rise from the firebox, descend through two side channels, enter a low collector and leave through the dedicated chimney. See the [Masonry Heater Association reference manual](https://www.mha-net.org/docs/admin/%20ReferenceManual.pdf#page=9). The diagram indicates function only. A heater specialist must size the core, expansion joints, flue, structural support, clearances and any approved start-up bypass.
 
@@ -584,7 +594,7 @@ These are proposed positions. Have authorised electrical professionals complete 
 - **[Foundation](#loads)** · The plinth top and the provisional finished floor share ±0.000 m. Set surrounding ground at −0.300 m. Check all corners, the water barrier and the independently drained landings. Set bearing and frost depths from the surveyed ground profile.
 - **[Openings](#measurements)** · All eight windows and three exterior doors agree with the model. The kitchen window and rear door leave only 330 mm between openings. The south entry and living window leave 610 mm. There is 350 mm from the heads to the ceiling. Check seismic wall lengths, bearings, lintels, ring beam, shutter boxes and service space together.
 - **[Room areas](#measurements)** · The 77.82 m² label total differs from the 77.70 m² traced in plan. Resolve the Bedroom 2 and wardrobe boundary before ordering fitted units.
-- **[Heater](#heater)** · The 1.77 m² plan label describes the inner zone. The model casing occupies 1.78 × 1.30 m, about **2.31 m²**. Size the independent support for the complete appliance and chimney loads. Allow for the face, controls, fire protection and movement. Confirm the wet wall can carry the full cylinder and leave a path to change the tank and pumps.
+- **[Heater](#heater)** · The 1.77 m² plan label describes the inner zone. The exposed casing occupies 2.04 × 1.30 m, about **2.65 m²**. The bathroom door opening starts just 120 mm from the casing. Check the frame, trim and door swing against the required clearances. Confirm the clearances to both equipment bays and the wall above the heater. Size the independent support for the complete appliance and chimney loads. Allow for the face, controls, fire protection and movement. Confirm the wet wall can carry the full cylinder and leave a path to change the tank and pumps.
 - **[Roof](#roof)** · The stack now continues through the attic. The raised roof leaves space above the eave insulation. Check the actual truss shop drawings against every opening, the attic ventilation area, flue clearances and solar fixings.
 
 ### Water and waste routes
